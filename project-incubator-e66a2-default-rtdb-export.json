@@ -1,7 +1,13 @@
 {
   "inkubator": {
     "alarm": false,
-    "status_heater": false,
-    "suhu_thermocouple": 0
+    "ambang_aman_thermocouple": 47.5,
+    "heartbeat": 126,
+    "kelembapan": 65,
+    "setpoint_suhu": 60,
+    "speed_kipas": 100,
+    "status_heater": true,
+    "suhu_dht": 35.2,
+    "suhu_thermocouple": 41.5
   }
 }
