@@ -3,59 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🌸 Inkubator Telur Monitor 🥚</title>
+<title>🌸 Smart Inkubator PID Monitor 🥚</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --pink-light:#ffe3ef;
-    --pink-mid:#ffb6d0;
-    --pink-deep:#ff7fac;
-    --pink-dark:#e84a8a;
-    --peach:#ffe9dc;
-    --cream:#fff8f5;
-    --card-bg:rgba(255, 255, 255, 0.72);
-    --card-border:rgba(255, 182, 208, 0.85);
-    --stat-bg:rgba(255, 249, 247, 0.95);
-    --text:#5a3346;
-    --text-muted:rgba(90, 51, 70, 0.74);
-    --shadow-color:rgba(232, 74, 138, 0.14);
-    --green-ok:#47b878;
-    --red-alarm:#ff5c6c;
-    --amber-heat:#ff9f43;
-  }
-
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --pink-light:#2b1924;
-      --pink-mid:#633049;
-      --pink-deep:#ff7fac;
-      --pink-dark:#ffa3c8;
-      --peach:#35202b;
-      --cream:#1e1319;
-      --card-bg:rgba(43, 25, 36, 0.75);
-      --card-border:rgba(255, 127, 172, 0.32);
-      --stat-bg:rgba(33, 20, 27, 0.94);
-      --text:#ffe6f0;
-      --text-muted:rgba(255, 230, 240, 0.74);
-      --shadow-color:rgba(0, 0, 0, 0.38);
-    }
+    --bg-base:#fff8fb;
+    --bg-grad-1:#ffe4f0;
+    --bg-grad-2:#fff2f7;
+    --bg-grad-3:#ffffff;
+    --surface:rgba(255, 255, 255, 0.86);
+    --surface-solid:#ffffff;
+    --surface-soft:#fff3f8;
+    --border-pink:rgba(255, 145, 188, 0.45);
+    --border-strong:rgba(244, 102, 158, 0.65);
+    --pink-soft:#ffd6e7;
+    --pink-mid:#ff9ec4;
+    --pink-primary:#ff5c97;
+    --pink-deep:#df3676;
+    --text-main:#4a2536;
+    --text-muted:#8a5a70;
+    --shadow-soft:0 12px 32px rgba(223, 54, 118, 0.10);
+    --shadow-card:0 8px 24px rgba(255, 92, 151, 0.08);
+    --green-ok:#2eb872;
+    --green-bg:rgba(46, 184, 114, 0.14);
+    --amber-heat:#ff8c38;
+    --amber-bg:rgba(255, 140, 56, 0.15);
+    --red-danger:#f03e56;
+    --red-bg:rgba(240, 62, 86, 0.14);
   }
 
   :root[data-theme="dark"]{
-    --pink-light:#2b1924;
-    --pink-mid:#633049;
-    --pink-deep:#ff7fac;
-    --pink-dark:#ffa3c8;
-    --peach:#35202b;
-    --cream:#1e1319;
-    --card-bg:rgba(43, 25, 36, 0.75);
-    --card-border:rgba(255, 127, 172, 0.32);
-    --stat-bg:rgba(33, 20, 27, 0.94);
-    --text:#ffe6f0;
-    --text-muted:rgba(255, 230, 240, 0.74);
-    --shadow-color:rgba(0, 0, 0, 0.38);
+    --bg-base:#1b1016;
+    --bg-grad-1:#2b1722;
+    --bg-grad-2:#21121a;
+    --bg-grad-3:#180e13;
+    --surface:rgba(42, 23, 33, 0.84);
+    --surface-solid:#2b1722;
+    --surface-soft:#361d2b;
+    --border-pink:rgba(255, 126, 176, 0.25);
+    --border-strong:rgba(255, 126, 176, 0.48);
+    --pink-soft:#4d2539;
+    --pink-mid:#8f4367;
+    --pink-primary:#ff75a8;
+    --pink-deep:#ff9ec4;
+    --text-main:#ffeaf2;
+    --text-muted:#cfa3b7;
+    --shadow-soft:0 14px 36px rgba(0, 0, 0, 0.45);
+    --shadow-card:0 8px 24px rgba(0, 0, 0, 0.35);
+    --green-ok:#4ad68d;
+    --green-bg:rgba(74, 214, 141, 0.16);
+    --amber-heat:#ffa359;
+    --amber-bg:rgba(255, 163, 89, 0.18);
+    --red-danger:#ff6378;
+    --red-bg:rgba(255, 99, 120, 0.18);
   }
 
   *{ box-sizing:border-box; }
@@ -63,21 +65,23 @@
   html, body{
     margin:0;
     min-height:100%;
-    font-family:'Quicksand', 'Segoe UI', sans-serif;
+    font-family:'Plus Jakarta Sans', 'Segoe UI', sans-serif;
     background:
-      radial-gradient(circle at 12% 15%, rgba(255, 127, 172, 0.24), transparent 42%),
-      radial-gradient(circle at 88% 80%, rgba(255, 182, 208, 0.28), transparent 45%),
-      linear-gradient(155deg, var(--pink-light) 0%, var(--peach) 50%, var(--cream) 100%);
+      radial-gradient(circle at 8% 10%, rgba(255, 158, 196, 0.32), transparent 38%),
+      radial-gradient(circle at 92% 18%, rgba(255, 214, 231, 0.48), transparent 42%),
+      radial-gradient(circle at 80% 90%, rgba(255, 158, 196, 0.22), transparent 45%),
+      linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 48%, var(--bg-grad-3) 100%);
     background-attachment:fixed;
-    color:var(--text);
+    color:var(--text-main);
     overflow-x:hidden;
-    padding-top:env(safe-area-inset-top, 0px);
-    padding-bottom:env(safe-area-inset-bottom, 0px);
-    transition:background 0.4s ease, color 0.3s ease;
+    transition:background 0.35s ease, color 0.3s ease;
   }
-  html{ scroll-padding-top:env(safe-area-inset-top, 0px); }
 
-  /* ---------- Welcome Entrance Overlay ---------- */
+  h1, h2, h3, .font-round{
+    font-family:'Quicksand', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* ---------- Welcome Overlay ---------- */
   .welcome-overlay{
     position:fixed;
     inset:0;
@@ -88,1472 +92,1663 @@
     justify-content:center;
     text-align:center;
     padding:24px;
-    background:
-      radial-gradient(circle at 50% 40%, rgba(255, 182, 208, 0.45), transparent 60%),
-      linear-gradient(160deg, var(--pink-light), var(--peach), var(--cream));
-    backdrop-filter:blur(16px);
-    transition:opacity 0.65s cubic-bezier(.16,1,.3,1), transform 0.65s cubic-bezier(.16,1,.3,1);
+    background:linear-gradient(155deg, var(--bg-grad-1), var(--bg-grad-3));
+    backdrop-filter:blur(18px);
+    transition:opacity 0.55s ease, transform 0.55s ease;
     cursor:pointer;
   }
   .welcome-overlay.hide{
     opacity:0;
-    transform:translateY(-28px) scale(1.03);
+    transform:scale(1.03);
     pointer-events:none;
   }
   .welcome-egg{
-    width:86px;
-    margin-bottom:14px;
-    filter:drop-shadow(0 10px 20px rgba(232, 74, 138, 0.28));
-    animation:welcomeBounce 0.9s cubic-bezier(.34,1.56,.64,1) infinite alternate;
+    width:82px;
+    margin-bottom:12px;
+    filter:drop-shadow(0 10px 20px rgba(223, 54, 118, 0.25));
+    animation:eggHop 0.85s cubic-bezier(.34,1.56,.64,1) infinite alternate;
   }
-  @keyframes welcomeBounce{
-    0%{ transform:translateY(0) rotate(-6deg) scale(0.96, 1.04); }
-    100%{ transform:translateY(-14px) rotate(6deg) scale(1.04, 0.96); }
-  }
-  .welcome-title{
-    font-size:1.65rem;
-    font-weight:700;
-    color:var(--pink-dark);
-    margin:0 0 6px;
-    animation:welcomeTextIn 0.55s ease both;
-  }
-  .welcome-sub{
-    font-size:.92rem;
-    font-weight:600;
-    color:var(--text-muted);
-    margin:0 0 18px;
-    animation:welcomeTextIn 0.55s 0.1s ease both;
-  }
-  @keyframes welcomeTextIn{
-    from{ opacity:0; transform:translateY(10px); }
-    to{ opacity:1; transform:translateY(0); }
+  @keyframes eggHop{
+    0%{ transform:translateY(0) rotate(-5deg); }
+    100%{ transform:translateY(-12px) rotate(5deg); }
   }
   .welcome-bar{
-    width:210px;
-    height:8px;
+    width:200px;
+    height:7px;
     border-radius:999px;
-    background:rgba(255, 127, 172, 0.22);
+    background:var(--pink-soft);
     overflow:hidden;
-    box-shadow:inset 0 1px 3px rgba(0,0,0,0.08);
+    margin-top:14px;
   }
   .welcome-bar-fill{
     height:100%;
     width:0%;
     border-radius:999px;
-    background:linear-gradient(90deg, var(--pink-deep), var(--pink-dark));
-    animation:loadFill 0.95s cubic-bezier(.22,1,.36,1) forwards;
+    background:linear-gradient(90deg, var(--pink-primary), var(--pink-deep));
+    animation:fillProgress 0.85s ease forwards;
   }
-  @keyframes loadFill{
-    0%{ width:0%; }
-    100%{ width:100%; }
+  @keyframes fillProgress{
+    to{ width:100%; }
   }
 
-  /* ---------- Background decor: sakura petals + floating eggs ---------- */
+  /* ---------- Sakura Decor ---------- */
   .bg-decor{
-    position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
   }
   .petal{
-    position:absolute; top:-10%;
-    background:linear-gradient(135deg, #ffc2d9, var(--pink-deep));
-    border-radius:0 100% 0 100%;
-    box-shadow:0 2px 6px rgba(255, 127, 172, 0.25);
-    animation:fallSway linear infinite;
-  }
-  @keyframes fallSway{
-    0%{ transform:translateY(0) translateX(0) rotate(0deg) scale(1); }
-    50%{ transform:translateY(55vh) translateX(35px) rotate(160deg) scale(0.92); }
-    100%{ transform:translateY(112vh) translateX(-15px) rotate(320deg) scale(1); }
-  }
-
-  .egg-bg{
     position:absolute;
-    opacity:.16;
-    animation:eggFloat 7s ease-in-out infinite;
+    top:-8%;
+    background:linear-gradient(135deg, #ffd1e3, var(--pink-primary));
+    border-radius:0 100% 0 100%;
+    opacity:0.35;
+    animation:petalFall linear infinite;
   }
-  @keyframes eggFloat{
-    0%, 100%{ transform:translateY(0) rotate(var(--rot, 0deg)); }
-    50%{ transform:translateY(-12px) rotate(calc(var(--rot, 0deg) + 5deg)); }
-  }
-
-  /* Click sparkle particle */
-  .click-sparkle{
-    position:fixed;
-    pointer-events:none;
-    z-index:999;
-    font-size:14px;
-    animation:sparklePop 0.75s cubic-bezier(.16,1,.3,1) forwards;
-  }
-  @keyframes sparklePop{
-    0%{ opacity:1; transform:translate(-50%, -50%) scale(0.5); }
-    100%{ opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); }
+  @keyframes petalFall{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); }
+    50%{ transform:translateY(52vh) translateX(28px) rotate(170deg); }
+    100%{ transform:translateY(110vh) translateX(-18px) rotate(340deg); }
   }
 
-  /* ---------- Layout & Top Status Bar ---------- */
-  .wrap{
-    position:relative; z-index:1;
-    max-width:760px;
+  /* ---------- Container ---------- */
+  .container{
+    position:relative;
+    z-index:1;
+    max-width:1180px;
     margin:0 auto;
-    padding:20px 18px 56px;
+    padding:20px 18px 54px;
   }
 
-  /* Desktop Split Layout: Tabel Pemantauan sejajar ke kanan */
-  @media (min-width: 900px){
-    .wrap{
-      max-width:1140px;
-      padding:26px 28px 60px;
-    }
-  }
-
-  .top-bar{
+  /* ---------- Top Navbar ---------- */
+  .navbar{
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
     flex-wrap:wrap;
-    gap:10px;
-    margin-bottom:14px;
-    opacity:0;
-    transform:translateY(-12px);
-    transition:opacity 0.5s ease, transform 0.5s ease;
-  }
-  body.page-ready .top-bar{
-    opacity:1;
-    transform:translateY(0);
+    gap:12px;
+    background:var(--surface);
+    border:1.5px solid var(--border-pink);
+    border-radius:22px;
+    padding:12px 18px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow-card);
+    backdrop-filter:blur(14px);
   }
 
-  .conn-pills{
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .mascot-btn{
+    width:46px;
+    height:46px;
+    border-radius:16px;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mascot-btn:hover{
+    transform:scale(1.08) rotate(-4deg);
+  }
+  .brand-text h1{
+    margin:0;
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .pid-tag{
+    font-size:.7rem;
+    font-weight:800;
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:999px;
+    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    color:#fff;
+  }
+  .brand-text p{
+    margin:2px 0 0;
+    font-size:.78rem;
+    color:var(--text-muted);
+    font-weight:600;
+  }
+
+  .nav-right{
     display:flex;
     align-items:center;
     flex-wrap:wrap;
     gap:8px;
   }
-  .conn-badge{
+
+  .status-pill{
     display:inline-flex;
     align-items:center;
     gap:7px;
-    background:var(--card-bg);
-    border:1.5px solid var(--card-border);
+    padding:6px 12px;
     border-radius:999px;
-    padding:6px 13px;
-    font-size:.8rem;
+    font-size:.77rem;
     font-weight:700;
-    color:var(--text);
-    backdrop-filter:blur(10px);
-    box-shadow:0 4px 12px var(--shadow-color);
-    transition:border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    color:var(--text-main);
   }
-  .conn-badge.connected{
-    border-color:rgba(71, 184, 120, 0.65);
+  .status-pill.online{
+    border-color:rgba(46, 184, 114, 0.55);
   }
-  .conn-badge.disconnected{
-    border-color:rgba(255, 92, 108, 0.75);
-    animation:shakeWarning 0.45s ease;
+  .status-pill.offline{
+    border-color:rgba(240, 62, 86, 0.65);
   }
-  @keyframes shakeWarning{
-    0%, 100%{ transform:translateX(0); }
-    25%{ transform:translateX(-4px); }
-    75%{ transform:translateX(4px); }
-  }
-
-  .status-dot{
-    width:9px; height:9px;
+  .dot{
+    width:8px;
+    height:8px;
     border-radius:50%;
-    background:#bbb;
-    flex-shrink:0;
-    transition:background 0.3s, box-shadow 0.3s;
+    background:#b5a3ac;
   }
-  .conn-badge.connected .status-dot{
+  .status-pill.online .dot{
     background:var(--green-ok);
     box-shadow:0 0 8px var(--green-ok);
-    animation:dotPulse 2s infinite;
+    animation:pulseDot 1.8s infinite;
   }
-  .conn-badge.disconnected .status-dot{
-    background:var(--red-alarm);
-    box-shadow:0 0 8px var(--red-alarm);
+  .status-pill.offline .dot{
+    background:var(--red-danger);
+    box-shadow:0 0 8px var(--red-danger);
   }
-  @keyframes dotPulse{
-    0%, 100%{ opacity:1; transform:scale(1); }
-    50%{ opacity:0.5; transform:scale(0.88); }
+  @keyframes pulseDot{
+    0%, 100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(0.8); opacity:0.5; }
   }
 
-  .controls-pills{
-    display:flex;
-    gap:8px;
-    margin-left:auto;
-  }
-  .pill-toggle{
-    background:var(--card-bg);
-    color:var(--pink-dark);
-    border:1.5px solid var(--card-border);
+  .icon-btn{
+    background:var(--surface-solid);
+    color:var(--pink-deep);
+    border:1.5px solid var(--border-pink);
     border-radius:999px;
-    padding:6px 14px;
+    padding:6px 13px;
     font-family:inherit;
-    font-size:.82rem;
+    font-size:.78rem;
     font-weight:700;
     cursor:pointer;
-    backdrop-filter:blur(8px);
-    box-shadow:0 4px 12px var(--shadow-color);
-    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    transition:all 0.2s ease;
   }
-  .pill-toggle:hover{
-    transform:translateY(-2px);
-    box-shadow:0 6px 16px var(--shadow-color);
-  }
-  .pill-toggle.muted{
-    opacity:0.72;
+  .icon-btn:hover{
+    background:var(--surface-soft);
+    transform:translateY(-1px);
   }
 
-  /* ---------- Header ---------- */
-  header{
-    text-align:center;
-    margin-bottom:24px;
-    opacity:0;
-    transform:translateY(16px) scale(0.97);
-    transition:opacity 0.6s cubic-bezier(.16,1,.3,1) 0.08s, transform 0.6s cubic-bezier(.16,1,.3,1) 0.08s;
+  /* ---------- Alert Banner (Overheat / Fault Latched) ---------- */
+  .fault-banner{
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    background:linear-gradient(135deg, #ff4d67, #d92642);
+    color:#fff;
+    padding:14px 20px;
+    border-radius:20px;
+    margin-bottom:18px;
+    box-shadow:0 10px 26px rgba(240, 62, 86, 0.35);
+    animation:bannerPulse 1.6s ease-in-out infinite;
   }
-  body.page-ready header{
-    opacity:1;
-    transform:translateY(0) scale(1);
+  .fault-banner.active{
+    display:flex;
   }
-
-  .mascot-wrap{
-    display:inline-block;
-    cursor:pointer;
-    user-select:none;
-    margin-bottom:6px;
+  @keyframes bannerPulse{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.008); }
   }
-  .egg-mascot{
-    width:64px;
+  .fault-banner strong{
+    font-size:1rem;
     display:block;
-    margin:0 auto;
-    filter:drop-shadow(0 6px 12px rgba(232, 74, 138, 0.22));
-    animation:mascotWobble 3.5s ease-in-out infinite;
-    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1);
   }
-  .mascot-wrap:hover .egg-mascot{
-    transform:scale(1.1) rotate(-4deg);
-  }
-  .mascot-wrap.happy .egg-mascot{
-    animation:mascotJump 0.55s cubic-bezier(.34,1.56,.64,1);
-  }
-  @keyframes mascotWobble{
-    0%, 100%{ transform:rotate(-3deg) translateY(0); }
-    50%{ transform:rotate(3deg) translateY(-4px); }
-  }
-  @keyframes mascotJump{
-    0%{ transform:scale(1) translateY(0); }
-    40%{ transform:scale(1.18, 0.9) translateY(-12px); }
-    75%{ transform:scale(0.95, 1.06) translateY(2px); }
-    100%{ transform:scale(1) translateY(0); }
+  .fault-banner span{
+    font-size:.82rem;
+    opacity:0.95;
   }
 
-  header h1{
-    margin:0;
-    font-size:1.78rem;
-    font-weight:700;
-    letter-spacing:-0.3px;
-    color:var(--pink-dark);
-    text-shadow:0 2px 10px rgba(255, 127, 172, 0.25);
+  /* ---------- Cards ---------- */
+  .card{
+    background:var(--surface);
+    border:1.5px solid var(--border-pink);
+    border-radius:24px;
+    padding:20px 22px;
+    box-shadow:var(--shadow-soft);
+    backdrop-filter:blur(14px);
+    transition:transform 0.22s ease, border-color 0.25s ease;
   }
-  header p{
-    margin:6px 0 0;
-    font-size:.94rem;
-    font-weight:500;
+  .card:hover{
+    border-color:var(--border-strong);
+  }
+
+  .card-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .card-title{
+    margin:0;
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .chip{
+    font-size:.72rem;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:999px;
+    background:var(--surface-soft);
+    color:var(--pink-deep);
+    border:1px solid var(--border-pink);
+  }
+
+  /* ---------- Section 1: Hero PID & Sensors ---------- */
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.35fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+
+  .pid-hero-body{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:22px;
+    align-items:center;
+  }
+  @media (max-width: 540px){
+    .pid-hero-body{
+      grid-template-columns:1fr;
+      text-align:center;
+    }
+  }
+
+  /* Circular Ring Gauge for MAX6675 */
+  .temp-ring-wrap{
+    position:relative;
+    width:154px;
+    height:154px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .temp-ring-svg{
+    width:154px;
+    height:154px;
+    transform:rotate(-90deg);
+  }
+  .ring-bg{
+    fill:none;
+    stroke:var(--pink-soft);
+    stroke-width:11;
+  }
+  .ring-fill{
+    fill:none;
+    stroke:url(#pinkGrad);
+    stroke-width:11;
+    stroke-linecap:round;
+    stroke-dasharray:408;
+    stroke-dashoffset:408;
+    transition:stroke-dashoffset 0.65s cubic-bezier(.22,1,.36,1);
+  }
+  .temp-ring-center{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  .temp-ring-label{
+    font-size:.68rem;
+    font-weight:800;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+  .temp-ring-val{
+    font-family:'Quicksand', sans-serif;
+    font-size:2.05rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    line-height:1.1;
+    margin:2px 0;
+  }
+  .temp-ring-sub{
+    font-size:.74rem;
+    font-weight:700;
     color:var(--text-muted);
   }
 
-  /* ---------- Main Dashboard Grid (Desktop: Kiri Kontrol, Kanan Tabel) ---------- */
-  .dashboard-grid{
+  .pid-metrics{
     display:flex;
     flex-direction:column;
-    gap:18px;
+    gap:12px;
   }
-  .col-left, .col-right{
-    display:flex;
-    flex-direction:column;
-    gap:18px;
+  .pid-row-stats{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
   }
-
-  @media (min-width: 900px){
-    .dashboard-grid{
-      display:grid;
-      grid-template-columns:1fr 1.15fr;
-      gap:22px;
-      align-items:stretch;
-    }
-    .col-left, .col-right{
-      height:100%;
-      gap:20px;
-    }
-    .col-left .card:last-child,
-    .col-right .card:last-child{
-      flex:1;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-    }
+  .mini-box{
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
+    border-radius:16px;
+    padding:10px 12px;
   }
-
-  /* ---------- Cards & Entrance Animation ---------- */
-  .card{
-    background:var(--card-bg);
-    border:1.5px solid var(--card-border);
-    border-radius:24px;
-    padding:20px 22px;
-    margin-bottom:0;
-    box-shadow:
-      0 10px 28px var(--shadow-color),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    backdrop-filter:blur(12px);
-    -webkit-backdrop-filter:blur(12px);
-    opacity:0;
-    transform:translateY(26px) scale(0.97);
-    transition:
-      opacity 0.65s cubic-bezier(.16,1,.3,1),
-      transform 0.65s cubic-bezier(.16,1,.3,1),
-      box-shadow 0.25s ease,
-      border-color 0.3s ease;
+  .mini-box .lbl{
+    font-size:.73rem;
+    font-weight:600;
+    color:var(--text-muted);
   }
-
-  body.page-ready .col-left .card:nth-child(1){ opacity:1; transform:translateY(0) scale(1); transition-delay:0.14s; }
-  body.page-ready .col-left .card:nth-child(2){ opacity:1; transform:translateY(0) scale(1); transition-delay:0.24s; }
-  body.page-ready .col-right .card:nth-child(1){ opacity:1; transform:translateY(0) scale(1); transition-delay:0.20s; }
-  body.page-ready .col-right .card:nth-child(2){ opacity:1; transform:translateY(0) scale(1); transition-delay:0.30s; }
-
-  .card:hover{
-    transform:translateY(-3px) scale(1) !important;
-    transition-delay:0s !important;
-    box-shadow:
-      0 14px 32px var(--shadow-color),
-      inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  }
-
-  .card h2{
-    margin:0 0 14px;
-    font-size:1.08rem;
+  .mini-box .val{
+    font-family:'Quicksand', sans-serif;
+    font-size:1.22rem;
     font-weight:700;
-    color:var(--pink-dark);
-    display:flex; align-items:center; gap:8px;
+    color:var(--text-main);
+    margin-top:2px;
   }
 
-  /* ---------- Fan Control ---------- */
-  .fan-card{
-    text-align:center;
-    border-width:2px;
+  /* PID Power Bar */
+  .pid-bar-card{
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
+    border-radius:16px;
+    padding:12px 14px;
+  }
+  .pid-bar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:.78rem;
+    font-weight:700;
+    margin-bottom:7px;
+  }
+  .pid-bar-track{
     position:relative;
+    height:12px;
+    border-radius:999px;
+    background:var(--surface-solid);
+    border:1px solid var(--border-pink);
     overflow:hidden;
   }
-  .fan-card::before{
-    content:"";
+  .pid-bar-fill{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--pink-mid), var(--pink-primary), var(--pink-deep));
+    transition:width 0.5s ease;
+  }
+  .pid-min-marker{
     position:absolute;
-    top:-60px; left:50%; transform:translateX(-50%);
-    width:220px; height:220px;
-    background:radial-gradient(circle, rgba(255, 127, 172, 0.22), transparent 70%);
-    pointer-events:none;
+    left:20%;
+    top:0;
+    bottom:0;
+    width:2px;
+    background:var(--amber-heat);
+    z-index:2;
+  }
+  .pid-bar-note{
+    font-size:.72rem;
+    color:var(--text-muted);
+    margin-top:6px;
+    line-height:1.4;
   }
 
-  .fan-visual{
-    width:128px; height:128px;
-    margin:4px auto 12px;
-    position:relative;
-    display:flex; align-items:center; justify-content:center;
+  /* Right Hero: DHT11 Ambient Cards */
+  .ambient-stack{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    justify-content:space-between;
   }
-  .fan-ring{
-    position:absolute;
-    inset:4px;
-    border-radius:50%;
-    border:2px dashed var(--pink-deep);
-    opacity:0;
-    pointer-events:none;
+  .ambient-card{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    border-radius:18px;
+    padding:14px 16px;
   }
-  .fan-visual.active .fan-ring{
-    animation:windRipple 1.8s ease-out infinite;
+  .ambient-info .title{
+    font-size:.78rem;
+    font-weight:700;
+    color:var(--text-muted);
   }
-  @keyframes windRipple{
-    0%{ transform:scale(0.85); opacity:0.65; }
-    100%{ transform:scale(1.28); opacity:0; }
+  .ambient-info .big-num{
+    font-family:'Quicksand', sans-serif;
+    font-size:1.85rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    line-height:1.15;
+    margin:3px 0;
+  }
+  .ambient-info .desc{
+    font-size:.73rem;
+    font-weight:600;
+    color:var(--text-muted);
+  }
+  .ambient-icon{
+    width:50px;
+    height:50px;
+    border-radius:16px;
+    background:var(--surface-solid);
+    border:1.5px solid var(--border-pink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.5rem;
+    flex-shrink:0;
   }
 
-  .fan-visual svg{
-    width:110px; height:110px;
-    transform-origin:50% 50%;
-    filter:drop-shadow(0 4px 10px rgba(232, 74, 138, 0.2));
+  /* ---------- Section 2: 3 Actuators Status Row ---------- */
+  .actuator-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+    margin-bottom:18px;
   }
-  .fan-spin{
-    animation:spin linear infinite;
-    animation-duration:0s;
+  @media (max-width: 780px){
+    .actuator-grid{ grid-template-columns:1fr; }
   }
-  @keyframes spin{
+
+  .act-card{
+    background:var(--surface);
+    border:1.5px solid var(--border-pink);
+    border-radius:22px;
+    padding:16px 18px;
+    box-shadow:var(--shadow-card);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    transition:all 0.25s ease;
+  }
+  .act-card.is-on{
+    border-color:rgba(255, 140, 56, 0.7);
+    background:linear-gradient(135deg, var(--surface), var(--amber-bg));
+  }
+  .act-card.is-fan-on{
+    border-color:rgba(46, 184, 114, 0.6);
+    background:linear-gradient(135deg, var(--surface), var(--green-bg));
+  }
+  .act-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .act-icon{
+    width:46px;
+    height:46px;
+    border-radius:15px;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.35rem;
+    flex-shrink:0;
+  }
+  .act-title{
+    font-size:.9rem;
+    font-weight:700;
+    color:var(--text-main);
+  }
+  .act-sub{
+    font-size:.74rem;
+    font-weight:600;
+    color:var(--text-muted);
+    margin-top:2px;
+  }
+  .state-pill{
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:.8rem;
+    font-weight:800;
+    letter-spacing:0.3px;
+    white-space:nowrap;
+  }
+  .state-pill.off{
+    background:rgba(150, 125, 138, 0.16);
+    color:var(--text-muted);
+  }
+  .state-pill.heat-on{
+    background:linear-gradient(135deg, #ff9f43, #ff6b35);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(255, 140, 56, 0.35);
+  }
+  .state-pill.fan-on{
+    background:linear-gradient(135deg, #38c97e, #249e5f);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(46, 184, 114, 0.32);
+  }
+
+  /* ---------- Section 3: Controls Deck ---------- */
+  .control-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:18px;
+  }
+  @media (max-width: 820px){
+    .control-grid{ grid-template-columns:1fr; }
+  }
+
+  /* Setpoint Stepper & Presets */
+  .sp-control-box{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    border-radius:18px;
+    padding:14px;
+    margin-bottom:12px;
+  }
+  .step-btn{
+    width:42px;
+    height:42px;
+    border-radius:14px;
+    border:1.5px solid var(--border-strong);
+    background:var(--surface-solid);
+    color:var(--pink-deep);
+    font-size:1.3rem;
+    font-weight:800;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.15s ease;
+  }
+  .step-btn:hover{
+    background:var(--pink-primary);
+    color:#fff;
+  }
+  .sp-input-wrap{
+    display:flex;
+    align-items:baseline;
+    gap:4px;
+  }
+  .sp-input-wrap input{
+    width:105px;
+    border:2px solid var(--border-strong);
+    border-radius:14px;
+    background:var(--surface-solid);
+    color:var(--pink-deep);
+    font-family:'Quicksand', sans-serif;
+    font-size:1.65rem;
+    font-weight:700;
+    text-align:center;
+    padding:6px 8px;
+    outline:none;
+  }
+  .sp-input-wrap input:focus{
+    box-shadow:0 0 0 3px rgba(255, 92, 151, 0.22);
+  }
+
+  .preset-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .chip-btn{
+    flex:1;
+    min-width:62px;
+    padding:7px 10px;
+    border-radius:12px;
+    border:1.5px solid var(--border-pink);
+    background:var(--surface-solid);
+    color:var(--pink-deep);
+    font-family:inherit;
+    font-size:.78rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:all 0.18s ease;
+  }
+  .chip-btn:hover{
+    background:var(--pink-primary);
+    color:#fff;
+    border-color:var(--pink-primary);
+  }
+
+  .primary-btn{
+    width:100%;
+    padding:12px 18px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    color:#fff;
+    font-family:inherit;
+    font-size:.9rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(223, 54, 118, 0.26);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .primary-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(223, 54, 118, 0.35);
+  }
+  .primary-btn:active{
+    transform:scale(0.98);
+  }
+
+  /* Fan Control Box */
+  .fan-stage{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    border-radius:18px;
+    padding:12px 16px;
+    margin-bottom:12px;
+  }
+  .fan-rotor{
+    width:64px;
+    height:64px;
+    flex-shrink:0;
+    animation:spinFan linear infinite;
+    animation-duration:1.5s;
+  }
+  @keyframes spinFan{
     from{ transform:rotate(0deg); }
     to{ transform:rotate(360deg); }
   }
-
-  .speed-readout{
-    font-size:2.3rem;
+  .fan-readouts{
+    flex:1;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .fan-val-box .lbl{
+    font-size:.72rem;
+    font-weight:600;
+    color:var(--text-muted);
+  }
+  .fan-val-box .num{
+    font-family:'Quicksand', sans-serif;
+    font-size:1.45rem;
     font-weight:700;
-    color:var(--pink-dark);
-    margin:2px 0 12px;
-    line-height:1.1;
-    text-shadow:0 2px 12px rgba(255, 127, 172, 0.28);
+    color:var(--pink-deep);
+  }
+  .fan-val-box .num.actual{
+    color:var(--green-ok);
   }
 
-  /* Custom Range Slider */
   input[type=range]{
     -webkit-appearance:none;
     appearance:none;
     width:100%;
     height:10px;
     border-radius:999px;
-    background:linear-gradient(90deg, var(--pink-deep) var(--fill, 0%), rgba(255, 182, 208, 0.45) var(--fill, 0%));
+    background:linear-gradient(90deg, var(--pink-primary) var(--fill, 60%), var(--pink-soft) var(--fill, 60%));
     outline:none;
     cursor:pointer;
-    transition:box-shadow 0.2s;
+    margin:6px 0;
   }
   input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;
     appearance:none;
-    width:24px; height:24px;
+    width:22px;
+    height:22px;
     border-radius:50%;
     background:#fff;
-    border:4px solid var(--pink-dark);
-    box-shadow:0 3px 10px rgba(232, 74, 138, 0.35);
-    cursor:pointer;
-    transition:transform 0.15s ease;
-  }
-  input[type=range]::-webkit-slider-thumb:hover{
-    transform:scale(1.15);
-  }
-  input[type=range]::-moz-range-thumb{
-    width:22px; height:22px;
-    border-radius:50%;
-    background:#fff;
-    border:4px solid var(--pink-dark);
-    box-shadow:0 3px 10px rgba(232, 74, 138, 0.35);
+    border:4px solid var(--pink-deep);
+    box-shadow:0 3px 10px rgba(223, 54, 118, 0.35);
     cursor:pointer;
   }
-
-  .slider-labels{
-    display:flex; justify-content:space-between;
-    font-size:.78rem; font-weight:600; color:var(--text-muted); margin-top:6px;
-  }
-
-  .preset-row{
+  .range-scale{
     display:flex;
-    justify-content:center;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-top:12px;
-  }
-  .preset-btn{
-    background:var(--stat-bg);
-    color:var(--pink-dark);
-    border:1.5px solid var(--pink-mid);
-    padding:5px 13px;
-    border-radius:999px;
-    font-size:.8rem;
-    font-weight:700;
-    box-shadow:none;
-  }
-  .preset-btn:hover{
-    background:var(--pink-deep);
-    color:#fff;
-    border-color:var(--pink-deep);
+    justify-content:space-between;
+    font-size:.72rem;
+    font-weight:600;
+    color:var(--text-muted);
+    margin-bottom:10px;
   }
 
-  .hint{
-    font-size:.8rem;
+  .helper-note{
+    font-size:.75rem;
     line-height:1.45;
     color:var(--text-muted);
-    margin-top:12px;
+    margin-top:10px;
+    background:var(--surface-solid);
+    border:1px dashed var(--border-pink);
+    border-radius:12px;
+    padding:8px 11px;
   }
 
-  /* ---------- Monitoring Grid (Tabel Nilai di Kanan) & Animated Moving Borders ---------- */
-  .grid{
+  /* ---------- Section 4: Live Chart & Failsafe Details ---------- */
+  .bottom-grid{
     display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:14px;
+    grid-template-columns:1.4fr 1fr;
+    gap:18px;
   }
-  @media(max-width:480px){
-    .grid{ gap:10px; }
+  @media (max-width: 860px){
+    .bottom-grid{ grid-template-columns:1fr; }
   }
 
-  .stat{
+  .chart-wrap{
+    width:100%;
+    height:175px;
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
+    border-radius:16px;
+    padding:10px;
     position:relative;
-    border-radius:20px;
-    padding:2.5px;
-    overflow:hidden;
-    background:var(--card-border);
-    box-shadow:0 6px 18px rgba(232, 74, 138, 0.12);
-    opacity:0;
-    transform:scale(0.92) translateY(12px);
-    transition:
-      opacity 0.5s cubic-bezier(.34,1.56,.64,1),
-      transform 0.5s cubic-bezier(.34,1.56,.64,1),
-      box-shadow 0.3s ease;
   }
-
-  body.page-ready .stat:nth-child(1){ opacity:1; transform:scale(1) translateY(0); transition-delay:0.28s; }
-  body.page-ready .stat:nth-child(2){ opacity:1; transform:scale(1) translateY(0); transition-delay:0.35s; }
-  body.page-ready .stat:nth-child(3){ opacity:1; transform:scale(1) translateY(0); transition-delay:0.42s; }
-  body.page-ready .stat:nth-child(4){ opacity:1; transform:scale(1) translateY(0); transition-delay:0.49s; }
-
-  .stat:hover{
-    transform:translateY(-3px) scale(1.01) !important;
-    transition-delay:0s !important;
-    box-shadow:0 10px 24px rgba(232, 74, 138, 0.22);
-  }
-
-  /* Cahaya gradasi berputar di sekeliling kotak nilai */
-  .stat::before{
-    content:"";
-    position:absolute;
-    top:50%; left:50%;
-    width:220%; height:220%;
-    background:conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      rgba(255, 182, 208, 0.35) 55deg,
-      var(--pink-deep) 110deg,
-      #ffffff 140deg,
-      var(--pink-dark) 175deg,
-      transparent 230deg,
-      transparent 360deg
-    );
-    transform:translate(-50%, -50%) rotate(0deg);
-    animation:borderTravel 3.6s linear infinite;
-    z-index:0;
-  }
-
-  .stat:nth-child(1)::before{ animation-delay:0s; }
-  .stat:nth-child(2)::before{ animation-delay:-0.9s; }
-  .stat:nth-child(3)::before{ animation-delay:-1.8s; }
-  .stat:nth-child(4)::before{ animation-delay:-2.7s; }
-
-  .stat.heater-active{
-    box-shadow:0 6px 22px rgba(255, 159, 67, 0.28);
-  }
-  .stat.heater-active::before{
-    background:conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      #ffd166 70deg,
-      #ff9f43 130deg,
-      #ffffff 155deg,
-      #ff6b6b 195deg,
-      transparent 250deg,
-      transparent 360deg
-    );
-    animation-duration:2.2s;
-  }
-
-  @keyframes borderTravel{
-    0%{ transform:translate(-50%, -50%) rotate(0deg); }
-    100%{ transform:translate(-50%, -50%) rotate(360deg); }
-  }
-
-  .stat-inner{
-    position:relative;
-    z-index:1;
-    background:var(--stat-bg);
-    border-radius:17.5px;
-    padding:18px 12px;
-    text-align:center;
+  .chart-svg{
+    width:100%;
     height:100%;
-    min-height:104px;
+    overflow:visible;
+  }
+  .chart-legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    font-size:.74rem;
+    font-weight:700;
+    margin-top:10px;
+    color:var(--text-muted);
+  }
+  .legend-item{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .legend-dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+  }
+
+  .safety-list{
     display:flex;
     flex-direction:column;
-    justify-content:center;
-    align-items:center;
+    gap:10px;
   }
-
-  .stat .label{
-    font-size:.8rem;
-    font-weight:600;
-    color:var(--text-muted);
-  }
-
-  .stat .value{
-    position:relative;
-    font-size:1.72rem;
-    font-weight:700;
-    margin-top:6px;
-    display:inline-flex;
-    align-items:baseline;
-    justify-content:center;
-    background:linear-gradient(120deg, var(--pink-dark) 20%, var(--pink-deep) 50%, var(--pink-dark) 80%);
-    background-size:200% auto;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    animation:valueShimmer 4s linear infinite;
-    transition:transform 0.3s cubic-bezier(.34,1.56,.64,1);
-  }
-
-  @keyframes valueShimmer{
-    0%{ background-position:200% center; }
-    100%{ background-position:0% center; }
-  }
-
-  .stat .value.updated{
-    animation:valueShimmer 4s linear infinite, valueBounceGlow 0.55s cubic-bezier(.34,1.56,.64,1);
-  }
-
-  @keyframes valueBounceGlow{
-    0%{ transform:scale(1); filter:drop-shadow(0 0 0 rgba(255, 127, 172, 0)); }
-    40%{ transform:scale(1.16); filter:drop-shadow(0 0 10px rgba(255, 127, 172, 0.65)); }
-    100%{ transform:scale(1); filter:drop-shadow(0 0 0 rgba(255, 127, 172, 0)); }
-  }
-
-  .stat .unit{
-    font-size:.88rem;
-    font-weight:700;
-    margin-left:3px;
-    color:var(--text-muted);
-    -webkit-text-fill-color:var(--text-muted);
-  }
-
-  .badge{
-    display:inline-block;
-    padding:5px 16px;
-    border-radius:999px;
-    font-size:.86rem;
-    font-weight:700;
-    letter-spacing:0.3px;
-    -webkit-text-fill-color:initial;
-    transition:all 0.3s ease;
-  }
-  .badge.on{
-    background:linear-gradient(135deg, #6fcf97, #48b878);
-    color:#fff;
-    box-shadow:0 4px 12px rgba(82, 196, 132, 0.35);
-    animation:badgeBreathe 2s ease-in-out infinite;
-  }
-  .badge.off{
-    background:rgba(160, 145, 153, 0.25);
-    color:var(--text-muted);
-  }
-  .badge.alarm{
-    background:linear-gradient(135deg, #ff6b7a, #e83e52);
-    color:#fff;
-    box-shadow:0 4px 16px rgba(255, 92, 108, 0.45);
-    animation:pulse 1s infinite;
-  }
-  .badge.safe{
-    background:linear-gradient(135deg, #6fcf97, #48b878);
-    color:#fff;
-    box-shadow:0 4px 12px rgba(82, 196, 132, 0.3);
-  }
-  @keyframes badgeBreathe{
-    0%, 100%{ transform:scale(1); }
-    50%{ transform:scale(1.05); }
-  }
-  @keyframes pulse{
-    0%, 100%{ transform:scale(1); opacity:1; }
-    50%{ transform:scale(1.06); opacity:.78; }
-  }
-
-  .card.alarm-active{
-    border-color:var(--red-alarm);
-    box-shadow:0 0 24px rgba(255, 92, 108, 0.32);
-  }
-
-  /* ---------- Setpoint & Buttons ---------- */
-  .setpoint-row{
-    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-  }
-  .setpoint-row input[type=number]{
-    width:96px;
-    padding:9px 12px;
+  .safety-item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
     border-radius:14px;
-    border:2px solid var(--pink-mid);
-    font-family:inherit;
-    font-size:1.05rem;
-    font-weight:700;
-    text-align:center;
-    background:var(--stat-bg);
-    color:var(--text);
-    outline:none;
-    transition:border-color 0.2s, box-shadow 0.2s;
+    padding:10px 12px;
+    font-size:.78rem;
   }
-  .setpoint-row input[type=number]:focus{
-    border-color:var(--pink-dark);
-    box-shadow:0 0 0 3px rgba(255, 127, 172, 0.25);
+  .safety-item strong{
+    display:block;
+    color:var(--text-main);
+    margin-bottom:2px;
   }
-
-  button{
-    background:linear-gradient(135deg, var(--pink-deep), var(--pink-dark));
-    color:#fff;
-    border:none;
-    padding:10px 20px;
-    border-radius:14px;
-    font-family:inherit;
-    font-size:.92rem;
-    font-weight:700;
-    cursor:pointer;
-    box-shadow:0 4px 14px rgba(232, 74, 138, 0.28);
-    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
-  }
-  button:hover{
-    transform:translateY(-2px);
-    box-shadow:0 6px 18px rgba(232, 74, 138, 0.38);
-    filter:brightness(1.04);
-  }
-  button:active{
-    transform:scale(.96);
-  }
-
-  /* ---------- Footer & Stacked Toast Notifications ---------- */
-  .status-footer{
-    text-align:center;
-    font-size:.8rem;
-    font-weight:600;
+  .safety-item span{
     color:var(--text-muted);
-    margin-top:20px;
+    line-height:1.35;
   }
 
+  /* ---------- Toast & Footer ---------- */
   .toast-container{
     position:fixed;
-    bottom:20px;
-    right:20px;
+    bottom:18px;
+    right:18px;
     display:flex;
     flex-direction:column;
-    align-items:flex-end;
-    gap:10px;
-    z-index:200;
-    pointer-events:none;
-    max-width:calc(100vw - 32px);
-  }
-  @media (max-width: 600px){
-    .toast-container{
-      right:50%;
-      transform:translateX(50%);
-      align-items:center;
-      bottom:16px;
-    }
-  }
-
-  .toast-item{
-    background:var(--stat-bg);
-    color:var(--text);
-    border:2px solid var(--pink-mid);
-    padding:10px 18px;
-    border-radius:16px;
-    font-size:.85rem;
-    font-weight:700;
-    box-shadow:0 10px 26px rgba(0, 0, 0, 0.16);
-    backdrop-filter:blur(12px);
-    display:flex;
-    align-items:center;
     gap:8px;
+    z-index:500;
+    pointer-events:none;
+  }
+  .toast{
+    background:var(--surface-solid);
+    color:var(--text-main);
+    border:1.5px solid var(--border-strong);
+    padding:10px 16px;
+    border-radius:14px;
+    font-size:.82rem;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(0, 0, 0, 0.15);
     opacity:0;
-    transform:translateY(16px) scale(0.94);
-    transition:opacity 0.3s ease, transform 0.35s cubic-bezier(.16,1,.3,1);
+    transform:translateY(12px);
+    transition:all 0.28s ease;
   }
-  .toast-item.show{
+  .toast.show{
     opacity:1;
-    transform:translateY(0) scale(1);
+    transform:translateY(0);
   }
-  .toast-item.success{
-    border-color:var(--green-ok);
-    background:linear-gradient(135deg, rgba(71, 184, 120, 0.94), rgba(56, 158, 100, 0.94));
-    color:#fff;
-  }
-  .toast-item.error{
-    border-color:var(--red-alarm);
-    background:linear-gradient(135deg, rgba(255, 92, 108, 0.95), rgba(224, 56, 75, 0.95));
-    color:#fff;
-  }
-  .toast-item.info{
-    background:linear-gradient(135deg, var(--pink-deep), var(--pink-dark));
-    border-color:rgba(255,255,255,0.4);
-    color:#fff;
+  .toast.success{ background:var(--green-ok); color:#fff; border-color:transparent; }
+  .toast.error{ background:var(--red-danger); color:#fff; border-color:transparent; }
+  .toast.info{ background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep)); color:#fff; border-color:transparent; }
+
+  footer{
+    text-align:center;
+    margin-top:22px;
+    font-size:.76rem;
+    font-weight:600;
+    color:var(--text-muted);
   }
 </style>
 </head>
 <body>
 
-<!-- Animasi Layar Pembuka saat masuk ke link website -->
-<div class="welcome-overlay" id="welcomeOverlay" title="Klik untuk langsung masuk">
+<!-- Layar Pembuka -->
+<div class="welcome-overlay" id="welcomeOverlay">
   <svg class="welcome-egg" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff6f2" stroke="#ff7fac" stroke-width="4.5"/>
-    <circle cx="37" cy="62" r="4.5" fill="#5a3346"/>
-    <circle cx="63" cy="62" r="4.5" fill="#5a3346"/>
+    <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="4.5"/>
+    <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
+    <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
     <circle cx="38.5" cy="60.5" r="1.5" fill="#fff"/>
     <circle cx="64.5" cy="60.5" r="1.5" fill="#fff"/>
-    <path d="M38 80 Q50 92 62 80" stroke="#e84a8a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <circle cx="25" cy="74" r="6.5" fill="#ffb6d0" opacity=".85"/>
-    <circle cx="75" cy="74" r="6.5" fill="#ffb6d0" opacity=".85"/>
+    <path d="M38 80 Q50 92 62 80" stroke="#df3676" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
+    <circle cx="75" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
   </svg>
-  <h2 class="welcome-title">Inkubator Telur Monitor 🌸</h2>
-  <p class="welcome-sub">Menghubungkan ke Firebase & ESP32...</p>
+  <h2 style="margin:0; color:var(--pink-deep); font-size:1.5rem;">Smart Inkubator PID 🌸</h2>
+  <p style="margin:6px 0 0; color:var(--text-muted); font-size:.88rem; font-weight:600;">Menyinkronkan Telemetri MAX6675, DHT11 & Firebase...</p>
   <div class="welcome-bar"><div class="welcome-bar-fill"></div></div>
 </div>
 
 <div class="bg-decor" id="bgDecor"></div>
 <div class="toast-container" id="toastContainer"></div>
 
-<div class="wrap">
+<div class="container">
 
-  <div class="top-bar">
-    <!-- Indikator Status Koneksi Firebase & ESP32 -->
-    <div class="conn-pills">
-      <div class="conn-badge" id="pillFirebase">
-        <span class="status-dot"></span>
-        <span id="textFirebase">Firebase: Memeriksa...</span>
+  <!-- TOP NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="mascot-btn" id="mascotBtn" title="Klik maskot telur 🥚">
+        <svg width="32" height="38" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="5"/>
+          <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
+          <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
+          <path d="M38 80 Q50 91 62 80" stroke="#df3676" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="25" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
+          <circle cx="75" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
+        </svg>
       </div>
-      <div class="conn-badge" id="pillEsp32">
-        <span class="status-dot"></span>
-        <span id="textEsp32">ESP32: Memeriksa...</span>
+      <div class="brand-text">
+        <h1>Inkubator Telur Monitor <span class="pid-tag">PID Closed-Loop</span></h1>
+        <p>ESP32 Core 3.x • MAX6675 Feedback & DHT11 Ambient</p>
       </div>
     </div>
 
-    <!-- Tombol Suara & Tema -->
-    <div class="controls-pills">
-      <button class="pill-toggle" id="soundToggle" type="button" title="Aktifkan/Matikan Efek Suara">🔊 Suara: ON</button>
-      <button class="pill-toggle" id="themeToggle" type="button" title="Ganti Tema Terang/Gelap">🌙 Mode Gelap</button>
+    <div class="nav-right">
+      <div class="status-pill" id="pillFirebase">
+        <span class="dot"></span>
+        <span id="txtFirebase">Firebase: Cek...</span>
+      </div>
+      <div class="status-pill" id="pillEsp32">
+        <span class="dot"></span>
+        <span id="txtEsp32">ESP32: Cek...</span>
+      </div>
+      <button class="icon-btn" id="btnSound" type="button">🔊 Suara</button>
+      <button class="icon-btn" id="btnTheme" type="button">🌙 Rose Dark</button>
     </div>
+  </nav>
+
+  <!-- BANNER FAULT / OVERHEAT -->
+  <div class="fault-banner" id="faultBanner">
+    <div>
+      <strong>🚨 SISTEM FAULT / OVERHEAT TERDETEKSI!</strong>
+      <span id="faultDesc">Heater CH1 & Kipas 12V dimatikan paksa. Exhaust Fan 5V dikunci pada 100% untuk pendinginan darurat.</span>
+    </div>
+    <span class="chip" style="background:#fff; color:#d92642; border:none;">FAULT LATCHED</span>
   </div>
 
-  <header>
-    <div class="mascot-wrap" id="mascotWrap" title="Klik aku! 🥚">
-      <svg class="egg-mascot" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff6f2" stroke="#ff7fac" stroke-width="4"/>
-        <circle cx="37" cy="62" r="4" fill="#5a3346"/>
-        <circle cx="63" cy="62" r="4" fill="#5a3346"/>
-        <circle cx="38.5" cy="60.5" r="1.3" fill="#fff"/>
-        <circle cx="64.5" cy="60.5" r="1.3" fill="#fff"/>
-        <path d="M38 80 Q50 90 62 80" stroke="#e84a8a" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="26" cy="74" r="6" fill="#ffb6d0" opacity=".75"/>
-        <circle cx="74" cy="74" r="6" fill="#ffb6d0" opacity=".75"/>
-      </svg>
-    </div>
-    <h1>Inkubator Telur Monitor 🌸</h1>
-    <p>Kendali kecepatan kipas & pantau suhu inkubator secara real-time</p>
-  </header>
+  <!-- SECTION 1: HERO PID THERMOCOUPLE & AMBIENT DHT11 -->
+  <div class="hero-grid">
+    <!-- Kiri: MAX6675 Primary PID -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🔥 Sensor Utama PID (MAX6675)</h2>
+        <span class="chip">Feedback Kendali</span>
+      </div>
 
-  <!-- ===================== GRID UTAMA (KIRI: KONTROL, KANAN: TABEL MONITORING) ===================== -->
-  <div class="dashboard-grid">
-
-    <!-- KOLOM KIRI: KONTROL KIPAS & SETPOINT -->
-    <div class="col-left">
-      <div class="card fan-card">
-        <h2>🌀 Kontrol Kecepatan Kipas Sirkulasi</h2>
-
-        <div class="fan-visual" id="fanVisual">
-          <div class="fan-ring"></div>
-          <svg id="fanSvg" class="fan-spin" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="46" fill="#ffe3ef" stroke="#ff7fac" stroke-width="3"/>
-            <g fill="#ff7fac">
-              <path d="M50 50 Q30 10 50 8 Q65 10 50 50 Z"/>
-              <path d="M50 50 Q90 30 92 50 Q90 65 50 50 Z"/>
-              <path d="M50 50 Q70 90 50 92 Q35 90 50 50 Z"/>
-              <path d="M50 50 Q10 70 8 50 Q10 35 50 50 Z"/>
-            </g>
-            <circle cx="50" cy="50" r="9" fill="#e84a8a"/>
-            <circle cx="50" cy="50" r="3.5" fill="#fff6f2"/>
+      <div class="pid-hero-body">
+        <div class="temp-ring-wrap">
+          <svg class="temp-ring-svg" viewBox="0 0 150 150">
+            <defs>
+              <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff9ec4"/>
+                <stop offset="50%" stop-color="#ff5c97"/>
+                <stop offset="100%" stop-color="#df3676"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="75" cy="75" r="65"/>
+            <circle class="ring-fill" id="tempRingFill" cx="75" cy="75" r="65"/>
           </svg>
+          <div class="temp-ring-center">
+            <span class="temp-ring-label">Thermocouple</span>
+            <div class="temp-ring-val"><span id="valMax">--.-</span>°</div>
+            <span class="temp-ring-sub">Target <span id="lblTargetRing">37.5</span>°C</span>
+          </div>
         </div>
 
-        <div class="speed-readout"><span id="speedValue">0</span>%</div>
-
-        <input type="range" id="speedSlider" min="0" max="100" value="0" step="5">
-        <div class="slider-labels"><span>0% (mati)</span><span>100% (maksimum)</span></div>
-
-        <div class="preset-row">
-          <button type="button" class="preset-btn" data-speed="30">30%</button>
-          <button type="button" class="preset-btn" data-speed="50">50%</button>
-          <button type="button" class="preset-btn" data-speed="75">75%</button>
-          <button type="button" class="preset-btn" data-speed="100">100%</button>
-        </div>
-
-        <div class="hint">🥚 Minimal kipas tetap berputar 30% di firmware ESP32 agar panas selalu merata, walau slider ini diset lebih rendah.</div>
-      </div>
-
-      <div class="card">
-        <h2>🎯 Setpoint Suhu Heater</h2>
-        <div class="setpoint-row">
-          <input type="number" id="setpointInput" step="0.1" value="37.5"> <span style="font-weight:700;">°C</span>
-          <button id="btnSetpoint">Simpan Setpoint</button>
-        </div>
-        <div class="hint">Heater akan menyala otomatis jika suhu ruang (DHT22) di bawah nilai ini.</div>
-      </div>
-    </div>
-
-    <!-- KOLOM KANAN: TABEL PEMANTAUAN REAL-TIME & KEAMANAN -->
-    <div class="col-right">
-      <div class="card">
-        <h2>📊 Tabel Pemantauan Real-time</h2>
-        <div class="grid">
-          <div class="stat">
-            <div class="stat-inner">
-              <div class="label">Suhu Ruang (DHT22)</div>
-              <div class="value" id="valSuhuDht"><span id="suhuDht">--</span><span class="unit">°C</span></div>
+        <div class="pid-metrics">
+          <div class="pid-row-stats">
+            <div class="mini-box">
+              <div class="lbl">Setpoint Aktif</div>
+              <div class="val"><span id="valSetpoint">37.5</span> °C</div>
+            </div>
+            <div class="mini-box">
+              <div class="lbl">Error PID (ΔT)</div>
+              <div class="val" id="valErrorPid">-- °C</div>
             </div>
           </div>
-          <div class="stat">
-            <div class="stat-inner">
-              <div class="label">Kelembapan</div>
-              <div class="value" id="valKelembapan"><span id="kelembapan">--</span><span class="unit">%</span></div>
+
+          <div class="pid-bar-card">
+            <div class="pid-bar-top">
+              <span>⚡ Output Daya PID</span>
+              <span style="color:var(--pink-deep);" id="valPidOut">0.0%</span>
             </div>
-          </div>
-          <div class="stat">
-            <div class="stat-inner">
-              <div class="label">Suhu Thermocouple</div>
-              <div class="value" id="valSuhuMax"><span id="suhuMax">--</span><span class="unit">°C</span></div>
+            <div class="pid-bar-track">
+              <div class="pid-min-marker" title="Ambang Minimum Relay: 20%"></div>
+              <div class="pid-bar-fill" id="pidBarFill"></div>
             </div>
-          </div>
-          <div class="stat" id="statHeater">
-            <div class="stat-inner">
-              <div class="label">Status Heater</div>
-              <div class="value" id="valHeater"><span id="badgeHeater" class="badge off">OFF</span></div>
+            <div class="pid-bar-note">
+              Jendela <b>Time-Proportional 5 menit</b>. Heater aktif jika Output PID ≥ <b>20%</b> (jeda switching relay min. 60 dtk).
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="card" id="alarmCard">
-        <h2>🚨 Status Keamanan</h2>
-        <div style="text-align:center; margin:4px 0;">
-          <span id="badgeAlarm" class="badge safe">AMAN 🌸</span>
-        </div>
-        <div class="hint" style="text-align:center;">Failsafe thermocouple berjalan lokal di ESP32 — tetap aktif walau koneksi ke halaman ini terputus.</div>
+    <!-- Kanan: DHT11 Monitoring -->
+    <section class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="card-header">
+        <h2 class="card-title">🌡️ Monitoring Ruang (DHT11)</h2>
+        <span class="chip">Sekunder</span>
       </div>
-    </div>
 
+      <div class="ambient-stack">
+        <div class="ambient-card">
+          <div class="ambient-info">
+            <div class="title">Suhu Ruang Inkubator</div>
+            <div class="big-num"><span id="valSuhuDht">--.-</span> °C</div>
+            <div class="desc">Sensor monitoring udara ruang</div>
+          </div>
+          <div class="ambient-icon">🌸</div>
+        </div>
+
+        <div class="ambient-card">
+          <div class="ambient-info">
+            <div class="title">Kelembapan Udara (RH)</div>
+            <div class="big-num"><span id="valHumDht">--</span> %</div>
+            <div class="desc" id="humAdvice">Ideal penetasan: 55% – 65%</div>
+          </div>
+          <div class="ambient-icon">💧</div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="status-footer" id="footerStatus">
-    Sinkronisasi otomatis setiap 2.5 detik • 🌸 Kawaii Incubator Dashboard
+  <!-- SECTION 2: 3 AKTUATOR HARDWARE -->
+  <div class="actuator-grid">
+    <!-- Relay CH1 Heater -->
+    <div class="act-card" id="cardHeater">
+      <div class="act-left">
+        <div class="act-icon">♨️</div>
+        <div>
+          <div class="act-title">Relay CH1 • Heater</div>
+          <div class="act-sub">GPIO 26 • Time-Proportional</div>
+        </div>
+      </div>
+      <span class="state-pill off" id="pillHeater">OFF</span>
+    </div>
+
+    <!-- Relay CH2 Kipas 12V -->
+    <div class="act-card" id="cardFan12v">
+      <div class="act-left">
+        <div class="act-icon">🌬️</div>
+        <div>
+          <div class="act-title">Relay CH2 • Kipas 12V</div>
+          <div class="act-sub">GPIO 25 • Sinkron Heater CH1</div>
+        </div>
+      </div>
+      <span class="state-pill off" id="pillFan12v">OFF</span>
+    </div>
+
+    <!-- Exhaust Fan 5V L298N -->
+    <div class="act-card is-fan-on" id="cardExhaust">
+      <div class="act-left">
+        <div class="act-icon">🌀</div>
+        <div>
+          <div class="act-title">Exhaust Fan 5V (PWM)</div>
+          <div class="act-sub" id="exhaustModeTxt">L298N • Min. 30% Aktif</div>
+        </div>
+      </div>
+      <span class="state-pill fan-on" id="pillExhaust">30%</span>
+    </div>
   </div>
+
+  <!-- SECTION 3: KENDALI SETPOINT & EXHAUST FAN -->
+  <div class="control-grid">
+    <!-- Kendali Setpoint Suhu -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🎯 Pengaturan Setpoint Suhu</h2>
+        <span class="chip">30.0°C – 40.0°C</span>
+      </div>
+
+      <div class="sp-control-box">
+        <button type="button" class="step-btn" id="btnSpMinus" title="Kurangi 0.1°C">−</button>
+        <div class="sp-input-wrap">
+          <input type="number" id="inputSetpoint" min="30.0" max="40.0" step="0.1" value="37.5">
+          <span style="font-weight:800; color:var(--pink-deep); font-size:1.1rem;">°C</span>
+        </div>
+        <button type="button" class="step-btn" id="btnSpPlus" title="Tambah 0.1°C">+</button>
+      </div>
+
+      <div class="preset-group">
+        <button type="button" class="chip-btn sp-preset" data-sp="37.0">37.0°C</button>
+        <button type="button" class="chip-btn sp-preset" data-sp="37.5">37.5°C</button>
+        <button type="button" class="chip-btn sp-preset" data-sp="37.8">37.8°C</button>
+        <button type="button" class="chip-btn sp-preset" data-sp="38.0">38.0°C</button>
+      </div>
+
+      <button type="button" class="primary-btn" id="btnSaveSetpoint">Simpan Setpoint ke ESP32</button>
+
+      <div class="helper-note">
+        🛡️ Proteksi <b>Over Temperature</b> otomatis aktif jika suhu MAX6675 mencapai <b id="txtAlarmLimit">40.5°C</b> (Setpoint + 3.0°C).
+      </div>
+    </section>
+
+    <!-- Kendali Exhaust Fan 5V -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🌀 Kendali Exhaust Fan 5V</h2>
+        <span class="chip">PWM L298N</span>
+      </div>
+
+      <div class="fan-stage">
+        <svg class="fan-rotor" id="fanSvg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#ffe4f0" stroke="#ff5c97" stroke-width="3.5"/>
+          <g fill="#ff5c97">
+            <path d="M50 50 Q30 10 50 8 Q65 10 50 50 Z"/>
+            <path d="M50 50 Q90 30 92 50 Q90 65 50 50 Z"/>
+            <path d="M50 50 Q70 90 50 92 Q35 90 50 50 Z"/>
+            <path d="M50 50 Q10 70 8 50 Q10 35 50 50 Z"/>
+          </g>
+          <circle cx="50" cy="50" r="9" fill="#df3676"/>
+          <circle cx="50" cy="50" r="3.5" fill="#fff"/>
+        </svg>
+
+        <div class="fan-readouts">
+          <div class="fan-val-box">
+            <div class="lbl">Target Slider Web</div>
+            <div class="num"><span id="txtFanTarget">60</span>%</div>
+          </div>
+          <div class="fan-val-box">
+            <div class="lbl">Aktual Berjalan (ESP32)</div>
+            <div class="num actual"><span id="txtFanActual">60</span>%</div>
+          </div>
+        </div>
+      </div>
+
+      <input type="range" id="fanSlider" min="0" max="100" step="5" value="60">
+      <div class="range-scale">
+        <span>0%</span>
+        <span>30% (Min. Firmware)</span>
+        <span>60%</span>
+        <span>100%</span>
+      </div>
+
+      <div class="preset-group">
+        <button type="button" class="chip-btn fan-preset" data-fan="30">30%</button>
+        <button type="button" class="chip-btn fan-preset" data-fan="50">50%</button>
+        <button type="button" class="chip-btn fan-preset" data-fan="60">60%</button>
+        <button type="button" class="chip-btn fan-preset" data-fan="80">80%</button>
+        <button type="button" class="chip-btn fan-preset" data-fan="100">100%</button>
+      </div>
+
+      <div class="helper-note">
+        🥚 Firmware mengunci batas bawah <b>30%</b> agar sirkulasi udara tetap terjaga, dan otomatis memacu <b>100%</b> jika terjadi Fault/Overheat.
+      </div>
+    </section>
+  </div>
+
+  <!-- SECTION 4: GRAFIK TREN SUHU & STATUS FAILSAFE -->
+  <div class="bottom-grid">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">📈 Grafik Tren Suhu Real-Time</h2>
+        <span class="chip" id="chartPointsCount">Menunggu data...</span>
+      </div>
+
+      <div class="chart-wrap">
+        <svg class="chart-svg" id="trendSvg" viewBox="0 0 500 150" preserveAspectRatio="none">
+          <!-- Grid lines -->
+          <line x1="0" y1="30" x2="500" y2="30" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
+          <line x1="0" y1="75" x2="500" y2="75" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
+          <line x1="0" y1="120" x2="500" y2="120" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
+          <!-- Setpoint line -->
+          <polyline id="lineSetpoint" fill="none" stroke="#ff8c38" stroke-width="2" stroke-dasharray="5 4" points=""/>
+          <!-- DHT11 line -->
+          <polyline id="lineDht" fill="none" stroke="#9b72cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points=""/>
+          <!-- MAX6675 line -->
+          <polyline id="lineMax" fill="none" stroke="#df3676" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points=""/>
+        </svg>
+      </div>
+
+      <div class="chart-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#df3676;"></span>MAX6675 (PID)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#9b72cf;"></span>DHT11 (Ruang)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ff8c38;"></span>Setpoint</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🛡️ Status Keamanan & Failsafe</h2>
+        <span class="state-pill fan-on" id="pillSafetyStatus">AMAN 🌸</span>
+      </div>
+
+      <div class="safety-list">
+        <div class="safety-item">
+          <span style="font-size:1.1rem;">🔥</span>
+          <div>
+            <strong>Proteksi Over Temperature</strong>
+            <span>Memutus Heater & memacu Exhaust 100% jika suhu MAX6675 ≥ Setpoint + 3.0°C.</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <span style="font-size:1.1rem;">🔌</span>
+          <div>
+            <strong>Deteksi Error Sensor MAX6675</strong>
+            <span>Otomatis masuk mode Fault Latched jika pembacaan thermocouple gagal 3x berturut-turut.</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <span style="font-size:1.1rem;">🔒</span>
+          <div>
+            <strong>Sistem Fault Latched</strong>
+            <span>Saat Fault aktif, status terkunci demi keamanan hingga perangkat ESP32 di-reset secara fisik.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    🌸 Smart Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
+  </footer>
 
 </div>
 
 <script>
 /* =========================================================
-   WELCOME ENTRANCE ANIMATION
-   ========================================================= */
-const welcomeOverlay = document.getElementById('welcomeOverlay');
-let pageEntered = false;
-
-function enterPage(){
-  if(pageEntered) return;
-  pageEntered = true;
-  welcomeOverlay.classList.add('hide');
-  document.body.classList.add('page-ready');
-  setTimeout(() => {
-    if(welcomeOverlay.parentNode) welcomeOverlay.remove();
-  }, 700);
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  setTimeout(enterPage, 950);
-});
-welcomeOverlay.addEventListener('click', enterPage);
-
-/* =========================================================
-   SOUND EFFECTS (Web Audio API - Tanpa File Eksternal)
-   ========================================================= */
-const SoundFX = (() => {
-  let ctx = null;
-  let enabled = true;
-  let lastSliderSoundTime = 0;
-
-  function getContext(){
-    if(!ctx){
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if(AudioCtx) ctx = new AudioCtx();
-    }
-    if(ctx && ctx.state === 'suspended'){
-      ctx.resume().catch(() => {});
-    }
-    return ctx;
-  }
-
-  function playTone(freq, endFreq, duration, type = 'sine', volume = 0.08, delay = 0){
-    if(!enabled) return;
-    const audio = getContext();
-    if(!audio) return;
-
-    const now = audio.currentTime + delay;
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if(endFreq && endFreq !== freq){
-      osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-    }
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-    osc.connect(gain);
-    gain.connect(audio.destination);
-
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
-  }
-
-  return {
-    isEnabled(){ return enabled; },
-    toggle(){
-      enabled = !enabled;
-      if(enabled) this.playChime();
-      return enabled;
-    },
-    unlock(){ getContext(); },
-    playPop(baseFreq = 520){
-      playTone(baseFreq, baseFreq * 1.45, 0.11, 'sine', 0.07);
-    },
-    playSliderTick(percent){
-      const now = performance.now();
-      if(now - lastSliderSoundTime < 65) return;
-      lastSliderSoundTime = now;
-      const freq = 380 + (Number(percent) * 4.2);
-      playTone(freq, freq * 1.25, 0.08, 'sine', 0.055);
-    },
-    playChime(){
-      playTone(1046.5, 1046.5, 0.16, 'sine', 0.075, 0);
-      playTone(1318.5, 1318.5, 0.22, 'sine', 0.075, 0.08);
-      playTone(1568.0, 1568.0, 0.28, 'sine', 0.065, 0.16);
-    },
-    playConnect(){
-      playTone(880, 1174.66, 0.15, 'sine', 0.065, 0);
-      playTone(1318.5, 1568.0, 0.22, 'sine', 0.065, 0.1);
-    },
-    playDisconnect(){
-      playTone(587.33, 392.0, 0.22, 'triangle', 0.08, 0);
-      playTone(440.0, 329.63, 0.26, 'triangle', 0.08, 0.18);
-    },
-    playSensorTick(){
-      playTone(987.77, 1174.66, 0.09, 'sine', 0.025, 0);
-    },
-    playMascot(){
-      playTone(660, 880, 0.11, 'triangle', 0.08, 0);
-      playTone(880, 1180, 0.15, 'triangle', 0.08, 0.09);
-    },
-    playAlarm(){
-      playTone(880, 620, 0.22, 'triangle', 0.09, 0);
-      playTone(880, 620, 0.22, 'triangle', 0.09, 0.26);
-    }
-  };
-})();
-
-['pointerdown', 'keydown'].forEach(evt => {
-  window.addEventListener(evt, () => SoundFX.unlock(), { once: true });
-});
-
-const soundToggle = document.getElementById('soundToggle');
-soundToggle.addEventListener('click', () => {
-  const isOn = SoundFX.toggle();
-  soundToggle.textContent = isOn ? "🔊 Suara: ON" : "🔇 Suara: OFF";
-  soundToggle.classList.toggle('muted', !isOn);
-});
-
-/* =========================================================
-   STACKED TOAST NOTIFICATION SYSTEM
-   ========================================================= */
-function showNotification(message, type = 'info', duration = 3400){
-  const container = document.getElementById('toastContainer');
-  const item = document.createElement('div');
-  item.className = `toast-item ${type}`;
-  item.textContent = message;
-  container.appendChild(item);
-
-  requestAnimationFrame(() => {
-    item.classList.add('show');
-  });
-
-  setTimeout(() => {
-    item.classList.remove('show');
-    setTimeout(() => item.remove(), 350);
-  }, duration);
-}
-
-/* =========================================================
-   THEME TOGGLE & INTERACTIVE MICRO-EFFECTS
-   ========================================================= */
-const themeToggle = document.getElementById('themeToggle');
-const rootEl = document.documentElement;
-
-function updateThemeButton(){
-  const isDark = rootEl.getAttribute('data-theme') === 'dark' ||
-    (!rootEl.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  themeToggle.textContent = isDark ? "🌸 Mode Terang" : "🌙 Mode Gelap";
-}
-updateThemeButton();
-
-themeToggle.addEventListener('click', () => {
-  const isCurrentlyDark = rootEl.getAttribute('data-theme') === 'dark' ||
-    (!rootEl.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  const nextTheme = isCurrentlyDark ? 'light' : 'dark';
-  rootEl.setAttribute('data-theme', nextTheme);
-  updateThemeButton();
-  SoundFX.playPop(isCurrentlyDark ? 640 : 440);
-});
-
-/* =========================================================
-   SMOOTH NUMBER ROLLING & VALUE BOUNCE ANIMATION
-   ========================================================= */
-const sensorState = {
-  suhuDht: null,
-  kelembapan: null,
-  suhuMax: null,
-  statusHeater: null
-};
-
-function animateSensorNumber(key, wrapperId, spanId, targetNum, decimals = 1){
-  const wrapper = document.getElementById(wrapperId);
-  const span = document.getElementById(spanId);
-  if(!wrapper || !span) return false;
-
-  const numericTarget = Number(targetNum);
-  if(isNaN(numericTarget)){
-    span.textContent = targetNum;
-    return false;
-  }
-
-  const prev = sensorState[key];
-  const formattedTarget = numericTarget.toFixed(decimals);
-
-  if(prev !== null && prev.toFixed(decimals) === formattedTarget){
-    return false;
-  }
-
-  wrapper.classList.remove('updated');
-  void wrapper.offsetWidth;
-  wrapper.classList.add('updated');
-
-  if(prev === null){
-    sensorState[key] = numericTarget;
-    span.textContent = formattedTarget;
-    return false;
-  }
-
-  const startVal = prev;
-  sensorState[key] = numericTarget;
-  const duration = 500;
-  const startTime = performance.now();
-
-  function step(now){
-    const progress = Math.min((now - startTime) / duration, 1);
-    const ease = 1 - Math.pow(1 - progress, 3);
-    const current = startVal + (numericTarget - startVal) * ease;
-    span.textContent = current.toFixed(decimals);
-    if(progress < 1){
-      requestAnimationFrame(step);
-    }else{
-      span.textContent = formattedTarget;
-    }
-  }
-  requestAnimationFrame(step);
-  return true;
-}
-
-const mascotWrap = document.getElementById('mascotWrap');
-mascotWrap.addEventListener('click', (e) => {
-  mascotWrap.classList.remove('happy');
-  void mascotWrap.offsetWidth;
-  mascotWrap.classList.add('happy');
-  SoundFX.playMascot();
-  spawnSparkles(e.clientX, e.clientY, ['🌸', '💖', '✨', '🥚']);
-});
-
-function spawnSparkles(x, y, symbols = ['🌸', '✨']){
-  for(let i = 0; i < 5; i++){
-    const s = document.createElement('span');
-    s.className = 'click-sparkle';
-    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    const angle = (Math.PI * 2 * i) / 5 + (Math.random() * 0.5);
-    const dist = 24 + Math.random() * 28;
-    s.style.left = x + 'px';
-    s.style.top = y + 'px';
-    s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-    s.style.setProperty('--dy', Math.sin(angle) * dist - 10 + 'px');
-    document.body.appendChild(s);
-    setTimeout(() => s.remove(), 750);
-  }
-}
-
-document.addEventListener('click', (e) => {
-  if(e.target.closest('button, input, .mascot-wrap, .welcome-overlay')) return;
-  SoundFX.playPop(580);
-  spawnSparkles(e.clientX, e.clientY, ['🌸', '✨']);
-});
-
-/* =========================================================
-   KONEKSI FIREBASE & DETEKSI STATUS ESP32
+   KONFIGURASI FIREBASE RTDB
    ========================================================= */
 const FIREBASE_HOST = "https://project-incubator-e66a2-default-rtdb.firebaseio.com";
 const FIREBASE_AUTH = "oLOMh7rY9SjMC03w7gmjrcBf7dHxUPs5faTkVd40";
 const PATH = "/inkubator";
 
-let isUserDraggingSlider = false;
-let firebaseConnected = null;
-let esp32Connected = null;
-let lastHeartbeatVal = null;
-let lastEsp32SeenAt = 0;
-
-async function fbGetAll(){
-  const res = await fetch(`${FIREBASE_HOST}${PATH}.json?auth=${FIREBASE_AUTH}`);
-  if(!res.ok) throw new Error("Gagal membaca data Firebase");
-  return res.json();
-}
-
-async function fbSet(key, value){
-  const res = await fetch(`${FIREBASE_HOST}${PATH}/${key}.json?auth=${FIREBASE_AUTH}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(value)
-  });
-  if(!res.ok) throw new Error("Gagal menyimpan " + key);
-  return res.json();
-}
-
-function updateConnectionStatus(isFbOk, isEspOk){
-  const pillFb = document.getElementById('pillFirebase');
-  const textFb = document.getElementById('textFirebase');
-  const pillEsp = document.getElementById('pillEsp32');
-  const textEsp = document.getElementById('textEsp32');
-
-  // --- Status Firebase ---
-  if(firebaseConnected !== isFbOk){
-    firebaseConnected = isFbOk;
-    pillFb.classList.toggle('connected', isFbOk);
-    pillFb.classList.toggle('disconnected', !isFbOk);
-    textFb.textContent = isFbOk ? "Firebase: Terhubung" : "Firebase: Terputus";
-
-    if(isFbOk){
-      showNotification("🔥 Terhubung ke Firebase!", "success", 3200);
-      SoundFX.playConnect();
-    }else{
-      showNotification("⚠️ Terputus dari Firebase & ESP32!", "error", 4200);
-      SoundFX.playDisconnect();
-    }
-  }
-
-  // --- Status ESP32 ---
-  const effectiveEsp = isFbOk ? isEspOk : false;
-  if(esp32Connected !== effectiveEsp){
-    const prevEsp = esp32Connected;
-    esp32Connected = effectiveEsp;
-    pillEsp.classList.toggle('connected', effectiveEsp);
-    pillEsp.classList.toggle('disconnected', !effectiveEsp);
-    textEsp.textContent = effectiveEsp ? "ESP32: Terhubung" : "ESP32: Terputus";
-
-    // Tampilkan notifikasi ESP32 hanya jika perubahan terjadi saat Firebase terhubung
-    // (jika Firebase putus, notifikasi gabungan sudah muncul di atas)
-    if(isFbOk){
-      const delay = (prevEsp === null) ? 350 : 0;
-      setTimeout(() => {
-        if(effectiveEsp){
-          showNotification("🤖 Terhubung ke ESP32!", "success", 3400);
-          SoundFX.playConnect();
-        }else{
-          showNotification("⚠️ Terputus dari ESP32!", "error", 4200);
-          SoundFX.playDisconnect();
-        }
-      }, delay);
-    }
-  }
-}
-
-function checkEsp32Online(data){
-  if(!data || typeof data !== 'object') return false;
-
-  // 1. Cek jika ESP32 mengirim status boolean eksplisit
-  if(data.esp32_online === false || data.status_esp32 === false) return false;
-
-  // 2. Cek jika ESP32 mengirim heartbeat / uptime / millis / timestamp
-  const hb = data.heartbeat ?? data.uptime ?? data.millis ?? data.last_update ?? data.timestamp;
-  if(hb !== undefined && hb !== null){
-    const hbStr = String(hb);
-    if(lastHeartbeatVal !== hbStr){
-      lastHeartbeatVal = hbStr;
-      lastEsp32SeenAt = Date.now();
-    }
-    return (Date.now() - lastEsp32SeenAt) < 12000;
-  }
-
-  // 3. Fallback: pastikan data sensor dari ESP32 tersedia di Firebase
-  const hasTelemetry = (data.suhu_dht !== undefined && data.suhu_dht !== null) ||
-                       (data.suhu_thermocouple !== undefined && data.suhu_thermocouple !== null);
-  return hasTelemetry;
-}
-
-function updateFanVisual(speed){
-  const val = Number(speed) || 0;
-  const slider = document.getElementById('speedSlider');
-  slider.value = val;
-  slider.style.setProperty('--fill', val + '%');
-  document.getElementById('speedValue').textContent = val;
-
-  const dur = val > 0 ? Math.max(0.28, 4 - val / 28) : 0;
-  document.getElementById('fanSvg').style.animationDuration = dur + "s";
-  document.getElementById('fanVisual').classList.toggle('active', val > 0);
-}
-
-async function refreshData(){
-  try{
-    const data = await fbGetAll();
-    const isEspOnline = checkEsp32Online(data);
-    updateConnectionStatus(true, isEspOnline);
-
-    const suhuDht = data?.suhu_dht;
-    const kelembapan = data?.kelembapan;
-    const suhuMax = data?.suhu_thermocouple;
-    const statusHeater = data?.status_heater;
-    const alarm = data?.alarm;
-    const speedKipas = data?.speed_kipas;
-    const setpointSuhu = data?.setpoint_suhu;
-
-    const changed1 = animateSensorNumber('suhuDht', 'valSuhuDht', 'suhuDht', suhuDht ?? 0, 1);
-    const changed2 = animateSensorNumber('kelembapan', 'valKelembapan', 'kelembapan', kelembapan ?? 0, 0);
-    const changed3 = animateSensorNumber('suhuMax', 'valSuhuMax', 'suhuMax', suhuMax ?? 0, 1);
-
-    const heaterBool = Boolean(statusHeater);
-    if(sensorState.statusHeater !== null && sensorState.statusHeater !== heaterBool){
-      const valHeater = document.getElementById('valHeater');
-      valHeater.classList.remove('updated');
-      void valHeater.offsetWidth;
-      valHeater.classList.add('updated');
-    }
-    sensorState.statusHeater = heaterBool;
-
-    const badgeHeater = document.getElementById('badgeHeater');
-    badgeHeater.textContent = heaterBool ? "ON" : "OFF";
-    badgeHeater.className = "badge " + (heaterBool ? "on" : "off");
-    document.getElementById('statHeater').classList.toggle('heater-active', heaterBool);
-
-    const alarmBool = Boolean(alarm);
-    const badgeAlarm = document.getElementById('badgeAlarm');
-    badgeAlarm.textContent = alarmBool ? "OVERHEAT! 🔥" : "AMAN 🌸";
-    badgeAlarm.className = "badge " + (alarmBool ? "alarm" : "safe");
-    document.getElementById('alarmCard').classList.toggle('alarm-active', alarmBool);
-
-    if(alarmBool){
-      SoundFX.playAlarm();
-    }else if(changed1 || changed2 || changed3){
-      SoundFX.playSensorTick();
-    }
-
-    if(!isUserDraggingSlider && typeof speedKipas === "number"){
-      updateFanVisual(speedKipas);
-    }
-    if(typeof setpointSuhu === "number" && document.activeElement.id !== "setpointInput"){
-      document.getElementById('setpointInput').value = setpointSuhu;
-    }
-  }catch(e){
-    console.error(e);
-    updateConnectionStatus(false, false);
-  }
-}
-
-// ---- slider kipas ----
-const slider = document.getElementById('speedSlider');
-slider.addEventListener('input', () => {
-  isUserDraggingSlider = true;
-  updateFanVisual(slider.value);
-  SoundFX.playSliderTick(slider.value);
-});
-slider.addEventListener('change', async () => {
-  try{
-    await fbSet("speed_kipas", Number(slider.value));
-    SoundFX.playPop(720);
-    showNotification(`🌀 Kipas diatur ke ${slider.value}%`, "info", 2200);
-  }catch(e){
-    console.error(e);
-    showNotification("❌ Gagal mengirim kecepatan kipas", "error", 2600);
-  }
-  setTimeout(() => isUserDraggingSlider = false, 1500);
-});
-
-// ---- tombol preset kecepatan kipas ----
-document.querySelectorAll('.preset-btn').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    const targetSpeed = Number(btn.dataset.speed);
-    isUserDraggingSlider = true;
-    updateFanVisual(targetSpeed);
-    SoundFX.playChime();
-    try{
-      await fbSet("speed_kipas", targetSpeed);
-      showNotification(`🌀 Kipas diatur ke ${targetSpeed}%`, "info", 2200);
-    }catch(e){
-      console.error(e);
-      showNotification("❌ Gagal mengirim kecepatan kipas", "error", 2600);
-    }
-    setTimeout(() => isUserDraggingSlider = false, 1500);
-  });
-});
-
-// ---- setpoint suhu ----
-document.getElementById('btnSetpoint').addEventListener('click', async () => {
-  const val = parseFloat(document.getElementById('setpointInput').value);
-  if(isNaN(val)) return;
-  try{
-    await fbSet("setpoint_suhu", val);
-    SoundFX.playChime();
-    const btn = document.getElementById('btnSetpoint');
-    const old = btn.textContent;
-    btn.textContent = "Tersimpan ✓";
-    showNotification(`🎯 Setpoint ${val.toFixed(1)}°C tersimpan!`, "info", 2400);
-    setTimeout(() => btn.textContent = old, 1200);
-  }catch(e){
-    console.error(e);
-    showNotification("❌ Gagal menyimpan setpoint", "error", 2600);
-  }
-});
-
-// ---- polling tiap 2.5 detik ----
-refreshData();
-setInterval(refreshData, 2500);
-
 /* =========================================================
-   DEKORASI: kelopak sakura jatuh + telur-telur lucu di background
+   WELCOME OVERLAY & SAKURA DECOR
    ========================================================= */
-(function decor(){
-  const container = document.getElementById('bgDecor');
+const welcomeOverlay = document.getElementById('welcomeOverlay');
+function closeWelcome(){
+  if(!welcomeOverlay) return;
+  welcomeOverlay.classList.add('hide');
+  setTimeout(() => welcomeOverlay.remove(), 600);
+}
+window.addEventListener('DOMContentLoaded', () => setTimeout(closeWelcome, 850));
+welcomeOverlay.addEventListener('click', closeWelcome);
 
-  for(let i = 0; i < 24; i++){
+(function initDecor(){
+  const bg = document.getElementById('bgDecor');
+  for(let i = 0; i < 18; i++){
     const p = document.createElement('div');
     p.className = 'petal';
-    p.style.left = Math.random() * 100 + "%";
-    p.style.animationDuration = (7 + Math.random() * 8) + "s";
-    p.style.animationDelay = (-Math.random() * 12) + "s";
-    p.style.opacity = 0.35 + Math.random() * 0.4;
-    const size = 10 + Math.random() * 11;
-    p.style.width = size + "px";
-    p.style.height = size + "px";
-    container.appendChild(p);
+    p.style.left = (Math.random() * 100) + '%';
+    const sz = 9 + Math.random() * 10;
+    p.style.width = sz + 'px';
+    p.style.height = sz + 'px';
+    p.style.animationDuration = (8 + Math.random() * 8) + 's';
+    p.style.animationDelay = (-Math.random() * 10) + 's';
+    bg.appendChild(p);
+  }
+})();
+
+/* =========================================================
+   WEB AUDIO SOUND EFFECTS
+   ========================================================= */
+const SoundFX = (() => {
+  let ctx = null;
+  let enabled = true;
+  function tone(f1, f2, dur, type = 'sine', vol = 0.06, delay = 0){
+    if(!enabled) return;
+    if(!ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) ctx = new AC();
+    }
+    if(!ctx) return;
+    if(ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f1, t);
+    if(f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+  return {
+    toggle(){ enabled = !enabled; if(enabled) this.chime(); return enabled; },
+    pop(f = 560){ tone(f, f * 1.35, 0.1, 'sine', 0.055); },
+    chime(){
+      tone(1046.5, 1046.5, 0.14, 'sine', 0.06, 0);
+      tone(1318.5, 1318.5, 0.18, 'sine', 0.06, 0.08);
+      tone(1568.0, 1568.0, 0.24, 'sine', 0.05, 0.16);
+    },
+    alarm(){
+      tone(880, 620, 0.2, 'triangle', 0.08, 0);
+      tone(880, 620, 0.2, 'triangle', 0.08, 0.24);
+    }
+  };
+})();
+
+const btnSound = document.getElementById('btnSound');
+btnSound.addEventListener('click', () => {
+  const on = SoundFX.toggle();
+  btnSound.textContent = on ? '🔊 Suara' : '🔇 Bisu';
+});
+
+const btnTheme = document.getElementById('btnTheme');
+btnTheme.addEventListener('click', () => {
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  btnTheme.textContent = isDark ? '🌙 Rose Dark' : '🌸 White Pink';
+  SoundFX.pop(isDark ? 640 : 460);
+});
+
+document.getElementById('mascotBtn').addEventListener('click', () => {
+  SoundFX.chime();
+  showToast('🥚 Sistem PID siap menjaga kehangatan telur!', 'info');
+});
+
+/* =========================================================
+   TOAST NOTIFICATION
+   ========================================================= */
+function showToast(msg, type = 'info', ms = 3000){
+  const box = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  box.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 300);
+  }, ms);
+}
+
+/* =========================================================
+   FIREBASE REST HELPERS
+   ========================================================= */
+async function fbGetAll(){
+  const res = await fetch(`${FIREBASE_HOST}${PATH}.json?auth=${FIREBASE_AUTH}`);
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+async function fbSet(key, val){
+  const res = await fetch(`${FIREBASE_HOST}${PATH}/${key}.json?auth=${FIREBASE_AUTH}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(val)
+  });
+  if(!res.ok) throw new Error('Gagal menulis ' + key);
+  return res.json();
+}
+
+/* =========================================================
+   STATE & TREND CHART HISTORY
+   ========================================================= */
+let fbOnline = null;
+let espOnline = null;
+let lastHb = null;
+let lastHbTime = 0;
+let isDraggingFan = false;
+let prevAlarmState = false;
+let lastAlarmBeep = 0;
+
+const historyMax = [];
+const historyDht = [];
+const historySp  = [];
+const MAX_POINTS = 32;
+
+function updateTrendChart(){
+  const n = historyMax.length;
+  document.getElementById('chartPointsCount').textContent = n > 0 ? `${n} sampel terakhir` : 'Menunggu data...';
+  if(n < 2) return;
+
+  const allVals = [...historyMax, ...historyDht, ...historySp].filter(v => typeof v === 'number' && !isNaN(v));
+  if(allVals.length === 0) return;
+
+  let minV = Math.min(...allVals) - 1.0;
+  let maxV = Math.max(...allVals) + 1.0;
+  if(maxV - minV < 3){
+    const mid = (maxV + minV) / 2;
+    minV = mid - 1.5;
+    maxV = mid + 1.5;
   }
 
-  const eggPositions = [
-    {top:"8%", left:"3%", size:68, rot:-10, delay:"0s"},
-    {top:"22%", left:"92%", size:54, rot:12, delay:"1.2s"},
-    {top:"48%", left:"2%", size:50, rot:8, delay:"2.4s"},
-    {top:"65%", left:"93%", size:64, rot:-8, delay:"0.8s"},
-    {top:"84%", left:"5%", size:58, rot:14, delay:"1.8s"},
-    {top:"91%", left:"86%", size:50, rot:-14, delay:"3s"},
-  ];
-  eggPositions.forEach(pos => {
-    const div = document.createElement('div');
-    div.className = 'egg-bg';
-    div.style.top = pos.top;
-    div.style.left = pos.left;
-    div.style.width = pos.size + "px";
-    div.style.setProperty('--rot', pos.rot + "deg");
-    div.style.animationDelay = pos.delay;
-    div.innerHTML = `
-      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="50" cy="70" rx="42" ry="55" fill="#ff7fac"/>
-        <circle cx="37" cy="62" r="4" fill="#5a3346"/>
-        <circle cx="63" cy="62" r="4" fill="#5a3346"/>
-        <path d="M38 80 Q50 88 62 80" stroke="#5a3346" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>`;
-    container.appendChild(div);
-  });
-})();
-</script>
+  const mapPoints = (arr) => arr.map((v, idx) => {
+    const x = (idx / (MAX_POINTS - 1)) * 500;
+    const clamped = Math.max(minV, Math.min(maxV, v));
+    const y = 140 - ((clamped - minV) / (maxV - minV)) * 130;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
 
+  document.getElementById('lineMax').setAttribute('points', mapPoints(historyMax));
+  document.getElementById('lineDht').setAttribute('points', mapPoints(historyDht));
+  document.getElementById('lineSetpoint').setAttribute('points', mapPoints(historySp));
+}
+
+/* =========================================================
+   UI UPDATE FUNCTIONS
+   ========================================================= */
+function updateConnectionPills(isFb, isEsp, hbVal){
+  const pillFb = document.getElementById('pillFirebase');
+  const txtFb  = document.getElementById('txtFirebase');
+  const pillEsp = document.getElementById('pillEsp32');
+  const txtEsp  = document.getElementById('txtEsp32');
+
+  if(fbOnline !== isFb){
+    fbOnline = isFb;
+    pillFb.className = 'status-pill ' + (isFb ? 'online' : 'offline');
+    txtFb.textContent = isFb ? 'Firebase: Terhubung' : 'Firebase: Terputus';
+    if(isFb) showToast('🔥 Terhubung ke Firebase RTDB', 'success', 2500);
+    else showToast('⚠️ Koneksi Firebase terputus!', 'error', 3600);
+  }
+
+  const effectiveEsp = isFb && isEsp;
+  if(espOnline !== effectiveEsp){
+    espOnline = effectiveEsp;
+    pillEsp.className = 'status-pill ' + (effectiveEsp ? 'online' : 'offline');
+    if(effectiveEsp) showToast('🤖 ESP32 Online & Mengirim Data', 'success', 2600);
+    else if(isFb) showToast('⚠️ ESP32 tidak merespons (offline)', 'error', 3600);
+  }
+
+  if(effectiveEsp){
+    txtEsp.textContent = hbVal !== undefined ? `ESP32: Online (#${hbVal})` : 'ESP32: Online';
+  }else{
+    txtEsp.textContent = 'ESP32: Offline';
+  }
+}
+
+function setFanSliderVisual(val){
+  const num = Math.max(0, Math.min(100, Number(val) || 0));
+  const slider = document.getElementById('fanSlider');
+  slider.value = num;
+  slider.style.setProperty('--fill', num + '%');
+  document.getElementById('txtFanTarget').textContent = num;
+}
+
+function updateFanActualVisual(actualSpeed, isFault){
+  const speed = Math.max(0, Math.min(100, Number(actualSpeed) || 30));
+  document.getElementById('txtFanActual').textContent = speed;
+  document.getElementById('pillExhaust').textContent = speed + '%';
+
+  const modeTxt = document.getElementById('exhaustModeTxt');
+  if(isFault){
+    modeTxt.textContent = 'OVERRIDE FAULT • 100% MAX';
+  }else if(Number(document.getElementById('fanSlider').value) < 30){
+    modeTxt.textContent = 'L298N • Dikunci Min. 30%';
+  }else{
+    modeTxt.textContent = 'L298N • Mengikuti Target Web';
+  }
+
+  // Kecepatan rotasi visual baling-baling
+  const dur = speed > 0 ? Math.max(0.25, 3.2 - (speed / 35)) : 0;
+  document.getElementById('fanSvg').style.animationDuration = dur + 's';
+}
+
+/* =========================================================
+   MAIN SYNC LOOP
+   ========================================================= */
+async function syncData(){
+  try{
+    const data = await fbGetAll();
+    if(!data || typeof data !== 'object'){
+      updateConnectionPills(true, false);
+      return;
+    }
+
+    // Cek Heartbeat ESP32
+    const hb = data.heartbeat;
+    let isEspAlive = false;
+    if(hb !== undefined && hb !== null){
+      if(String(hb) !== String(lastHb)){
+        lastHb = String(hb);
+        lastHbTime = Date.now();
+      }
+      isEspAlive = (Date.now() - lastHbTime) < 12000;
+    }else{
+      isEspAlive = typeof data.suhu_thermocouple === 'number';
+    }
+    updateConnectionPills(true, isEspAlive, hb);
+
+    // 1. Setpoint
+    const sp = (typeof data.setpoint_suhu === 'number') ? data.setpoint_suhu : 37.5;
+    document.getElementById('valSetpoint').textContent = sp.toFixed(1);
+    document.getElementById('lblTargetRing').textContent = sp.toFixed(1);
+    document.getElementById('txtAlarmLimit').textContent = (sp + 3.0).toFixed(1) + '°C';
+
+    if(document.activeElement.id !== 'inputSetpoint' && typeof data.setpoint_suhu === 'number'){
+      document.getElementById('inputSetpoint').value = sp.toFixed(1);
+    }
+
+    // 2. MAX6675 Thermocouple (Primary PID)
+    const tMax = data.suhu_thermocouple;
+    if(typeof tMax === 'number' && !isNaN(tMax)){
+      document.getElementById('valMax').textContent = tMax.toFixed(1);
+
+      // Ring progress (skala visual 25°C - 45°C)
+      const pct = Math.max(0, Math.min(1, (tMax - 25) / 20));
+      const circumference = 408;
+      document.getElementById('tempRingFill').style.strokeDashoffset = circumference * (1 - pct);
+
+      // Error PID = Setpoint - suhuMax
+      const err = sp - tMax;
+      const sign = err > 0 ? '+' : '';
+      document.getElementById('valErrorPid').textContent = `${sign}${err.toFixed(2)} °C`;
+    }else{
+      document.getElementById('valMax').textContent = '--.-';
+      document.getElementById('valErrorPid').textContent = '-- °C';
+    }
+
+    // 3. PID Output %
+    const pidOut = (typeof data.pid_output === 'number') ? Math.max(0, Math.min(100, data.pid_output)) : 0;
+    document.getElementById('valPidOut').textContent = pidOut.toFixed(1) + '%';
+    document.getElementById('pidBarFill').style.width = pidOut + '%';
+
+    // 4. DHT11 Monitoring
+    const tDht = data.suhu_dht;
+    const hDht = data.kelembapan;
+    document.getElementById('valSuhuDht').textContent = (typeof tDht === 'number') ? tDht.toFixed(1) : '--.-';
+    if(typeof hDht === 'number'){
+      document.getElementById('valHumDht').textContent = Math.round(hDht);
+      const adv = document.getElementById('humAdvice');
+      if(hDht < 50) adv.textContent = '⚠️ Kelembapan rendah (< 50%)';
+      else if(hDht > 70) adv.textContent = '💧 Kelembapan tinggi (> 70%)';
+      else adv.textContent = '✅ Kelembapan ideal (50% – 70%)';
+    }else{
+      document.getElementById('valHumDht').textContent = '--';
+    }
+
+    // 5. Aktuator: Heater CH1 & Kipas 12V CH2
+    const heaterOn = Boolean(data.status_heater);
+    const fan12vOn = (data.status_fan_12v !== undefined) ? Boolean(data.status_fan_12v) : heaterOn;
+
+    const pillHeater = document.getElementById('pillHeater');
+    pillHeater.textContent = heaterOn ? 'ON' : 'OFF';
+    pillHeater.className = 'state-pill ' + (heaterOn ? 'heat-on' : 'off');
+    document.getElementById('cardHeater').classList.toggle('is-on', heaterOn);
+
+    const pillFan12v = document.getElementById('pillFan12v');
+    pillFan12v.textContent = fan12vOn ? 'ON' : 'OFF';
+    pillFan12v.className = 'state-pill ' + (fan12vOn ? 'fan-on' : 'off');
+    document.getElementById('cardFan12v').classList.toggle('is-fan-on', fan12vOn);
+
+    // 6. Alarm & Fault Latched
+    const alarmOn = Boolean(data.alarm);
+    document.getElementById('faultBanner').classList.toggle('active', alarmOn);
+    const pillSafety = document.getElementById('pillSafetyStatus');
+    if(alarmOn){
+      pillSafety.textContent = 'FAULT / ALARM 🚨';
+      pillSafety.className = 'state-pill heat-on';
+      pillSafety.style.background = 'var(--red-danger)';
+      const now = Date.now();
+      if(!prevAlarmState || now - lastAlarmBeep > 10000){
+        SoundFX.alarm();
+        lastAlarmBeep = now;
+      }
+    }else{
+      pillSafety.textContent = 'AMAN 🌸';
+      pillSafety.className = 'state-pill fan-on';
+      pillSafety.style.background = '';
+    }
+    prevAlarmState = alarmOn;
+
+    // 7. Exhaust Fan 5V (Target Web vs Aktual ESP32)
+    if(!isDraggingFan && typeof data.speed_kipas === 'number'){
+      setFanSliderVisual(data.speed_kipas);
+    }
+    const actualFan = (typeof data.speed_kipas_aktual === 'number')
+      ? data.speed_kipas_aktual
+      : (alarmOn ? 100 : Math.max(Number(data.speed_kipas || 60), 30));
+    updateFanActualVisual(actualFan, alarmOn);
+
+    // 8. Rekam titik grafik tren
+    if(typeof tMax === 'number'){
+      historyMax.push(tMax);
+      historyDht.push(typeof tDht === 'number' ? tDht : tMax);
+      historySp.push(sp);
+      if(historyMax.length > MAX_POINTS){
+        historyMax.shift();
+        historyDht.shift();
+        historySp.shift();
+      }
+      updateTrendChart();
+    }
+
+  }catch(err){
+    console.error(err);
+    updateConnectionPills(false, false);
+  }
+}
+
+/* =========================================================
+   EVENT HANDLERS KONTROL
+   ========================================================= */
+const inputSp = document.getElementById('inputSetpoint');
+
+document.getElementById('btnSpMinus').addEventListener('click', () => {
+  const cur = parseFloat(inputSp.value) || 37.5;
+  inputSp.value = Math.max(30.0, cur - 0.1).toFixed(1);
+  SoundFX.pop(480);
+});
+
+document.getElementById('btnSpPlus').addEventListener('click', () => {
+  const cur = parseFloat(inputSp.value) || 37.5;
+  inputSp.value = Math.min(40.0, cur + 0.1).toFixed(1);
+  SoundFX.pop(620);
+});
+
+document.querySelectorAll('.sp-preset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    inputSp.value = parseFloat(btn.dataset.sp).toFixed(1);
+    SoundFX.pop(600);
+  });
+});
+
+document.getElementById('btnSaveSetpoint').addEventListener('click', async () => {
+  const val = parseFloat(inputSp.value);
+  if(isNaN(val) || val < 30.0 || val > 40.0){
+    showToast('⚠️ Setpoint harus antara 30.0°C hingga 40.0°C!', 'error');
+    return;
+  }
+  const fixed = Number(val.toFixed(1));
+  try{
+    await fbSet('setpoint_suhu', fixed);
+    SoundFX.chime();
+    showToast(`🎯 Setpoint ${fixed.toFixed(1)}°C berhasil dikirim!`, 'success');
+    syncData();
+  }catch(e){
+    showToast('❌ Gagal menyimpan setpoint ke Firebase', 'error');
+  }
+});
+
+const fanSlider = document.getElementById('fanSlider');
+fanSlider.addEventListener('input', () => {
+  isDraggingFan = true;
+  setFanSliderVisual(fanSlider.value);
+});
+
+fanSlider.addEventListener('change', async () => {
+  const target = Number(fanSlider.value);
+  try{
+    await fbSet('speed_kipas', target);
+    SoundFX.pop(680);
+    showToast(`🌀 Target Exhaust Fan diatur ke ${target}%`, 'info');
+  }catch(e){
+    showToast('❌ Gagal mengirim kecepatan kipas', 'error');
+  }
+  setTimeout(() => { isDraggingFan = false; }, 1500);
+});
+
+document.querySelectorAll('.fan-preset').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const target = Number(btn.dataset.fan);
+    isDraggingFan = true;
+    setFanSliderVisual(target);
+    try{
+      await fbSet('speed_kipas', target);
+      SoundFX.chime();
+      showToast(`🌀 Target Exhaust Fan diatur ke ${target}%`, 'info');
+    }catch(e){
+      showToast('❌ Gagal mengirim kecepatan kipas', 'error');
+    }
+    setTimeout(() => { isDraggingFan = false; }, 1500);
+  });
+});
+
+// Mulai polling setiap 2.5 detik
+setFanSliderVisual(60);
+syncData();
+setInterval(syncData, 2500);
+</script>
 </body>
 </html>
