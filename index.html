@@ -13,9 +13,10 @@
     --bg-grad-1:#ffe4f0;
     --bg-grad-2:#fff2f7;
     --bg-grad-3:#ffffff;
-    --surface:rgba(255, 255, 255, 0.86);
+    --surface:rgba(255, 255, 255, 0.88);
     --surface-solid:#ffffff;
     --surface-soft:#fff3f8;
+    --sidebar-bg:rgba(255, 255, 255, 0.92);
     --border-pink:rgba(255, 145, 188, 0.45);
     --border-strong:rgba(244, 102, 158, 0.65);
     --pink-soft:#ffd6e7;
@@ -32,6 +33,7 @@
     --amber-bg:rgba(255, 140, 56, 0.15);
     --red-danger:#f03e56;
     --red-bg:rgba(240, 62, 86, 0.14);
+    --sidebar-w:260px;
   }
 
   :root[data-theme="dark"]{
@@ -39,9 +41,10 @@
     --bg-grad-1:#2b1722;
     --bg-grad-2:#21121a;
     --bg-grad-3:#180e13;
-    --surface:rgba(42, 23, 33, 0.84);
+    --surface:rgba(42, 23, 33, 0.86);
     --surface-solid:#2b1722;
     --surface-soft:#361d2b;
+    --sidebar-bg:rgba(34, 18, 27, 0.94);
     --border-pink:rgba(255, 126, 176, 0.25);
     --border-strong:rgba(255, 126, 176, 0.48);
     --pink-soft:#4d2539;
@@ -144,7 +147,7 @@
     top:-8%;
     background:linear-gradient(135deg, #ffd1e3, var(--pink-primary));
     border-radius:0 100% 0 100%;
-    opacity:0.35;
+    opacity:0.32;
     animation:petalFall linear infinite;
   }
   @keyframes petalFall{
@@ -153,17 +156,201 @@
     100%{ transform:translateY(110vh) translateX(-18px) rotate(340deg); }
   }
 
-  /* ---------- Container ---------- */
-  .container{
+  /* ---------- App Shell & Sidebar ---------- */
+  .app-shell{
     position:relative;
     z-index:1;
-    max-width:1180px;
-    margin:0 auto;
-    padding:20px 18px 54px;
+    display:flex;
+    min-height:100vh;
   }
 
-  /* ---------- Top Navbar ---------- */
-  .navbar{
+  .sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:var(--sidebar-w);
+    background:var(--sidebar-bg);
+    border-right:1.5px solid var(--border-pink);
+    backdrop-filter:blur(16px);
+    padding:22px 16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    z-index:100;
+    box-shadow:6px 0 28px rgba(223, 54, 118, 0.06);
+    transition:transform 0.3s cubic-bezier(.16,1,.3,1);
+  }
+
+  .sidebar-brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:6px 8px 18px;
+    border-bottom:1.5px dashed var(--border-pink);
+    margin-bottom:18px;
+  }
+  .mascot-btn{
+    width:46px;
+    height:46px;
+    border-radius:16px;
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .mascot-btn:hover{
+    transform:scale(1.08) rotate(-5deg);
+  }
+  .sidebar-brand-title{
+    font-family:'Quicksand', sans-serif;
+    font-size:1.08rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    line-height:1.2;
+  }
+  .sidebar-brand-sub{
+    font-size:.72rem;
+    font-weight:700;
+    color:var(--text-muted);
+    margin-top:2px;
+  }
+
+  .nav-section-label{
+    font-size:.7rem;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    color:var(--text-muted);
+    padding:0 10px;
+    margin-bottom:8px;
+  }
+
+  .sidebar-nav{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .nav-item{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 14px;
+    border-radius:16px;
+    border:1.5px solid transparent;
+    background:transparent;
+    color:var(--text-main);
+    font-family:inherit;
+    font-size:.92rem;
+    font-weight:700;
+    cursor:pointer;
+    text-align:left;
+    transition:all 0.22s ease;
+  }
+  .nav-item:hover{
+    background:var(--surface-soft);
+    border-color:var(--border-pink);
+    transform:translateX(3px);
+  }
+  .nav-item.active{
+    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    color:#fff;
+    box-shadow:0 8px 20px rgba(223, 54, 118, 0.26);
+  }
+  .nav-item .nav-icon{
+    width:32px;
+    height:32px;
+    border-radius:11px;
+    background:rgba(255, 255, 255, 0.75);
+    color:var(--pink-deep);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.05rem;
+    flex-shrink:0;
+  }
+  .nav-item.active .nav-icon{
+    background:rgba(255, 255, 255, 0.22);
+    color:#fff;
+  }
+  .nav-item-text{
+    display:flex;
+    flex-direction:column;
+  }
+  .nav-item-sub{
+    font-size:.7rem;
+    font-weight:600;
+    opacity:0.82;
+  }
+
+  .sidebar-footer{
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    border-radius:18px;
+    padding:12px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .sb-status-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:.75rem;
+    font-weight:700;
+  }
+  .sb-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .sidebar-backdrop{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(42, 18, 30, 0.35);
+    backdrop-filter:blur(4px);
+    z-index:90;
+  }
+  .sidebar-backdrop.show{
+    display:block;
+  }
+
+  /* ---------- Main Content Area ---------- */
+  .main-area{
+    flex:1;
+    margin-left:var(--sidebar-w);
+    padding:20px 24px 54px;
+    max-width:calc(100vw - var(--sidebar-w));
+  }
+  .content-inner{
+    max-width:1120px;
+    margin:0 auto;
+  }
+
+  @media (max-width: 920px){
+    .sidebar{
+      transform:translateX(-100%);
+    }
+    .sidebar.open{
+      transform:translateX(0);
+    }
+    .main-area{
+      margin-left:0;
+      max-width:100vw;
+      padding:16px 14px 48px;
+    }
+  }
+
+  /* ---------- Top Header Bar ---------- */
+  .topbar{
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -178,29 +365,32 @@
     backdrop-filter:blur(14px);
   }
 
-  .brand{
+  .topbar-left{
     display:flex;
     align-items:center;
     gap:12px;
   }
-  .mascot-btn{
-    width:46px;
-    height:46px;
-    border-radius:16px;
-    background:var(--surface-soft);
+  .menu-toggle{
+    display:none;
+    width:40px;
+    height:40px;
+    border-radius:13px;
     border:1.5px solid var(--border-pink);
-    display:flex;
+    background:var(--surface-soft);
+    color:var(--pink-deep);
+    font-size:1.2rem;
+    font-weight:800;
+    cursor:pointer;
     align-items:center;
     justify-content:center;
-    cursor:pointer;
-    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1);
   }
-  .mascot-btn:hover{
-    transform:scale(1.08) rotate(-4deg);
+  @media (max-width: 920px){
+    .menu-toggle{ display:flex; }
   }
-  .brand-text h1{
+
+  .page-heading h1{
     margin:0;
-    font-size:1.25rem;
+    font-size:1.22rem;
     font-weight:700;
     color:var(--pink-deep);
     display:flex;
@@ -209,7 +399,7 @@
     flex-wrap:wrap;
   }
   .pid-tag{
-    font-size:.7rem;
+    font-size:.68rem;
     font-weight:800;
     letter-spacing:0.4px;
     text-transform:uppercase;
@@ -218,11 +408,40 @@
     background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
     color:#fff;
   }
-  .brand-text p{
+  .page-heading p{
     margin:2px 0 0;
-    font-size:.78rem;
+    font-size:.77rem;
     color:var(--text-muted);
     font-weight:600;
+  }
+
+  /* Mobile Quick Tab Switcher inside Topbar */
+  .mobile-tabs{
+    display:none;
+    width:100%;
+    gap:8px;
+    padding-top:4px;
+  }
+  @media (max-width: 920px){
+    .mobile-tabs{ display:flex; }
+  }
+  .mobile-tab-btn{
+    flex:1;
+    padding:8px 12px;
+    border-radius:13px;
+    border:1.5px solid var(--border-pink);
+    background:var(--surface-soft);
+    color:var(--text-main);
+    font-family:inherit;
+    font-size:.82rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .mobile-tab-btn.active{
+    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    color:#fff;
+    border-color:transparent;
   }
 
   .nav-right{
@@ -238,7 +457,7 @@
     gap:7px;
     padding:6px 12px;
     border-radius:999px;
-    font-size:.77rem;
+    font-size:.76rem;
     font-weight:700;
     background:var(--surface-soft);
     border:1.5px solid var(--border-pink);
@@ -255,13 +474,14 @@
     height:8px;
     border-radius:50%;
     background:#b5a3ac;
+    flex-shrink:0;
   }
-  .status-pill.online .dot{
+  .status-pill.online .dot, .dot.online{
     background:var(--green-ok);
     box-shadow:0 0 8px var(--green-ok);
     animation:pulseDot 1.8s infinite;
   }
-  .status-pill.offline .dot{
+  .status-pill.offline .dot, .dot.offline{
     background:var(--red-danger);
     box-shadow:0 0 8px var(--red-danger);
   }
@@ -277,7 +497,7 @@
     border-radius:999px;
     padding:6px 13px;
     font-family:inherit;
-    font-size:.78rem;
+    font-size:.77rem;
     font-weight:700;
     cursor:pointer;
     transition:all 0.2s ease;
@@ -285,6 +505,19 @@
   .icon-btn:hover{
     background:var(--surface-soft);
     transform:translateY(-1px);
+  }
+
+  /* ---------- View Switching ---------- */
+  .view-section{
+    display:none;
+    animation:viewFadeIn 0.35s ease;
+  }
+  .view-section.active{
+    display:block;
+  }
+  @keyframes viewFadeIn{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
   }
 
   /* ---------- Alert Banner (Overheat / Fault Latched) ---------- */
@@ -338,10 +571,11 @@
     justify-content:space-between;
     gap:10px;
     margin-bottom:14px;
+    flex-wrap:wrap;
   }
   .card-title{
     margin:0;
-    font-size:1.05rem;
+    font-size:1.06rem;
     font-weight:700;
     color:var(--pink-deep);
     display:flex;
@@ -358,7 +592,227 @@
     border:1px solid var(--border-pink);
   }
 
-  /* ---------- Section 1: Hero PID & Sensors ---------- */
+  /* =========================================================
+     BERANDA STYLES (PID & INKUBATOR TELUR)
+     ========================================================= */
+  .home-hero{
+    background:linear-gradient(135deg, rgba(255, 228, 240, 0.92), rgba(255, 255, 255, 0.95));
+    border:1.5px solid var(--border-strong);
+    border-radius:26px;
+    padding:26px 28px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow-soft);
+    display:grid;
+    grid-template-columns:1.4fr 0.8fr;
+    gap:20px;
+    align-items:center;
+  }
+  :root[data-theme="dark"] .home-hero{
+    background:linear-gradient(135deg, rgba(54, 29, 43, 0.95), rgba(34, 18, 27, 0.95));
+  }
+  @media (max-width: 760px){
+    .home-hero{
+      grid-template-columns:1fr;
+      padding:20px;
+    }
+  }
+  .home-hero h2{
+    margin:0 0 10px;
+    font-size:1.5rem;
+    color:var(--pink-deep);
+    line-height:1.25;
+  }
+  .home-hero p{
+    margin:0 0 16px;
+    font-size:.9rem;
+    line-height:1.65;
+    color:var(--text-main);
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .cta-btn{
+    padding:11px 20px;
+    border-radius:15px;
+    border:none;
+    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    color:#fff;
+    font-family:inherit;
+    font-size:.88rem;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(223, 54, 118, 0.28);
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 22px rgba(223, 54, 118, 0.36);
+  }
+
+  .hero-illustration{
+    background:var(--surface-solid);
+    border:1.5px solid var(--border-pink);
+    border-radius:22px;
+    padding:18px;
+    text-align:center;
+    box-shadow:var(--shadow-card);
+  }
+  .hero-illustration svg{
+    width:88px;
+    margin-bottom:8px;
+    animation:eggHop 1.4s ease-in-out infinite alternate;
+  }
+  .hero-illustration .spec-badge{
+    display:inline-block;
+    font-size:.75rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+
+  .home-two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:20px;
+  }
+  @media (max-width: 840px){
+    .home-two-col{ grid-template-columns:1fr; }
+  }
+
+  .prose-text{
+    font-size:.88rem;
+    line-height:1.68;
+    color:var(--text-main);
+    margin:0 0 14px;
+  }
+
+  .formula-banner{
+    background:var(--surface-soft);
+    border:1.5px dashed var(--border-strong);
+    border-radius:16px;
+    padding:12px 16px;
+    text-align:center;
+    font-family:'Quicksand', sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    margin-bottom:14px;
+  }
+
+  .pid-terms-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+    margin-top:12px;
+  }
+  @media (max-width: 680px){
+    .pid-terms-grid{ grid-template-columns:1fr; }
+  }
+  .pid-term-card{
+    background:var(--surface-soft);
+    border:1.5px solid var(--border-pink);
+    border-radius:18px;
+    padding:14px;
+  }
+  .pid-term-letter{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    color:#fff;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    margin-bottom:8px;
+  }
+  .pid-term-card h3{
+    margin:0 0 6px;
+    font-size:.95rem;
+    color:var(--text-main);
+  }
+  .pid-term-card p{
+    margin:0;
+    font-size:.8rem;
+    line-height:1.52;
+    color:var(--text-muted);
+  }
+
+  .param-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .param-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
+    border-radius:15px;
+    padding:11px 14px;
+  }
+  .param-row .p-name{
+    font-size:.84rem;
+    font-weight:700;
+    color:var(--text-main);
+  }
+  .param-row .p-desc{
+    font-size:.74rem;
+    color:var(--text-muted);
+    margin-top:2px;
+  }
+  .param-row .p-val{
+    font-family:'Quicksand', sans-serif;
+    font-size:.92rem;
+    font-weight:700;
+    color:var(--pink-deep);
+    background:var(--surface-solid);
+    border:1px solid var(--border-pink);
+    padding:5px 11px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+
+  .hw-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+  }
+  @media (max-width: 780px){
+    .hw-grid{ grid-template-columns:1fr; }
+  }
+  .hw-item{
+    background:var(--surface-soft);
+    border:1px solid var(--border-pink);
+    border-radius:16px;
+    padding:13px 14px;
+  }
+  .hw-item strong{
+    display:block;
+    font-size:.86rem;
+    color:var(--pink-deep);
+    margin-bottom:4px;
+  }
+  .hw-item span{
+    display:block;
+    font-size:.78rem;
+    line-height:1.45;
+    color:var(--text-muted);
+  }
+
+  /* =========================================================
+     DASHBOARD STYLES (MONITORING & KONTROL)
+     ========================================================= */
   .hero-grid{
     display:grid;
     grid-template-columns:1.35fr 1fr;
@@ -382,7 +836,6 @@
     }
   }
 
-  /* Circular Ring Gauge for MAX6675 */
   .temp-ring-wrap{
     position:relative;
     width:154px;
@@ -469,7 +922,6 @@
     margin-top:2px;
   }
 
-  /* PID Power Bar */
   .pid-bar-card{
     background:var(--surface-soft);
     border:1px solid var(--border-pink);
@@ -515,7 +967,6 @@
     line-height:1.4;
   }
 
-  /* Right Hero: DHT11 Ambient Cards */
   .ambient-stack{
     display:flex;
     flex-direction:column;
@@ -564,7 +1015,6 @@
     flex-shrink:0;
   }
 
-  /* ---------- Section 2: 3 Actuators Status Row ---------- */
   .actuator-grid{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -646,7 +1096,6 @@
     box-shadow:0 4px 12px rgba(46, 184, 114, 0.32);
   }
 
-  /* ---------- Section 3: Controls Deck ---------- */
   .control-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -657,7 +1106,6 @@
     .control-grid{ grid-template-columns:1fr; }
   }
 
-  /* Setpoint Stepper & Presets */
   .sp-control-box{
     display:flex;
     align-items:center;
@@ -718,7 +1166,7 @@
   }
   .chip-btn{
     flex:1;
-    min-width:62px;
+    min-width:60px;
     padding:7px 10px;
     border-radius:12px;
     border:1.5px solid var(--border-pink);
@@ -758,7 +1206,6 @@
     transform:scale(0.98);
   }
 
-  /* Fan Control Box */
   .fan-stage{
     display:flex;
     align-items:center;
@@ -843,7 +1290,6 @@
     padding:8px 11px;
   }
 
-  /* ---------- Section 4: Live Chart & Failsafe Details ---------- */
   .bottom-grid{
     display:grid;
     grid-template-columns:1.4fr 1fr;
@@ -946,7 +1392,7 @@
 
   footer{
     text-align:center;
-    margin-top:22px;
+    margin-top:24px;
     font-size:.76rem;
     font-weight:600;
     color:var(--text-muted);
@@ -968,335 +1414,561 @@
     <circle cx="75" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
   </svg>
   <h2 style="margin:0; color:var(--pink-deep); font-size:1.5rem;">Smart Inkubator PID 🌸</h2>
-  <p style="margin:6px 0 0; color:var(--text-muted); font-size:.88rem; font-weight:600;">Menyinkronkan Telemetri MAX6675, DHT11 & Firebase...</p>
+  <p style="margin:6px 0 0; color:var(--text-muted); font-size:.88rem; font-weight:600;">Menyiapkan Beranda & Telemetri ESP32...</p>
   <div class="welcome-bar"><div class="welcome-bar-fill"></div></div>
 </div>
 
 <div class="bg-decor" id="bgDecor"></div>
 <div class="toast-container" id="toastContainer"></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-<div class="container">
+<div class="app-shell">
 
-  <!-- TOP NAVBAR -->
-  <nav class="navbar">
-    <div class="brand">
-      <div class="mascot-btn" id="mascotBtn" title="Klik maskot telur 🥚">
-        <svg width="32" height="38" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="5"/>
-          <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
-          <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
-          <path d="M38 80 Q50 91 62 80" stroke="#df3676" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <circle cx="25" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
-          <circle cx="75" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <h1>Inkubator Telur Monitor <span class="pid-tag">PID Closed-Loop</span></h1>
-        <p>ESP32 Core 3.x • MAX6675 Feedback & DHT11 Ambient</p>
-      </div>
-    </div>
-
-    <div class="nav-right">
-      <div class="status-pill" id="pillFirebase">
-        <span class="dot"></span>
-        <span id="txtFirebase">Firebase: Cek...</span>
-      </div>
-      <div class="status-pill" id="pillEsp32">
-        <span class="dot"></span>
-        <span id="txtEsp32">ESP32: Cek...</span>
-      </div>
-      <button class="icon-btn" id="btnSound" type="button">🔊 Suara</button>
-      <button class="icon-btn" id="btnTheme" type="button">🌙 Rose Dark</button>
-    </div>
-  </nav>
-
-  <!-- BANNER FAULT / OVERHEAT -->
-  <div class="fault-banner" id="faultBanner">
+  <!-- =========================================================
+       SIDEBAR NAVIGASI (BERANDA & DASHBOARD)
+       ========================================================= -->
+  <aside class="sidebar" id="sidebar">
     <div>
-      <strong>🚨 SISTEM FAULT / OVERHEAT TERDETEKSI!</strong>
-      <span id="faultDesc">Heater CH1 & Kipas 12V dimatikan paksa. Exhaust Fan 5V dikunci pada 100% untuk pendinginan darurat.</span>
-    </div>
-    <span class="chip" style="background:#fff; color:#d92642; border:none;">FAULT LATCHED</span>
-  </div>
-
-  <!-- SECTION 1: HERO PID THERMOCOUPLE & AMBIENT DHT11 -->
-  <div class="hero-grid">
-    <!-- Kiri: MAX6675 Primary PID -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🔥 Sensor Utama PID (MAX6675)</h2>
-        <span class="chip">Feedback Kendali</span>
-      </div>
-
-      <div class="pid-hero-body">
-        <div class="temp-ring-wrap">
-          <svg class="temp-ring-svg" viewBox="0 0 150 150">
-            <defs>
-              <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff9ec4"/>
-                <stop offset="50%" stop-color="#ff5c97"/>
-                <stop offset="100%" stop-color="#df3676"/>
-              </linearGradient>
-            </defs>
-            <circle class="ring-bg" cx="75" cy="75" r="65"/>
-            <circle class="ring-fill" id="tempRingFill" cx="75" cy="75" r="65"/>
+      <div class="sidebar-brand">
+        <div class="mascot-btn" id="mascotBtn" title="Klik maskot telur 🥚">
+          <svg width="32" height="38" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="5"/>
+            <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
+            <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
+            <path d="M38 80 Q50 91 62 80" stroke="#df3676" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="25" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
+            <circle cx="75" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
           </svg>
-          <div class="temp-ring-center">
-            <span class="temp-ring-label">Thermocouple</span>
-            <div class="temp-ring-val"><span id="valMax">--.-</span>°</div>
-            <span class="temp-ring-sub">Target <span id="lblTargetRing">37.5</span>°C</span>
-          </div>
         </div>
-
-        <div class="pid-metrics">
-          <div class="pid-row-stats">
-            <div class="mini-box">
-              <div class="lbl">Setpoint Aktif</div>
-              <div class="val"><span id="valSetpoint">37.5</span> °C</div>
-            </div>
-            <div class="mini-box">
-              <div class="lbl">Error PID (ΔT)</div>
-              <div class="val" id="valErrorPid">-- °C</div>
-            </div>
-          </div>
-
-          <div class="pid-bar-card">
-            <div class="pid-bar-top">
-              <span>⚡ Output Daya PID</span>
-              <span style="color:var(--pink-deep);" id="valPidOut">0.0%</span>
-            </div>
-            <div class="pid-bar-track">
-              <div class="pid-min-marker" title="Ambang Minimum Relay: 20%"></div>
-              <div class="pid-bar-fill" id="pidBarFill"></div>
-            </div>
-            <div class="pid-bar-note">
-              Jendela <b>Time-Proportional 5 menit</b>. Heater aktif jika Output PID ≥ <b>20%</b> (jeda switching relay min. 60 dtk).
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kanan: DHT11 Monitoring -->
-    <section class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
-      <div class="card-header">
-        <h2 class="card-title">🌡️ Monitoring Ruang (DHT11)</h2>
-        <span class="chip">Sekunder</span>
-      </div>
-
-      <div class="ambient-stack">
-        <div class="ambient-card">
-          <div class="ambient-info">
-            <div class="title">Suhu Ruang Inkubator</div>
-            <div class="big-num"><span id="valSuhuDht">--.-</span> °C</div>
-            <div class="desc">Sensor monitoring udara ruang</div>
-          </div>
-          <div class="ambient-icon">🌸</div>
-        </div>
-
-        <div class="ambient-card">
-          <div class="ambient-info">
-            <div class="title">Kelembapan Udara (RH)</div>
-            <div class="big-num"><span id="valHumDht">--</span> %</div>
-            <div class="desc" id="humAdvice">Ideal penetasan: 55% – 65%</div>
-          </div>
-          <div class="ambient-icon">💧</div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- SECTION 2: 3 AKTUATOR HARDWARE -->
-  <div class="actuator-grid">
-    <!-- Relay CH1 Heater -->
-    <div class="act-card" id="cardHeater">
-      <div class="act-left">
-        <div class="act-icon">♨️</div>
         <div>
-          <div class="act-title">Relay CH1 • Heater</div>
-          <div class="act-sub">GPIO 26 • Time-Proportional</div>
+          <div class="sidebar-brand-title">Inkubator PID 🌸</div>
+          <div class="sidebar-brand-sub">ESP32 Closed-Loop</div>
         </div>
       </div>
-      <span class="state-pill off" id="pillHeater">OFF</span>
+
+      <div class="nav-section-label">Menu Utama</div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" id="navBeranda" data-view="beranda">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-item-text">
+            <span>Beranda</span>
+            <span class="nav-item-sub">Materi PID & Inkubator</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" id="navDashboard" data-view="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-item-text">
+            <span>Dashboard</span>
+            <span class="nav-item-sub">Monitoring & Kendali</span>
+          </span>
+        </button>
+      </nav>
     </div>
 
-    <!-- Relay CH2 Kipas 12V -->
-    <div class="act-card" id="cardFan12v">
-      <div class="act-left">
-        <div class="act-icon">🌬️</div>
-        <div>
-          <div class="act-title">Relay CH2 • Kipas 12V</div>
-          <div class="act-sub">GPIO 25 • Sinkron Heater CH1</div>
-        </div>
+    <div class="sidebar-footer">
+      <div class="sb-status-row">
+        <span class="sb-badge"><span class="dot" id="sbDotFb"></span> Firebase</span>
+        <span id="sbTextFb" style="color:var(--text-muted);">Cek...</span>
       </div>
-      <span class="state-pill off" id="pillFan12v">OFF</span>
+      <div class="sb-status-row">
+        <span class="sb-badge"><span class="dot" id="sbDotEsp"></span> ESP32</span>
+        <span id="sbTextEsp" style="color:var(--text-muted);">Cek...</span>
+      </div>
+      <div class="sb-status-row" style="border-top:1px dashed var(--border-pink); padding-top:6px;">
+        <span style="color:var(--text-muted);">Thermocouple</span>
+        <span id="sbQuickTemp" style="color:var(--pink-deep); font-weight:800;">--.- °C</span>
+      </div>
     </div>
+  </aside>
 
-    <!-- Exhaust Fan 5V L298N -->
-    <div class="act-card is-fan-on" id="cardExhaust">
-      <div class="act-left">
-        <div class="act-icon">🌀</div>
+  <!-- =========================================================
+       MAIN AREA
+       ========================================================= -->
+  <main class="main-area">
+    <div class="content-inner">
+
+      <!-- TOP HEADER BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="btnMenuToggle" title="Buka Menu Sidebar">☰</button>
+          <div class="page-heading">
+            <h1 id="topTitle">Beranda Sistem Inkubator <span class="pid-tag">PID Closed-Loop</span></h1>
+            <p id="topSubtitle">Penjelasan Kendali PID & Pembahasan Sistem Penetasan Telur Otomatis</p>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <div class="status-pill" id="pillFirebase">
+            <span class="dot"></span>
+            <span id="txtFirebase">Firebase: Cek...</span>
+          </div>
+          <div class="status-pill" id="pillEsp32">
+            <span class="dot"></span>
+            <span id="txtEsp32">ESP32: Cek...</span>
+          </div>
+          <button class="icon-btn" id="btnSound" type="button">🔊 Suara</button>
+          <button class="icon-btn" id="btnTheme" type="button">🌙 Rose Dark</button>
+        </div>
+
+        <!-- Tombol Tab Cepat untuk Layar Mobile -->
+        <div class="mobile-tabs">
+          <button type="button" class="mobile-tab-btn active" id="mobBeranda" data-view="beranda">🏠 Beranda</button>
+          <button type="button" class="mobile-tab-btn" id="mobDashboard" data-view="dashboard">📊 Dashboard</button>
+        </div>
+      </header>
+
+      <!-- BANNER FAULT / OVERHEAT (Muncul di semua halaman jika aktif) -->
+      <div class="fault-banner" id="faultBanner">
         <div>
-          <div class="act-title">Exhaust Fan 5V (PWM)</div>
-          <div class="act-sub" id="exhaustModeTxt">L298N • Min. 30% Aktif</div>
+          <strong>🚨 SISTEM FAULT / OVERHEAT TERDETEKSI!</strong>
+          <span id="faultDesc">Heater CH1 & Kipas 12V dimatikan paksa. Exhaust Fan 5V dikunci pada 100% untuk pendinginan darurat.</span>
         </div>
+        <span class="chip" style="background:#fff; color:#d92642; border:none;">FAULT LATCHED</span>
       </div>
-      <span class="state-pill fan-on" id="pillExhaust">30%</span>
+
+      <!-- =========================================================
+           VIEW 1: BERANDA (APA ITU PID & PEMBAHASAN INKUBATOR TELUR)
+           ========================================================= -->
+      <div class="view-section active" id="viewBeranda">
+
+        <!-- Hero Section Beranda -->
+        <section class="home-hero">
+          <div>
+            <h2>Kendali Suhu Presisi untuk Penetasan Telur Optimal 🌸</h2>
+            <p>
+              Sistem ini menggunakan mikrokontroler <b>ESP32</b> dengan algoritma <b>PID Closed-Loop</b> untuk menjaga suhu ruang inkubator tetap stabil mendekati nilai target (<i>setpoint</i>). Berbeda dengan sakelar termostat biasa yang sering mengalami lonjakan panas (<i>overshoot</i>), kendali PID menghitung daya pemanasan secara proporsional, adaptif, dan aman bagi perkembangan embrio telur.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="cta-btn" id="btnGoDashboard">📊 Buka Dashboard Monitoring →</button>
+            </div>
+          </div>
+
+          <div class="hero-illustration">
+            <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="4.5"/>
+              <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
+              <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
+              <circle cx="38.5" cy="60.5" r="1.5" fill="#fff"/>
+              <circle cx="64.5" cy="60.5" r="1.5" fill="#fff"/>
+              <path d="M38 80 Q50 92 62 80" stroke="#df3676" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="25" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
+              <circle cx="75" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
+            </svg>
+            <div style="font-weight:800; color:var(--text-main); font-size:.95rem; margin-bottom:6px;">Target Inkubasi Ideal</div>
+            <span class="spec-badge">🌡️ 37.5°C • 💧 55%–65% RH</span>
+          </div>
+        </section>
+
+        <!-- Penjelasan PID & Pembahasan Inkubator Telur (2 Kolom) -->
+        <div class="home-two-col">
+
+          <!-- Kartu Kiri: Apa itu PID -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚙️ Apa Itu Kendali PID?</h2>
+              <span class="chip">Closed-Loop System</span>
+            </div>
+
+            <p class="prose-text">
+              <b>PID (Proportional–Integral–Derivative)</b> adalah metode kendali umpan balik tertutup (<i>closed-loop</i>) yang secara terus-menerus menghitung nilai <b>error</b>, yaitu selisih antara suhu target (<i>Setpoint</i>) dengan suhu aktual yang dibaca oleh sensor utama <b>MAX6675 Thermocouple</b> setiap 2 detik.
+            </p>
+
+            <div class="formula-banner">
+              u(t) = K<sub>p</sub>·e(t) + K<sub>i</sub>∫e(t)dt − K<sub>d</sub>(dT/dt)
+            </div>
+
+            <div class="pid-terms-grid">
+              <div class="pid-term-card">
+                <div class="pid-term-letter">P</div>
+                <h3>Proportional</h3>
+                <p>Merespons besarnya selisih suhu saat ini secara langsung. Semakin dingin suhu ruang dari target, semakin besar daya pemanas yang diminta (<i>K<sub>p</sub> = 15.0</i>).</p>
+              </div>
+              <div class="pid-term-card">
+                <div class="pid-term-letter">I</div>
+                <h3>Integral</h3>
+                <p>Mengakumulasi sisa <i>error</i> dari waktu ke waktu untuk menghilangkan selisih suhu kecil yang menetap, dilengkapi <b>Anti-Windup</b> (<i>K<sub>i</sub> = 0.02</i>).</p>
+              </div>
+              <div class="pid-term-card">
+                <div class="pid-term-letter">D</div>
+                <h3>Derivative</h3>
+                <p>Membaca laju kenaikan suhu (<i>Derivative on Measurement</i>) untuk mengerem pemanasan lebih awal agar suhu tidak melewati batas target (<i>K<sub>d</sub> = 30.0</i>).</p>
+              </div>
+            </div>
+
+            <div class="helper-note" style="margin-top:14px;">
+              ⏱️ <b>Time-Proportional Control (Jendela 5 Menit):</b> Karena pemanas dikendalikan oleh relay mekanis, output PID (0%–100%) diubah menjadi durasi nyala heater dalam siklus <b>300 detik</b> dengan batas aktif minimum <b>20%</b> dan jeda perubahan status relay minimal <b>60 detik</b> agar kontak relay awet.
+            </div>
+          </section>
+
+          <!-- Kartu Kanan: Pembahasan Inkubator Telur -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">🥚 Pembahasan Inkubator Telur</h2>
+              <span class="chip">Lingkungan Penetasan</span>
+            </div>
+
+            <p class="prose-text">
+              <b>Inkubator telur</b> adalah ruang terkondisi yang meniru proses pengeraman alami induk unggas. Selama masa inkubasi (misalnya <b>21 hari</b> untuk telur ayam), perkembangan embrio sangat bergantung pada kestabilan suhu, kelembapan udara, dan sirkulasi oksigen di dalam ruang penetasan.
+            </p>
+
+            <div class="param-list">
+              <div class="param-row">
+                <div>
+                  <div class="p-name">🌡️ Suhu Inkubasi Optimal</div>
+                  <div class="p-desc">Suhu terlalu rendah memperlambat embrio; suhu > 40°C berisiko fatal.</div>
+                </div>
+                <span class="p-val">37.5°C – 37.8°C</span>
+              </div>
+
+              <div class="param-row">
+                <div>
+                  <div class="p-name">💧 Kelembapan Fase Awal (Hari 1–18)</div>
+                  <div class="p-desc">Menjaga penguapan cairan telur tetap seimbang selama pertumbuhan.</div>
+                </div>
+                <span class="p-val">55% – 60% RH</span>
+              </div>
+
+              <div class="param-row">
+                <div>
+                  <div class="p-name">🐣 Kelembapan Fase Menetas (Hari 19–21)</div>
+                  <div class="p-desc">Melunakkan membran cangkang agar anak unggas mudah memecah telur.</div>
+                </div>
+                <span class="p-val">65% – 70% RH</span>
+              </div>
+
+              <div class="param-row">
+                <div>
+                  <div class="p-name">🌀 Sirkulasi & Pertukaran Udara</div>
+                  <div class="p-desc">Exhaust fan menjaga suplai O<sub>2</sub> segar & membuang CO<sub>2</sub> berlebih.</div>
+                </div>
+                <span class="p-val">Min. 30% PWM</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Arsitektur Hardware & Failsafe -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">🔌 Arsitektur Perangkat Keras & Proteksi Failsafe</h2>
+            <span class="chip">ESP32 Core 3.x + Firebase RTDB</span>
+          </div>
+
+          <div class="hw-grid">
+            <div class="hw-item">
+              <strong>🔥 MAX6675 Thermocouple (SPI)</strong>
+              <span>Sensor utama umpan balik loop PID (GPIO 18, 5, 19). Mampu membaca suhu dengan respons cepat sebagai acuan kendali pemanas.</span>
+            </div>
+            <div class="hw-item">
+              <strong>🌡️ Sensor DHT11 (GPIO 4)</strong>
+              <span>Sensor sekunder untuk memantau kondisi suhu ruang dan kelembapan udara (%) yang ditampilkan ke LCD 16x2 serta website.</span>
+            </div>
+            <div class="hw-item">
+              <strong>♨️ Relay CH1 & CH2 (GPIO 26 & 25)</strong>
+              <span>Relay CH1 mengendalikan elemen Heater, sedangkan Relay CH2 mengaktifkan Kipas Sirkulasi 12V secara sinkron untuk meratakan panas.</span>
+            </div>
+            <div class="hw-item">
+              <strong>🌀 Driver L298N + Exhaust Fan 5V</strong>
+              <span>Mengatur kecepatan udara buang melalui sinyal PWM (ENA GPIO 32) dengan batas aman minimal 30% agar udara tidak pengap.</span>
+            </div>
+            <div class="hw-item">
+              <strong>☁️ Sinkronisasi Cloud Firebase</strong>
+              <span>Mengirimkan telemetri suhu, kelembapan, output PID, dan detak koneksi (<i>heartbeat</i>) sekaligus menerima perubahan setpoint dari web.</span>
+            </div>
+            <div class="hw-item">
+              <strong>🛡️ Proteksi Fault Latched</strong>
+              <span>Jika suhu melebihi <i>Setpoint + 3.0°C</i> atau sensor MAX6675 error 3x berturut-turut, heater langsung diputus dan exhaust dipacu 100%.</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =========================================================
+           VIEW 2: DASHBOARD (MONITORING REAL-TIME & KONTROL)
+           ========================================================= -->
+      <div class="view-section" id="viewDashboard">
+
+        <!-- SECTION 1: HERO PID THERMOCOUPLE & AMBIENT DHT11 -->
+        <div class="hero-grid">
+          <!-- Kiri: MAX6675 Primary PID -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">🔥 Sensor Utama PID (MAX6675)</h2>
+              <span class="chip">Feedback Kendali</span>
+            </div>
+
+            <div class="pid-hero-body">
+              <div class="temp-ring-wrap">
+                <svg class="temp-ring-svg" viewBox="0 0 150 150">
+                  <defs>
+                    <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff9ec4"/>
+                      <stop offset="50%" stop-color="#ff5c97"/>
+                      <stop offset="100%" stop-color="#df3676"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="75" cy="75" r="65"/>
+                  <circle class="ring-fill" id="tempRingFill" cx="75" cy="75" r="65"/>
+                </svg>
+                <div class="temp-ring-center">
+                  <span class="temp-ring-label">Thermocouple</span>
+                  <div class="temp-ring-val"><span id="valMax">--.-</span>°</div>
+                  <span class="temp-ring-sub">Target <span id="lblTargetRing">37.5</span>°C</span>
+                </div>
+              </div>
+
+              <div class="pid-metrics">
+                <div class="pid-row-stats">
+                  <div class="mini-box">
+                    <div class="lbl">Setpoint Aktif</div>
+                    <div class="val"><span id="valSetpoint">37.5</span> °C</div>
+                  </div>
+                  <div class="mini-box">
+                    <div class="lbl">Error PID (ΔT)</div>
+                    <div class="val" id="valErrorPid">-- °C</div>
+                  </div>
+                </div>
+
+                <div class="pid-bar-card">
+                  <div class="pid-bar-top">
+                    <span>⚡ Output Daya PID</span>
+                    <span style="color:var(--pink-deep);" id="valPidOut">0.0%</span>
+                  </div>
+                  <div class="pid-bar-track">
+                    <div class="pid-min-marker" title="Ambang Minimum Relay: 20%"></div>
+                    <div class="pid-bar-fill" id="pidBarFill"></div>
+                  </div>
+                  <div class="pid-bar-note">
+                    Jendela <b>Time-Proportional 5 menit</b>. Heater aktif jika Output PID ≥ <b>20%</b> (jeda switching relay min. 60 dtk).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Kanan: DHT11 Monitoring -->
+          <section class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="card-header">
+              <h2 class="card-title">🌡️ Monitoring Ruang (DHT11)</h2>
+              <span class="chip">Sekunder</span>
+            </div>
+
+            <div class="ambient-stack">
+              <div class="ambient-card">
+                <div class="ambient-info">
+                  <div class="title">Suhu Ruang Inkubator</div>
+                  <div class="big-num"><span id="valSuhuDht">--.-</span> °C</div>
+                  <div class="desc">Sensor monitoring udara ruang</div>
+                </div>
+                <div class="ambient-icon">🌸</div>
+              </div>
+
+              <div class="ambient-card">
+                <div class="ambient-info">
+                  <div class="title">Kelembapan Udara (RH)</div>
+                  <div class="big-num"><span id="valHumDht">--</span> %</div>
+                  <div class="desc" id="humAdvice">Ideal penetasan: 55% – 65%</div>
+                </div>
+                <div class="ambient-icon">💧</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 2: 3 AKTUATOR HARDWARE -->
+        <div class="actuator-grid">
+          <!-- Relay CH1 Heater -->
+          <div class="act-card" id="cardHeater">
+            <div class="act-left">
+              <div class="act-icon">♨️</div>
+              <div>
+                <div class="act-title">Relay CH1 • Heater</div>
+                <div class="act-sub">GPIO 26 • Time-Proportional</div>
+              </div>
+            </div>
+            <span class="state-pill off" id="pillHeater">OFF</span>
+          </div>
+
+          <!-- Relay CH2 Kipas 12V -->
+          <div class="act-card" id="cardFan12v">
+            <div class="act-left">
+              <div class="act-icon">🌬️</div>
+              <div>
+                <div class="act-title">Relay CH2 • Kipas 12V</div>
+                <div class="act-sub">GPIO 25 • Sinkron Heater CH1</div>
+              </div>
+            </div>
+            <span class="state-pill off" id="pillFan12v">OFF</span>
+          </div>
+
+          <!-- Exhaust Fan 5V L298N -->
+          <div class="act-card is-fan-on" id="cardExhaust">
+            <div class="act-left">
+              <div class="act-icon">🌀</div>
+              <div>
+                <div class="act-title">Exhaust Fan 5V (PWM)</div>
+                <div class="act-sub" id="exhaustModeTxt">L298N • Min. 30% Aktif</div>
+              </div>
+            </div>
+            <span class="state-pill fan-on" id="pillExhaust">30%</span>
+          </div>
+        </div>
+
+        <!-- SECTION 3: KENDALI SETPOINT & EXHAUST FAN -->
+        <div class="control-grid">
+          <!-- Kendali Setpoint Suhu -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">🎯 Pengaturan Setpoint Suhu</h2>
+              <span class="chip">30.0°C – 40.0°C</span>
+            </div>
+
+            <div class="sp-control-box">
+              <button type="button" class="step-btn" id="btnSpMinus" title="Kurangi 0.1°C">−</button>
+              <div class="sp-input-wrap">
+                <input type="number" id="inputSetpoint" min="30.0" max="40.0" step="0.1" value="37.5">
+                <span style="font-weight:800; color:var(--pink-deep); font-size:1.1rem;">°C</span>
+              </div>
+              <button type="button" class="step-btn" id="btnSpPlus" title="Tambah 0.1°C">+</button>
+            </div>
+
+            <div class="preset-group">
+              <button type="button" class="chip-btn sp-preset" data-sp="37.0">37.0°C</button>
+              <button type="button" class="chip-btn sp-preset" data-sp="37.5">37.5°C</button>
+              <button type="button" class="chip-btn sp-preset" data-sp="37.8">37.8°C</button>
+              <button type="button" class="chip-btn sp-preset" data-sp="38.0">38.0°C</button>
+            </div>
+
+            <button type="button" class="primary-btn" id="btnSaveSetpoint">Simpan Setpoint ke ESP32</button>
+
+            <div class="helper-note">
+              🛡️ Proteksi <b>Over Temperature</b> otomatis aktif jika suhu MAX6675 mencapai <b id="txtAlarmLimit">40.5°C</b> (Setpoint + 3.0°C).
+            </div>
+          </section>
+
+          <!-- Kendali Exhaust Fan 5V -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">🌀 Kendali Exhaust Fan 5V</h2>
+              <span class="chip">PWM L298N</span>
+            </div>
+
+            <div class="fan-stage">
+              <svg class="fan-rotor" id="fanSvg" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="46" fill="#ffe4f0" stroke="#ff5c97" stroke-width="3.5"/>
+                <g fill="#ff5c97">
+                  <path d="M50 50 Q30 10 50 8 Q65 10 50 50 Z"/>
+                  <path d="M50 50 Q90 30 92 50 Q90 65 50 50 Z"/>
+                  <path d="M50 50 Q70 90 50 92 Q35 90 50 50 Z"/>
+                  <path d="M50 50 Q10 70 8 50 Q10 35 50 50 Z"/>
+                </g>
+                <circle cx="50" cy="50" r="9" fill="#df3676"/>
+                <circle cx="50" cy="50" r="3.5" fill="#fff"/>
+              </svg>
+
+              <div class="fan-readouts">
+                <div class="fan-val-box">
+                  <div class="lbl">Target Slider Web</div>
+                  <div class="num"><span id="txtFanTarget">60</span>%</div>
+                </div>
+                <div class="fan-val-box">
+                  <div class="lbl">Aktual Berjalan (ESP32)</div>
+                  <div class="num actual"><span id="txtFanActual">60</span>%</div>
+                </div>
+              </div>
+            </div>
+
+            <input type="range" id="fanSlider" min="0" max="100" step="5" value="60">
+            <div class="range-scale">
+              <span>0%</span>
+              <span>30% (Min. Firmware)</span>
+              <span>60%</span>
+              <span>100%</span>
+            </div>
+
+            <div class="preset-group">
+              <button type="button" class="chip-btn fan-preset" data-fan="30">30%</button>
+              <button type="button" class="chip-btn fan-preset" data-fan="50">50%</button>
+              <button type="button" class="chip-btn fan-preset" data-fan="60">60%</button>
+              <button type="button" class="chip-btn fan-preset" data-fan="80">80%</button>
+              <button type="button" class="chip-btn fan-preset" data-fan="100">100%</button>
+            </div>
+
+            <div class="helper-note">
+              🥚 Firmware mengunci batas bawah <b>30%</b> agar sirkulasi udara tetap terjaga, dan otomatis memacu <b>100%</b> jika terjadi Fault/Overheat.
+            </div>
+          </section>
+        </div>
+
+        <!-- SECTION 4: GRAFIK TREN SUHU & STATUS FAILSAFE -->
+        <div class="bottom-grid">
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">📈 Grafik Tren Suhu Real-Time</h2>
+              <span class="chip" id="chartPointsCount">Menunggu data...</span>
+            </div>
+
+            <div class="chart-wrap">
+              <svg class="chart-svg" id="trendSvg" viewBox="0 0 500 150" preserveAspectRatio="none">
+                <line x1="0" y1="30" x2="500" y2="30" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="75" x2="500" y2="75" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="120" x2="500" y2="120" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
+                <polyline id="lineSetpoint" fill="none" stroke="#ff8c38" stroke-width="2" stroke-dasharray="5 4" points=""/>
+                <polyline id="lineDht" fill="none" stroke="#9b72cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points=""/>
+                <polyline id="lineMax" fill="none" stroke="#df3676" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points=""/>
+              </svg>
+            </div>
+
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#df3676;"></span>MAX6675 (PID)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#9b72cf;"></span>DHT11 (Ruang)</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#ff8c38;"></span>Setpoint</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">🛡️ Status Keamanan & Failsafe</h2>
+              <span class="state-pill fan-on" id="pillSafetyStatus">AMAN 🌸</span>
+            </div>
+
+            <div class="safety-list">
+              <div class="safety-item">
+                <span style="font-size:1.1rem;">🔥</span>
+                <div>
+                  <strong>Proteksi Over Temperature</strong>
+                  <span>Memutus Heater & memacu Exhaust 100% jika suhu MAX6675 ≥ Setpoint + 3.0°C.</span>
+                </div>
+              </div>
+              <div class="safety-item">
+                <span style="font-size:1.1rem;">🔌</span>
+                <div>
+                  <strong>Deteksi Error Sensor MAX6675</strong>
+                  <span>Otomatis masuk mode Fault Latched jika pembacaan thermocouple gagal 3x berturut-turut.</span>
+                </div>
+              </div>
+              <div class="safety-item">
+                <span style="font-size:1.1rem;">🔒</span>
+                <div>
+                  <strong>Sistem Fault Latched</strong>
+                  <span>Saat Fault aktif, status terkunci demi keamanan hingga perangkat ESP32 di-reset secara fisik.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <footer>
+        🌸 Smart Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
+      </footer>
+
     </div>
-  </div>
-
-  <!-- SECTION 3: KENDALI SETPOINT & EXHAUST FAN -->
-  <div class="control-grid">
-    <!-- Kendali Setpoint Suhu -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🎯 Pengaturan Setpoint Suhu</h2>
-        <span class="chip">30.0°C – 40.0°C</span>
-      </div>
-
-      <div class="sp-control-box">
-        <button type="button" class="step-btn" id="btnSpMinus" title="Kurangi 0.1°C">−</button>
-        <div class="sp-input-wrap">
-          <input type="number" id="inputSetpoint" min="30.0" max="40.0" step="0.1" value="37.5">
-          <span style="font-weight:800; color:var(--pink-deep); font-size:1.1rem;">°C</span>
-        </div>
-        <button type="button" class="step-btn" id="btnSpPlus" title="Tambah 0.1°C">+</button>
-      </div>
-
-      <div class="preset-group">
-        <button type="button" class="chip-btn sp-preset" data-sp="37.0">37.0°C</button>
-        <button type="button" class="chip-btn sp-preset" data-sp="37.5">37.5°C</button>
-        <button type="button" class="chip-btn sp-preset" data-sp="37.8">37.8°C</button>
-        <button type="button" class="chip-btn sp-preset" data-sp="38.0">38.0°C</button>
-      </div>
-
-      <button type="button" class="primary-btn" id="btnSaveSetpoint">Simpan Setpoint ke ESP32</button>
-
-      <div class="helper-note">
-        🛡️ Proteksi <b>Over Temperature</b> otomatis aktif jika suhu MAX6675 mencapai <b id="txtAlarmLimit">40.5°C</b> (Setpoint + 3.0°C).
-      </div>
-    </section>
-
-    <!-- Kendali Exhaust Fan 5V -->
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🌀 Kendali Exhaust Fan 5V</h2>
-        <span class="chip">PWM L298N</span>
-      </div>
-
-      <div class="fan-stage">
-        <svg class="fan-rotor" id="fanSvg" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="46" fill="#ffe4f0" stroke="#ff5c97" stroke-width="3.5"/>
-          <g fill="#ff5c97">
-            <path d="M50 50 Q30 10 50 8 Q65 10 50 50 Z"/>
-            <path d="M50 50 Q90 30 92 50 Q90 65 50 50 Z"/>
-            <path d="M50 50 Q70 90 50 92 Q35 90 50 50 Z"/>
-            <path d="M50 50 Q10 70 8 50 Q10 35 50 50 Z"/>
-          </g>
-          <circle cx="50" cy="50" r="9" fill="#df3676"/>
-          <circle cx="50" cy="50" r="3.5" fill="#fff"/>
-        </svg>
-
-        <div class="fan-readouts">
-          <div class="fan-val-box">
-            <div class="lbl">Target Slider Web</div>
-            <div class="num"><span id="txtFanTarget">60</span>%</div>
-          </div>
-          <div class="fan-val-box">
-            <div class="lbl">Aktual Berjalan (ESP32)</div>
-            <div class="num actual"><span id="txtFanActual">60</span>%</div>
-          </div>
-        </div>
-      </div>
-
-      <input type="range" id="fanSlider" min="0" max="100" step="5" value="60">
-      <div class="range-scale">
-        <span>0%</span>
-        <span>30% (Min. Firmware)</span>
-        <span>60%</span>
-        <span>100%</span>
-      </div>
-
-      <div class="preset-group">
-        <button type="button" class="chip-btn fan-preset" data-fan="30">30%</button>
-        <button type="button" class="chip-btn fan-preset" data-fan="50">50%</button>
-        <button type="button" class="chip-btn fan-preset" data-fan="60">60%</button>
-        <button type="button" class="chip-btn fan-preset" data-fan="80">80%</button>
-        <button type="button" class="chip-btn fan-preset" data-fan="100">100%</button>
-      </div>
-
-      <div class="helper-note">
-        🥚 Firmware mengunci batas bawah <b>30%</b> agar sirkulasi udara tetap terjaga, dan otomatis memacu <b>100%</b> jika terjadi Fault/Overheat.
-      </div>
-    </section>
-  </div>
-
-  <!-- SECTION 4: GRAFIK TREN SUHU & STATUS FAILSAFE -->
-  <div class="bottom-grid">
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">📈 Grafik Tren Suhu Real-Time</h2>
-        <span class="chip" id="chartPointsCount">Menunggu data...</span>
-      </div>
-
-      <div class="chart-wrap">
-        <svg class="chart-svg" id="trendSvg" viewBox="0 0 500 150" preserveAspectRatio="none">
-          <!-- Grid lines -->
-          <line x1="0" y1="30" x2="500" y2="30" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
-          <line x1="0" y1="75" x2="500" y2="75" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
-          <line x1="0" y1="120" x2="500" y2="120" stroke="rgba(223,54,118,0.12)" stroke-dasharray="4 4"/>
-          <!-- Setpoint line -->
-          <polyline id="lineSetpoint" fill="none" stroke="#ff8c38" stroke-width="2" stroke-dasharray="5 4" points=""/>
-          <!-- DHT11 line -->
-          <polyline id="lineDht" fill="none" stroke="#9b72cf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points=""/>
-          <!-- MAX6675 line -->
-          <polyline id="lineMax" fill="none" stroke="#df3676" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points=""/>
-        </svg>
-      </div>
-
-      <div class="chart-legend">
-        <span class="legend-item"><span class="legend-dot" style="background:#df3676;"></span>MAX6675 (PID)</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#9b72cf;"></span>DHT11 (Ruang)</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#ff8c38;"></span>Setpoint</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="card-header">
-        <h2 class="card-title">🛡️ Status Keamanan & Failsafe</h2>
-        <span class="state-pill fan-on" id="pillSafetyStatus">AMAN 🌸</span>
-      </div>
-
-      <div class="safety-list">
-        <div class="safety-item">
-          <span style="font-size:1.1rem;">🔥</span>
-          <div>
-            <strong>Proteksi Over Temperature</strong>
-            <span>Memutus Heater & memacu Exhaust 100% jika suhu MAX6675 ≥ Setpoint + 3.0°C.</span>
-          </div>
-        </div>
-        <div class="safety-item">
-          <span style="font-size:1.1rem;">🔌</span>
-          <div>
-            <strong>Deteksi Error Sensor MAX6675</strong>
-            <span>Otomatis masuk mode Fault Latched jika pembacaan thermocouple gagal 3x berturut-turut.</span>
-          </div>
-        </div>
-        <div class="safety-item">
-          <span style="font-size:1.1rem;">🔒</span>
-          <div>
-            <strong>Sistem Fault Latched</strong>
-            <span>Saat Fault aktif, status terkunci demi keamanan hingga perangkat ESP32 di-reset secara fisik.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    🌸 Smart Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
-  </footer>
-
+  </main>
 </div>
 
 <script>
@@ -1398,6 +2070,59 @@ document.getElementById('mascotBtn').addEventListener('click', () => {
 });
 
 /* =========================================================
+   NAVIGASI SIDEBAR (BERANDA <-> DASHBOARD)
+   ========================================================= */
+const sidebar = document.getElementById('sidebar');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+function openMobileSidebar(){
+  sidebar.classList.add('open');
+  sidebarBackdrop.classList.add('show');
+}
+function closeMobileSidebar(){
+  sidebar.classList.remove('open');
+  sidebarBackdrop.classList.remove('show');
+}
+
+document.getElementById('btnMenuToggle').addEventListener('click', openMobileSidebar);
+sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+function switchView(viewName){
+  const isDashboard = viewName === 'dashboard';
+
+  document.getElementById('viewBeranda').classList.toggle('active', !isDashboard);
+  document.getElementById('viewDashboard').classList.toggle('active', isDashboard);
+
+  document.getElementById('navBeranda').classList.toggle('active', !isDashboard);
+  document.getElementById('navDashboard').classList.toggle('active', isDashboard);
+
+  document.getElementById('mobBeranda').classList.toggle('active', !isDashboard);
+  document.getElementById('mobDashboard').classList.toggle('active', isDashboard);
+
+  const topTitle = document.getElementById('topTitle');
+  const topSubtitle = document.getElementById('topSubtitle');
+  if(isDashboard){
+    topTitle.innerHTML = 'Dashboard Monitoring Real-Time <span class="pid-tag">Live Telemetry</span>';
+    topSubtitle.textContent = 'Pantau Sensor MAX6675, DHT11, Output PID & Kendali Aktuator ESP32';
+  }else{
+    topTitle.innerHTML = 'Beranda Sistem Inkubator <span class="pid-tag">PID Closed-Loop</span>';
+    topSubtitle.textContent = 'Penjelasan Kendali PID & Pembahasan Sistem Penetasan Telur Otomatis';
+  }
+
+  closeMobileSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  SoundFX.pop(isDashboard ? 660 : 540);
+}
+
+document.querySelectorAll('[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+document.getElementById('btnGoDashboard').addEventListener('click', () => {
+  switchView('dashboard');
+});
+
+/* =========================================================
    TOAST NOTIFICATION
    ========================================================= */
 function showToast(msg, type = 'info', ms = 3000){
@@ -1485,10 +2210,18 @@ function updateConnectionPills(isFb, isEsp, hbVal){
   const pillEsp = document.getElementById('pillEsp32');
   const txtEsp  = document.getElementById('txtEsp32');
 
+  const sbDotFb = document.getElementById('sbDotFb');
+  const sbTextFb = document.getElementById('sbTextFb');
+  const sbDotEsp = document.getElementById('sbDotEsp');
+  const sbTextEsp = document.getElementById('sbTextEsp');
+
   if(fbOnline !== isFb){
     fbOnline = isFb;
     pillFb.className = 'status-pill ' + (isFb ? 'online' : 'offline');
     txtFb.textContent = isFb ? 'Firebase: Terhubung' : 'Firebase: Terputus';
+    sbDotFb.className = 'dot ' + (isFb ? 'online' : 'offline');
+    sbTextFb.textContent = isFb ? 'Terhubung' : 'Terputus';
+
     if(isFb) showToast('🔥 Terhubung ke Firebase RTDB', 'success', 2500);
     else showToast('⚠️ Koneksi Firebase terputus!', 'error', 3600);
   }
@@ -1497,6 +2230,9 @@ function updateConnectionPills(isFb, isEsp, hbVal){
   if(espOnline !== effectiveEsp){
     espOnline = effectiveEsp;
     pillEsp.className = 'status-pill ' + (effectiveEsp ? 'online' : 'offline');
+    sbDotEsp.className = 'dot ' + (effectiveEsp ? 'online' : 'offline');
+    sbTextEsp.textContent = effectiveEsp ? 'Online' : 'Offline';
+
     if(effectiveEsp) showToast('🤖 ESP32 Online & Mengirim Data', 'success', 2600);
     else if(isFb) showToast('⚠️ ESP32 tidak merespons (offline)', 'error', 3600);
   }
@@ -1530,7 +2266,6 @@ function updateFanActualVisual(actualSpeed, isFault){
     modeTxt.textContent = 'L298N • Mengikuti Target Web';
   }
 
-  // Kecepatan rotasi visual baling-baling
   const dur = speed > 0 ? Math.max(0.25, 3.2 - (speed / 35)) : 0;
   document.getElementById('fanSvg').style.animationDuration = dur + 's';
 }
@@ -1574,18 +2309,18 @@ async function syncData(){
     const tMax = data.suhu_thermocouple;
     if(typeof tMax === 'number' && !isNaN(tMax)){
       document.getElementById('valMax').textContent = tMax.toFixed(1);
+      document.getElementById('sbQuickTemp').textContent = tMax.toFixed(1) + ' °C';
 
-      // Ring progress (skala visual 25°C - 45°C)
       const pct = Math.max(0, Math.min(1, (tMax - 25) / 20));
       const circumference = 408;
       document.getElementById('tempRingFill').style.strokeDashoffset = circumference * (1 - pct);
 
-      // Error PID = Setpoint - suhuMax
       const err = sp - tMax;
       const sign = err > 0 ? '+' : '';
       document.getElementById('valErrorPid').textContent = `${sign}${err.toFixed(2)} °C`;
     }else{
       document.getElementById('valMax').textContent = '--.-';
+      document.getElementById('sbQuickTemp').textContent = '--.- °C';
       document.getElementById('valErrorPid').textContent = '-- °C';
     }
 
