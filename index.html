@@ -3,70 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🌸 Smart Inkubator PID Monitor ⚡</title>
+<title>Smart Inkubator PID — Rekayasa Elektro</title>
+
+<!-- Tipografi Editorial Eropa: Lora (Serif Akademik) & Inter (Sans-Serif Bersih) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-<!-- KaTeX untuk Rendering Rumus Equation yang Rapi -->
+<!-- KaTeX untuk Rendering Persamaan Matematis -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
 <style>
   :root{
-    --bg-base:#fff8fb;
-    --bg-grad-1:#ffe4f0;
-    --bg-grad-2:#fff2f7;
-    --bg-grad-3:#ffffff;
-    --surface:rgba(255, 255, 255, 0.90);
-    --surface-solid:#ffffff;
-    --surface-soft:#fff3f8;
-    --sidebar-bg:rgba(255, 255, 255, 0.94);
-    --border-pink:rgba(255, 145, 188, 0.45);
-    --border-strong:rgba(244, 102, 158, 0.65);
-    --pink-soft:#ffd6e7;
-    --pink-mid:#ff9ec4;
-    --pink-primary:#ff5c97;
-    --pink-deep:#df3676;
-    --text-main:#4a2536;
-    --text-muted:#8a5a70;
-    --shadow-soft:0 10px 28px rgba(223, 54, 118, 0.09);
-    --shadow-card:0 6px 20px rgba(255, 92, 151, 0.07);
-    --green-ok:#2eb872;
-    --green-bg:rgba(46, 184, 114, 0.14);
-    --amber-heat:#ff8c38;
-    --amber-bg:rgba(255, 140, 56, 0.15);
-    --red-danger:#f03e56;
-    --red-bg:rgba(240, 62, 86, 0.14);
-    --sidebar-w:252px;
+    /* Palet Soft Blush & Dusty Rose (European Collegiate Light) */
+    --bg-canvas:#fcf8f9;
+    --bg-subtle:#f7eff2;
+    --surface:#ffffff;
+    --surface-tint:#faf3f5;
+    --sidebar-bg:#fdfafb;
+
+    --border-hairline:#eedce1;
+    --border-focus:#d6a7b5;
+
+    --rose-tint:#f5e5ea;
+    --rose-soft:#e8c7d1;
+    --rose-primary:#b55872;
+    --rose-deep:#8e3d54;
+    --rose-ink:#6b293c;
+
+    --text-main:#2c1e23;
+    --text-secondary:#5c474f;
+    --text-muted:#8a727b;
+
+    --shadow-xs:0 1px 3px rgba(65, 35, 45, 0.03);
+    --shadow-sm:0 4px 16px rgba(65, 35, 45, 0.045);
+
+    --green-ok:#2e7d5b;
+    --green-bg:#eaf5f0;
+    --green-border:#bfe0d1;
+
+    --amber-heat:#c26a38;
+    --amber-bg:#fbf0e9;
+    --amber-border:#edd0be;
+
+    --red-danger:#b83b4b;
+    --red-bg:#fcecef;
+    --red-border:#efc2c9;
+
+    --sidebar-w:250px;
   }
 
   :root[data-theme="dark"]{
-    --bg-base:#1b1016;
-    --bg-grad-1:#2b1722;
-    --bg-grad-2:#21121a;
-    --bg-grad-3:#180e13;
-    --surface:rgba(42, 23, 33, 0.88);
-    --surface-solid:#2b1722;
-    --surface-soft:#361d2b;
-    --sidebar-bg:rgba(34, 18, 27, 0.95);
-    --border-pink:rgba(255, 126, 176, 0.25);
-    --border-strong:rgba(255, 126, 176, 0.48);
-    --pink-soft:#4d2539;
-    --pink-mid:#8f4367;
-    --pink-primary:#ff75a8;
-    --pink-deep:#ff9ec4;
-    --text-main:#ffeaf2;
-    --text-muted:#cfa3b7;
-    --shadow-soft:0 14px 36px rgba(0, 0, 0, 0.45);
-    --shadow-card:0 8px 24px rgba(0, 0, 0, 0.35);
-    --green-ok:#4ad68d;
-    --green-bg:rgba(74, 214, 141, 0.16);
-    --amber-heat:#ffa359;
-    --amber-bg:rgba(255, 163, 89, 0.18);
-    --red-danger:#ff6378;
-    --red-bg:rgba(255, 99, 120, 0.18);
+    /* Palet Evening Study Rose (Dark Mode Lembut) */
+    --bg-canvas:#161012;
+    --bg-subtle:#1d1518;
+    --surface:#21181b;
+    --surface-tint:#291e22;
+    --sidebar-bg:#1a1315;
+
+    --border-hairline:#36272c;
+    --border-focus:#664550;
+
+    --rose-tint:#362229;
+    --rose-soft:#543540;
+    --rose-primary:#d97b95;
+    --rose-deep:#eba3b7;
+    --rose-ink:#f7d5df;
+
+    --text-main:#f3e8ec;
+    --text-secondary:#cbb6be;
+    --text-muted:#967e87;
+
+    --shadow-xs:0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-sm:0 6px 20px rgba(0, 0, 0, 0.28);
+
+    --green-ok:#63c79b;
+    --green-bg:#1c3329;
+    --green-border:#2d5242;
+
+    --amber-heat:#e5976a;
+    --amber-bg:#38261c;
+    --amber-border:#593c2c;
+
+    --red-danger:#e87483;
+    --red-bg:#3b1e23;
+    --red-border:#5e2f37;
   }
 
   *{ box-sizing:border-box; }
@@ -74,157 +97,65 @@
   html, body{
     margin:0;
     min-height:100%;
-    font-family:'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-    background:
-      radial-gradient(circle at 8% 10%, rgba(255, 158, 196, 0.30), transparent 38%),
-      radial-gradient(circle at 92% 18%, rgba(255, 214, 231, 0.45), transparent 42%),
-      linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 48%, var(--bg-grad-3) 100%);
-    background-attachment:fixed;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color:var(--bg-canvas);
     color:var(--text-main);
+    -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
-    transition:background 0.35s ease, color 0.3s ease;
+    transition:background-color 0.3s ease, color 0.3s ease;
   }
 
-  h1, h2, h3, .font-round{
-    font-family:'Quicksand', 'Plus Jakarta Sans', sans-serif;
+  h1, h2, .font-serif{
+    font-family:'Lora', Georgia, serif;
+  }
+
+  .num-tabular{
+    font-variant-numeric:tabular-nums;
   }
 
   /* =========================================================
-     ANIMASI LOGO REKAYASA ELEKTRO
+     ANIMASI LOGO REKAYASA ELEKTRO (HALUS & ELEGAN)
      ========================================================= */
   .re-logo-svg{
     overflow:visible;
     display:inline-block;
   }
   .re-logo-float{
-    animation:logoFloat 2.4s ease-in-out infinite alternate;
-  }
-  .re-logo-fast{
-    animation:logoFloatFast 0.9s cubic-bezier(.34,1.56,.64,1) infinite alternate;
+    animation:logoFloat 3.2s ease-in-out infinite alternate;
   }
   .re-logo-flames{
     transform-origin:136px 106px;
-    animation:flameSway 1.7s ease-in-out infinite alternate;
-  }
-  .re-logo-bolt{
-    animation:boltPulse 2.1s ease-in-out infinite alternate;
+    animation:flameSway 2.4s ease-in-out infinite alternate;
   }
   .re-logo-gear{
     transform-origin:112px 132px;
-    animation:gearNudge 4.5s ease-in-out infinite alternate;
+    animation:gearNudge 5.5s ease-in-out infinite alternate;
   }
-
   @keyframes logoFloat{
-    0%{
-      transform:translateY(0px) rotate(-2.5deg) scale(1);
-      filter:drop-shadow(0 6px 12px rgba(242, 125, 22, 0.25));
-    }
-    100%{
-      transform:translateY(-8px) rotate(2.5deg) scale(1.04);
-      filter:drop-shadow(0 12px 20px rgba(255, 92, 151, 0.35));
-    }
-  }
-  @keyframes logoFloatFast{
-    0%{
-      transform:translateY(0px) rotate(-4deg) scale(0.98);
-      filter:drop-shadow(0 8px 16px rgba(242, 125, 22, 0.32));
-    }
-    100%{
-      transform:translateY(-12px) rotate(4deg) scale(1.06);
-      filter:drop-shadow(0 16px 26px rgba(255, 166, 0, 0.45));
-    }
+    0%{ transform:translateY(0px); }
+    100%{ transform:translateY(-4px); }
   }
   @keyframes flameSway{
-    0%{ transform:rotate(-3.5deg) scale(0.98); }
-    100%{ transform:rotate(4.5deg) scale(1.04); }
-  }
-  @keyframes boltPulse{
-    0%{ filter:brightness(1); }
-    100%{ filter:brightness(1.16); }
+    0%{ transform:rotate(-2deg) scale(0.99); }
+    100%{ transform:rotate(3deg) scale(1.02); }
   }
   @keyframes gearNudge{
-    0%{ transform:rotate(-2deg); }
-    100%{ transform:rotate(2deg); }
+    0%{ transform:rotate(-1.5deg); }
+    100%{ transform:rotate(1.5deg); }
   }
   @keyframes logoSpinPop{
     0%{ transform:scale(1) rotate(0deg); }
-    45%{ transform:scale(1.22) rotate(-14deg); }
-    75%{ transform:scale(1.12) rotate(10deg); }
+    50%{ transform:scale(1.12) rotate(-8deg); }
     100%{ transform:scale(1) rotate(0deg); }
   }
   .logo-clicked{
-    animation:logoSpinPop 0.55s cubic-bezier(.34,1.56,.64,1) !important;
+    animation:logoSpinPop 0.45s ease !important;
   }
 
-  /* ---------- Welcome Overlay ---------- */
-  .welcome-overlay{
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:24px;
-    background:linear-gradient(155deg, var(--bg-grad-1), var(--bg-grad-3));
-    backdrop-filter:blur(18px);
-    transition:opacity 0.5s ease, transform 0.5s ease;
-    cursor:pointer;
-  }
-  .welcome-overlay.hide{
-    opacity:0;
-    transform:scale(1.03);
-    pointer-events:none;
-  }
-  .welcome-logo{
-    width:92px;
-    height:98px;
-    margin-bottom:10px;
-  }
-  .welcome-bar{
-    width:190px;
-    height:6px;
-    border-radius:999px;
-    background:var(--pink-soft);
-    overflow:hidden;
-    margin-top:14px;
-  }
-  .welcome-bar-fill{
-    height:100%;
-    width:0%;
-    border-radius:999px;
-    background:linear-gradient(90deg, var(--pink-primary), var(--pink-deep));
-    animation:fillProgress 0.85s ease forwards;
-  }
-  @keyframes fillProgress{ to{ width:100%; } }
-
-  /* ---------- Sakura Decor ---------- */
-  .bg-decor{
-    position:fixed;
-    inset:0;
-    z-index:0;
-    pointer-events:none;
-    overflow:hidden;
-  }
-  .petal{
-    position:absolute;
-    top:-8%;
-    background:linear-gradient(135deg, #ffd1e3, var(--pink-primary));
-    border-radius:0 100% 0 100%;
-    opacity:0.28;
-    animation:petalFall linear infinite;
-  }
-  @keyframes petalFall{
-    0%{ transform:translateY(0) translateX(0) rotate(0deg); }
-    50%{ transform:translateY(52vh) translateX(25px) rotate(170deg); }
-    100%{ transform:translateY(110vh) translateX(-15px) rotate(340deg); }
-  }
-
-  /* ---------- App Shell & Sidebar ---------- */
+  /* =========================================================
+     LAYOUT UTAMA & SIDEBAR
+     ========================================================= */
   .app-shell{
-    position:relative;
-    z-index:1;
     display:flex;
     min-height:100vh;
   }
@@ -236,62 +167,62 @@
     bottom:0;
     width:var(--sidebar-w);
     background:var(--sidebar-bg);
-    border-right:1.5px solid var(--border-pink);
-    backdrop-filter:blur(16px);
-    padding:20px 15px;
+    border-right:1px solid var(--border-hairline);
+    padding:24px 18px;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
     z-index:100;
-    box-shadow:6px 0 28px rgba(223, 54, 118, 0.05);
-    transition:transform 0.3s cubic-bezier(.16,1,.3,1);
+    transition:transform 0.28s cubic-bezier(.16,1,.3,1);
   }
 
   .sidebar-brand{
     display:flex;
     align-items:center;
-    gap:11px;
-    padding:4px 6px 16px;
-    border-bottom:1.5px dashed var(--border-pink);
-    margin-bottom:16px;
+    gap:12px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--border-hairline);
+    margin-bottom:20px;
   }
   .mascot-btn{
-    width:48px;
-    height:48px;
-    border-radius:15px;
-    background:var(--surface-soft);
-    border:1.5px solid var(--border-pink);
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:var(--surface);
+    border:1px solid var(--border-hairline);
+    box-shadow:var(--shadow-xs);
     display:flex;
     align-items:center;
     justify-content:center;
     cursor:pointer;
     flex-shrink:0;
-    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease, box-shadow 0.2s ease;
+    transition:border-color 0.2s ease, transform 0.2s ease;
   }
   .mascot-btn:hover{
-    transform:scale(1.1) rotate(-4deg);
-    border-color:var(--border-strong);
-    box-shadow:0 6px 16px rgba(242, 125, 22, 0.22);
+    border-color:var(--border-focus);
+    transform:translateY(-1px);
   }
   .sidebar-brand-title{
-    font-family:'Quicksand', sans-serif;
+    font-family:'Lora', Georgia, serif;
     font-size:1.05rem;
     font-weight:700;
-    color:var(--pink-deep);
+    color:var(--text-main);
     line-height:1.2;
   }
   .sidebar-brand-sub{
-    font-size:.71rem;
-    font-weight:700;
-    color:var(--text-muted);
-    margin-top:2px;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--rose-primary);
+    margin-top:3px;
   }
 
   .nav-section-label{
-    font-size:.68rem;
-    font-weight:800;
+    font-size:.66rem;
+    font-weight:600;
     text-transform:uppercase;
-    letter-spacing:0.6px;
+    letter-spacing:0.08em;
     color:var(--text-muted);
     padding:0 10px;
     margin-bottom:8px;
@@ -300,7 +231,7 @@
   .sidebar-nav{
     display:flex;
     flex-direction:column;
-    gap:8px;
+    gap:4px;
   }
 
   .nav-item{
@@ -308,42 +239,44 @@
     display:flex;
     align-items:center;
     gap:11px;
-    padding:11px 13px;
-    border-radius:15px;
-    border:1.5px solid transparent;
+    padding:10px 12px;
+    border-radius:10px;
+    border:1px solid transparent;
     background:transparent;
-    color:var(--text-main);
+    color:var(--text-secondary);
     font-family:inherit;
-    font-size:.9rem;
-    font-weight:700;
+    font-size:.86rem;
+    font-weight:500;
     cursor:pointer;
     text-align:left;
-    transition:all 0.2s ease;
+    transition:all 0.18s ease;
   }
   .nav-item:hover{
-    background:var(--surface-soft);
-    border-color:var(--border-pink);
-    transform:translateX(3px);
+    background:var(--surface-tint);
+    color:var(--text-main);
   }
   .nav-item.active{
-    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
-    color:#fff;
-    box-shadow:0 8px 18px rgba(223, 54, 118, 0.25);
+    background:var(--rose-tint);
+    color:var(--rose-ink);
+    border-color:var(--rose-soft);
+    font-weight:600;
   }
   .nav-item .nav-icon{
-    width:31px;
-    height:31px;
-    border-radius:10px;
-    background:rgba(255, 255, 255, 0.8);
-    color:var(--pink-deep);
+    width:28px;
+    height:28px;
+    border-radius:8px;
+    background:var(--surface);
+    border:1px solid var(--border-hairline);
+    color:var(--text-muted);
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:1rem;
     flex-shrink:0;
+    transition:all 0.18s ease;
   }
   .nav-item.active .nav-icon{
-    background:rgba(255, 255, 255, 0.22);
+    background:var(--rose-primary);
+    border-color:var(--rose-primary);
     color:#fff;
   }
   .nav-item-text{
@@ -352,51 +285,66 @@
   }
   .nav-item-sub{
     font-size:.69rem;
-    font-weight:600;
-    opacity:0.84;
+    font-weight:400;
+    color:var(--text-muted);
+    margin-top:1px;
+  }
+  .nav-item.active .nav-item-sub{
+    color:var(--rose-deep);
   }
 
   .sidebar-footer{
-    background:var(--surface-soft);
-    border:1.5px solid var(--border-pink);
-    border-radius:16px;
-    padding:11px 13px;
+    background:var(--surface);
+    border:1px solid var(--border-hairline);
+    border-radius:12px;
+    padding:12px 14px;
     display:flex;
     flex-direction:column;
-    gap:7px;
+    gap:8px;
+  }
+  .sb-status-title{
+    font-size:.66rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:var(--text-muted);
+    margin-bottom:2px;
   }
   .sb-status-row{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    font-size:.74rem;
-    font-weight:700;
+    font-size:.75rem;
+    font-weight:500;
+    color:var(--text-secondary);
   }
   .sb-badge{
     display:inline-flex;
     align-items:center;
-    gap:6px;
+    gap:7px;
   }
 
   .sidebar-backdrop{
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(42, 18, 30, 0.35);
-    backdrop-filter:blur(4px);
+    background:rgba(30, 18, 22, 0.28);
+    backdrop-filter:blur(2px);
     z-index:90;
   }
   .sidebar-backdrop.show{ display:block; }
 
-  /* ---------- Main Content Area ---------- */
+  /* =========================================================
+     MAIN CONTENT & TOPBAR
+     ========================================================= */
   .main-area{
     flex:1;
     margin-left:var(--sidebar-w);
-    padding:18px 22px 48px;
+    padding:22px 28px 56px;
     max-width:calc(100vw - var(--sidebar-w));
   }
   .content-inner{
-    max-width:1100px;
+    max-width:1080px;
     margin:0 auto;
   }
 
@@ -406,41 +354,34 @@
     .main-area{
       margin-left:0;
       max-width:100vw;
-      padding:14px 14px 44px;
+      padding:16px 16px 48px;
     }
   }
 
-  /* ---------- Top Header Bar ---------- */
   .topbar{
     display:flex;
     align-items:center;
     justify-content:space-between;
     flex-wrap:wrap;
-    gap:10px;
-    background:var(--surface);
-    border:1.5px solid var(--border-pink);
-    border-radius:20px;
-    padding:11px 16px;
-    margin-bottom:18px;
-    box-shadow:var(--shadow-card);
-    backdrop-filter:blur(14px);
+    gap:12px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--border-hairline);
+    margin-bottom:22px;
   }
 
   .topbar-left{
     display:flex;
     align-items:center;
-    gap:11px;
+    gap:12px;
   }
   .menu-toggle{
     display:none;
-    width:38px;
-    height:38px;
-    border-radius:12px;
-    border:1.5px solid var(--border-pink);
-    background:var(--surface-soft);
-    color:var(--pink-deep);
-    font-size:1.15rem;
-    font-weight:800;
+    width:36px;
+    height:36px;
+    border-radius:9px;
+    border:1px solid var(--border-hairline);
+    background:var(--surface);
+    color:var(--text-main);
     cursor:pointer;
     align-items:center;
     justify-content:center;
@@ -451,36 +392,38 @@
 
   .page-heading h1{
     margin:0;
-    font-size:1.16rem;
+    font-size:1.38rem;
     font-weight:700;
-    color:var(--pink-deep);
+    color:var(--text-main);
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:10px;
     flex-wrap:wrap;
   }
   .pid-tag{
+    font-family:'Inter', sans-serif;
     font-size:.66rem;
-    font-weight:800;
-    letter-spacing:0.4px;
+    font-weight:600;
+    letter-spacing:0.06em;
     text-transform:uppercase;
     padding:3px 9px;
-    border-radius:999px;
-    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
-    color:#fff;
+    border-radius:6px;
+    background:var(--rose-tint);
+    color:var(--rose-deep);
+    border:1px solid var(--rose-soft);
   }
   .page-heading p{
-    margin:2px 0 0;
-    font-size:.75rem;
+    margin:4px 0 0;
+    font-size:.8rem;
     color:var(--text-muted);
-    font-weight:600;
+    font-weight:400;
   }
 
   .mobile-tabs{
     display:none;
     width:100%;
     gap:8px;
-    padding-top:4px;
+    padding-top:6px;
   }
   @media (max-width: 920px){
     .mobile-tabs{ display:flex; }
@@ -488,20 +431,21 @@
   .mobile-tab-btn{
     flex:1;
     padding:8px 12px;
-    border-radius:12px;
-    border:1.5px solid var(--border-pink);
-    background:var(--surface-soft);
-    color:var(--text-main);
+    border-radius:9px;
+    border:1px solid var(--border-hairline);
+    background:var(--surface);
+    color:var(--text-secondary);
     font-family:inherit;
-    font-size:.82rem;
-    font-weight:700;
+    font-size:.8rem;
+    font-weight:500;
     cursor:pointer;
-    transition:all 0.2s ease;
+    transition:all 0.18s ease;
   }
   .mobile-tab-btn.active{
-    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
-    color:#fff;
-    border-color:transparent;
+    background:var(--rose-tint);
+    color:var(--rose-ink);
+    border-color:var(--rose-soft);
+    font-weight:600;
   }
 
   .nav-right{
@@ -514,63 +458,68 @@
   .status-pill{
     display:inline-flex;
     align-items:center;
-    gap:6px;
+    gap:7px;
     padding:5px 11px;
-    border-radius:999px;
+    border-radius:8px;
     font-size:.75rem;
-    font-weight:700;
-    background:var(--surface-soft);
-    border:1.5px solid var(--border-pink);
-    color:var(--text-main);
+    font-weight:500;
+    background:var(--surface);
+    border:1px solid var(--border-hairline);
+    color:var(--text-secondary);
   }
-  .status-pill.online{ border-color:rgba(46, 184, 114, 0.55); }
-  .status-pill.offline{ border-color:rgba(240, 62, 86, 0.65); }
+  .status-pill.online{
+    border-color:var(--green-border);
+    background:var(--green-bg);
+    color:var(--green-ok);
+  }
+  .status-pill.offline{
+    border-color:var(--red-border);
+    background:var(--red-bg);
+    color:var(--red-danger);
+  }
   .dot{
-    width:8px;
-    height:8px;
+    width:7px;
+    height:7px;
     border-radius:50%;
-    background:#b5a3ac;
+    background:var(--text-muted);
     flex-shrink:0;
   }
   .status-pill.online .dot, .dot.online{
     background:var(--green-ok);
-    box-shadow:0 0 8px var(--green-ok);
-    animation:pulseDot 1.8s infinite;
   }
   .status-pill.offline .dot, .dot.offline{
     background:var(--red-danger);
-    box-shadow:0 0 8px var(--red-danger);
-  }
-  @keyframes pulseDot{
-    0%, 100%{ transform:scale(1); opacity:1; }
-    50%{ transform:scale(0.8); opacity:0.5; }
   }
 
   .icon-btn{
-    background:var(--surface-solid);
-    color:var(--pink-deep);
-    border:1.5px solid var(--border-pink);
-    border-radius:999px;
-    padding:5px 12px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--surface);
+    color:var(--text-secondary);
+    border:1px solid var(--border-hairline);
+    border-radius:8px;
+    padding:5px 11px;
     font-family:inherit;
     font-size:.75rem;
-    font-weight:700;
+    font-weight:500;
     cursor:pointer;
-    transition:all 0.2s ease;
+    transition:all 0.18s ease;
   }
   .icon-btn:hover{
-    background:var(--surface-soft);
-    transform:translateY(-1px);
+    background:var(--surface-tint);
+    border-color:var(--border-focus);
+    color:var(--text-main);
   }
 
-  /* ---------- View Switching ---------- */
+  /* ---------- View Transitions ---------- */
   .view-section{
     display:none;
-    animation:viewFadeIn 0.3s ease;
+    animation:fadeIn 0.25s ease;
   }
   .view-section.active{ display:block; }
-  @keyframes viewFadeIn{
-    from{ opacity:0; transform:translateY(8px); }
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(4px); }
     to{ opacity:1; transform:translateY(0); }
   }
 
@@ -581,141 +530,158 @@
     justify-content:space-between;
     gap:12px;
     flex-wrap:wrap;
-    background:linear-gradient(135deg, #ff4d67, #d92642);
-    color:#fff;
-    padding:12px 18px;
-    border-radius:18px;
-    margin-bottom:16px;
-    box-shadow:0 8px 22px rgba(240, 62, 86, 0.32);
-    animation:bannerPulse 1.6s ease-in-out infinite;
+    background:var(--red-bg);
+    border:1px solid var(--red-border);
+    color:var(--red-danger);
+    padding:12px 16px;
+    border-radius:12px;
+    margin-bottom:20px;
+    font-size:.82rem;
   }
   .fault-banner.active{ display:flex; }
-  @keyframes bannerPulse{
-    0%, 100%{ transform:scale(1); }
-    50%{ transform:scale(1.006); }
-  }
 
-  /* ---------- Cards ---------- */
+  /* ---------- Base Card ---------- */
   .card{
     background:var(--surface);
-    border:1.5px solid var(--border-pink);
-    border-radius:22px;
-    padding:18px 20px;
-    box-shadow:var(--shadow-soft);
-    backdrop-filter:blur(14px);
+    border:1px solid var(--border-hairline);
+    border-radius:14px;
+    padding:20px 22px;
+    box-shadow:var(--shadow-xs);
     transition:border-color 0.2s ease;
   }
-  .card:hover{ border-color:var(--border-strong); }
+  .card:hover{
+    border-color:var(--border-focus);
+  }
 
   .card-header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:8px;
-    margin-bottom:12px;
+    gap:10px;
+    margin-bottom:14px;
     flex-wrap:wrap;
   }
   .card-title{
     margin:0;
-    font-size:1.02rem;
+    font-size:1.05rem;
     font-weight:700;
-    color:var(--pink-deep);
+    color:var(--text-main);
     display:flex;
     align-items:center;
-    gap:7px;
+    gap:8px;
+  }
+  .card-title svg{
+    color:var(--rose-primary);
+    flex-shrink:0;
   }
   .chip{
-    font-size:.7rem;
-    font-weight:700;
-    padding:3px 10px;
-    border-radius:999px;
-    background:var(--surface-soft);
-    color:var(--pink-deep);
-    border:1px solid var(--border-pink);
+    font-size:.69rem;
+    font-weight:600;
+    letter-spacing:0.03em;
+    padding:3px 9px;
+    border-radius:6px;
+    background:var(--surface-tint);
+    color:var(--text-muted);
+    border:1px solid var(--border-hairline);
   }
 
   /* =========================================================
-     BERANDA STYLES (EQUATION & MATERI PID INKUBATOR)
+     BERANDA (EUROPEAN COLLEGIATE MONOGRAPH STYLE)
      ========================================================= */
   .home-hero{
-    background:linear-gradient(135deg, rgba(255, 228, 240, 0.92), rgba(255, 255, 255, 0.96));
-    border:1.5px solid var(--border-strong);
-    border-radius:24px;
-    padding:24px 26px;
-    margin-bottom:18px;
-    box-shadow:var(--shadow-soft);
+    background:var(--surface);
+    border:1px solid var(--border-hairline);
+    border-radius:16px;
+    padding:28px 30px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow-sm);
     display:grid;
-    grid-template-columns:1.45fr 0.75fr;
-    gap:20px;
+    grid-template-columns:1.55fr 0.65fr;
+    gap:26px;
     align-items:center;
   }
-  :root[data-theme="dark"] .home-hero{
-    background:linear-gradient(135deg, rgba(54, 29, 43, 0.95), rgba(34, 18, 27, 0.95));
-  }
   @media (max-width: 760px){
-    .home-hero{ grid-template-columns:1fr; padding:20px; }
+    .home-hero{ grid-template-columns:1fr; padding:22px; }
+  }
+  .hero-kicker{
+    font-size:.68rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.09em;
+    color:var(--rose-primary);
+    margin-bottom:8px;
+    display:block;
   }
   .home-hero h2{
-    margin:0 0 8px;
-    font-size:1.42rem;
-    color:var(--pink-deep);
-    line-height:1.25;
+    margin:0 0 10px;
+    font-size:1.55rem;
+    font-weight:700;
+    color:var(--text-main);
+    line-height:1.28;
   }
   .home-hero p{
-    margin:0 0 16px;
+    margin:0 0 18px;
     font-size:.88rem;
-    line-height:1.65;
-    color:var(--text-main);
+    line-height:1.68;
+    color:var(--text-secondary);
   }
   .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
     padding:10px 18px;
-    border-radius:14px;
-    border:none;
-    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    border-radius:10px;
+    border:1px solid var(--rose-primary);
+    background:var(--rose-primary);
     color:#fff;
     font-family:inherit;
-    font-size:.86rem;
-    font-weight:700;
+    font-size:.83rem;
+    font-weight:600;
     cursor:pointer;
-    box-shadow:0 6px 16px rgba(223, 54, 118, 0.26);
-    transition:transform 0.18s ease;
+    transition:background-color 0.18s ease, transform 0.18s ease;
   }
-  .cta-btn:hover{ transform:translateY(-2px); }
+  .cta-btn:hover{
+    background:var(--rose-deep);
+    border-color:var(--rose-deep);
+    transform:translateY(-1px);
+  }
 
-  .hero-illustration{
-    background:var(--surface-solid);
-    border:1.5px solid var(--border-pink);
-    border-radius:20px;
-    padding:18px 16px;
+  .hero-crest-card{
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-radius:14px;
+    padding:20px 18px;
     text-align:center;
-    box-shadow:var(--shadow-card);
-    transition:transform 0.25s ease, border-color 0.25s ease;
-  }
-  .hero-illustration:hover{
-    transform:translateY(-3px);
-    border-color:var(--border-strong);
   }
   .hero-logo-svg{
-    width:96px;
-    height:104px;
-    margin-bottom:8px;
+    width:84px;
+    height:90px;
+    margin-bottom:10px;
+  }
+  .crest-label{
+    font-size:.72rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--text-muted);
+    margin-bottom:6px;
   }
   .spec-badge{
     display:inline-block;
-    font-size:.74rem;
-    font-weight:700;
-    color:var(--pink-deep);
-    background:var(--surface-soft);
-    border:1px solid var(--border-pink);
-    padding:4px 11px;
-    border-radius:999px;
+    font-size:.76rem;
+    font-weight:600;
+    color:var(--rose-ink);
+    background:var(--surface);
+    border:1px solid var(--rose-soft);
+    padding:4px 12px;
+    border-radius:6px;
   }
 
   .home-two-col{
     display:grid;
-    grid-template-columns:1.1fr 0.9fr;
-    gap:18px;
-    margin-bottom:18px;
+    grid-template-columns:1.12fr 0.88fr;
+    gap:20px;
+    margin-bottom:20px;
   }
   @media (max-width: 860px){
     .home-two-col{ grid-template-columns:1fr; }
@@ -724,78 +690,80 @@
   .prose-text{
     font-size:.86rem;
     line-height:1.65;
-    color:var(--text-main);
-    margin:0 0 12px;
+    color:var(--text-secondary);
+    margin:0 0 14px;
   }
 
-  /* Equation Box Styling */
   .equation-box{
-    background:var(--surface-solid);
-    border:1.5px solid var(--border-strong);
-    border-radius:16px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-left:3px solid var(--rose-primary);
+    border-radius:10px;
     padding:14px 16px;
     margin:12px 0;
     text-align:center;
     overflow-x:auto;
-    box-shadow:inset 0 2px 8px rgba(255, 92, 151, 0.05);
   }
   .equation-caption{
-    font-size:.72rem;
-    font-weight:700;
+    font-size:.69rem;
+    font-weight:600;
     color:var(--text-muted);
     margin-bottom:6px;
     text-transform:uppercase;
-    letter-spacing:0.4px;
+    letter-spacing:0.06em;
+    text-align:left;
   }
   .equation-vars{
     margin-top:8px;
     padding-top:8px;
-    border-top:1px dashed var(--border-pink);
+    border-top:1px solid var(--border-hairline);
     font-size:.76rem;
-    color:var(--text-muted);
-    line-height:1.5;
+    color:var(--text-secondary);
+    line-height:1.55;
     text-align:left;
   }
-  .katex{ font-size:1.06em !important; color:var(--text-main); }
-  .katex-display{ margin:0.35em 0 !important; }
+  .katex{ font-size:1.03em !important; color:var(--text-main); }
+  .katex-display{ margin:0.3em 0 !important; }
 
   .pid-terms-grid{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
     gap:10px;
-    margin-top:12px;
+    margin-top:14px;
   }
   @media (max-width: 680px){
     .pid-terms-grid{ grid-template-columns:1fr; }
   }
   .pid-term-card{
-    background:var(--surface-soft);
-    border:1.5px solid var(--border-pink);
-    border-radius:16px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-radius:10px;
     padding:12px 13px;
   }
   .pid-term-letter{
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    width:28px;
-    height:28px;
-    border-radius:9px;
-    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
-    color:#fff;
-    font-family:'Quicksand', sans-serif;
+    width:24px;
+    height:24px;
+    border-radius:6px;
+    background:var(--rose-tint);
+    border:1px solid var(--rose-soft);
+    color:var(--rose-deep);
+    font-family:'Lora', serif;
     font-weight:700;
-    font-size:.95rem;
-    margin-bottom:6px;
+    font-size:.88rem;
+    margin-bottom:7px;
   }
   .pid-term-card h3{
     margin:0 0 4px;
-    font-size:.9rem;
+    font-size:.86rem;
+    font-weight:600;
     color:var(--text-main);
   }
   .pid-term-card p{
     margin:0;
-    font-size:.77rem;
+    font-size:.76rem;
     line-height:1.48;
     color:var(--text-muted);
   }
@@ -809,31 +777,30 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:10px;
-    background:var(--surface-soft);
-    border:1px solid var(--border-pink);
-    border-radius:14px;
-    padding:10px 13px;
+    gap:12px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-radius:10px;
+    padding:11px 14px;
   }
   .param-row .p-name{
     font-size:.82rem;
-    font-weight:700;
+    font-weight:600;
     color:var(--text-main);
   }
   .param-row .p-desc{
-    font-size:.73rem;
+    font-size:.74rem;
     color:var(--text-muted);
     margin-top:2px;
   }
   .param-row .p-val{
-    font-family:'Quicksand', sans-serif;
-    font-size:.86rem;
-    font-weight:700;
-    color:var(--pink-deep);
-    background:var(--surface-solid);
-    border:1px solid var(--border-pink);
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--rose-ink);
+    background:var(--surface);
+    border:1px solid var(--rose-soft);
     padding:4px 10px;
-    border-radius:999px;
+    border-radius:6px;
     white-space:nowrap;
   }
 
@@ -846,26 +813,27 @@
     .hw-grid{ grid-template-columns:1fr; }
   }
   .hw-item{
-    background:var(--surface-soft);
-    border:1px solid var(--border-pink);
-    border-radius:15px;
-    padding:12px 14px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-radius:10px;
+    padding:13px 15px;
   }
   .hw-item strong{
     display:block;
-    font-size:.84rem;
-    color:var(--pink-deep);
-    margin-bottom:3px;
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--text-main);
+    margin-bottom:4px;
   }
   .hw-item span{
     display:block;
     font-size:.76rem;
-    line-height:1.45;
+    line-height:1.48;
     color:var(--text-muted);
   }
 
   /* =========================================================
-     DASHBOARD STYLES (SIMPLIFIED, COMPACT & CLEAR)
+     DASHBOARD (CLEAN TELEMETRY & CONTROLS)
      ========================================================= */
   .kpi-grid{
     display:grid;
@@ -882,14 +850,14 @@
 
   .kpi-card{
     background:var(--surface);
-    border:1.5px solid var(--border-pink);
-    border-radius:20px;
-    padding:16px 17px;
-    box-shadow:var(--shadow-card);
+    border:1px solid var(--border-hairline);
+    border-radius:14px;
+    padding:17px 18px;
+    box-shadow:var(--shadow-xs);
     display:flex;
     flex-direction:column;
     justify-content:space-between;
-    gap:10px;
+    gap:11px;
   }
   .kpi-top{
     display:flex;
@@ -898,68 +866,77 @@
     gap:6px;
   }
   .kpi-label{
-    font-size:.78rem;
-    font-weight:700;
-    color:var(--text-muted);
+    font-size:.76rem;
+    font-weight:600;
+    color:var(--text-secondary);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .kpi-label svg{
+    color:var(--rose-primary);
   }
   .kpi-badge{
-    font-size:.66rem;
-    font-weight:800;
-    padding:2px 8px;
-    border-radius:999px;
-    background:var(--surface-soft);
-    color:var(--pink-deep);
-    border:1px solid var(--border-pink);
+    font-size:.64rem;
+    font-weight:600;
+    letter-spacing:0.04em;
+    padding:2px 7px;
+    border-radius:5px;
+    background:var(--surface-tint);
+    color:var(--text-muted);
+    border:1px solid var(--border-hairline);
   }
   .kpi-main-val{
-    font-family:'Quicksand', sans-serif;
+    font-family:'Lora', Georgia, serif;
     font-size:1.85rem;
     font-weight:700;
-    color:var(--pink-deep);
+    color:var(--text-main);
     line-height:1.1;
   }
   .kpi-sub-row{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    font-size:.76rem;
-    font-weight:700;
-    color:var(--text-main);
-    background:var(--surface-soft);
+    font-size:.75rem;
+    font-weight:500;
+    color:var(--text-secondary);
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
     padding:6px 10px;
-    border-radius:10px;
+    border-radius:8px;
   }
   .kpi-desc{
     font-size:.73rem;
-    line-height:1.4;
+    line-height:1.42;
     color:var(--text-muted);
     margin:0;
   }
 
   .mini-track{
     position:relative;
-    height:8px;
+    height:6px;
     border-radius:999px;
-    background:var(--surface-soft);
-    border:1px solid var(--border-pink);
+    background:var(--bg-subtle);
+    border:1px solid var(--border-hairline);
     overflow:hidden;
   }
   .mini-fill{
     height:100%;
     width:0%;
     border-radius:999px;
-    background:linear-gradient(90deg, var(--pink-mid), var(--pink-deep));
-    transition:width 0.45s ease;
+    background:var(--rose-primary);
+    transition:width 0.4s ease;
   }
   .mini-marker-20{
     position:absolute;
     left:20%;
     top:0;
     bottom:0;
-    width:2px;
+    width:1.5px;
     background:var(--amber-heat);
   }
 
+  /* Actuator Row */
   .actuator-strip{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -972,79 +949,81 @@
 
   .act-card{
     background:var(--surface);
-    border:1.5px solid var(--border-pink);
-    border-radius:18px;
-    padding:13px 16px;
-    box-shadow:var(--shadow-card);
+    border:1px solid var(--border-hairline);
+    border-radius:13px;
+    padding:14px 16px;
+    box-shadow:var(--shadow-xs);
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    transition:all 0.25s ease;
+    transition:border-color 0.2s ease, background-color 0.2s ease;
   }
   .act-card.is-on{
-    border-color:rgba(255, 140, 56, 0.75);
-    background:linear-gradient(135deg, var(--surface), var(--amber-bg));
+    border-color:var(--amber-border);
+    background:linear-gradient(to right, var(--surface), var(--amber-bg));
   }
   .act-card.is-fan-on{
-    border-color:rgba(46, 184, 114, 0.6);
-    background:linear-gradient(135deg, var(--surface), var(--green-bg));
+    border-color:var(--green-border);
+    background:linear-gradient(to right, var(--surface), var(--green-bg));
   }
   .act-left{
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:11px;
   }
   .act-icon{
-    width:40px;
-    height:40px;
-    border-radius:13px;
-    background:var(--surface-soft);
-    border:1.5px solid var(--border-pink);
+    width:36px;
+    height:36px;
+    border-radius:9px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    color:var(--rose-primary);
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:1.2rem;
     flex-shrink:0;
   }
   .act-title{
-    font-size:.86rem;
-    font-weight:700;
+    font-size:.84rem;
+    font-weight:600;
     color:var(--text-main);
   }
   .act-sub{
     font-size:.71rem;
-    font-weight:600;
     color:var(--text-muted);
-    margin-top:1px;
+    margin-top:2px;
   }
   .state-pill{
-    padding:5px 13px;
-    border-radius:999px;
-    font-size:.76rem;
-    font-weight:800;
-    letter-spacing:0.3px;
+    padding:4px 11px;
+    border-radius:6px;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:0.04em;
     white-space:nowrap;
   }
   .state-pill.off{
-    background:rgba(150, 125, 138, 0.16);
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
     color:var(--text-muted);
   }
   .state-pill.heat-on{
-    background:linear-gradient(135deg, #ff9f43, #ff6b35);
-    color:#fff;
-    box-shadow:0 4px 10px rgba(255, 140, 56, 0.32);
+    background:var(--amber-bg);
+    border:1px solid var(--amber-border);
+    color:var(--amber-heat);
   }
   .state-pill.fan-on{
-    background:linear-gradient(135deg, #38c97e, #249e5f);
-    color:#fff;
-    box-shadow:0 4px 10px rgba(46, 184, 114, 0.28);
+    background:var(--green-bg);
+    border:1px solid var(--green-border);
+    color:var(--green-ok);
   }
   .state-pill.danger{
-    background:var(--red-danger);
-    color:#fff;
+    background:var(--red-bg);
+    border:1px solid var(--red-border);
+    color:var(--red-danger);
   }
 
+  /* Controls & Chart Grid */
   .workspace-grid{
     display:grid;
     grid-template-columns:1fr 1.25fr;
@@ -1069,12 +1048,12 @@
   .step-btn{
     width:38px;
     height:38px;
-    border-radius:12px;
-    border:1.5px solid var(--border-strong);
-    background:var(--surface-soft);
-    color:var(--pink-deep);
-    font-size:1.2rem;
-    font-weight:800;
+    border-radius:9px;
+    border:1px solid var(--border-hairline);
+    background:var(--surface-tint);
+    color:var(--text-main);
+    font-size:1.1rem;
+    font-weight:600;
     cursor:pointer;
     display:flex;
     align-items:center;
@@ -1083,73 +1062,79 @@
     transition:all 0.15s ease;
   }
   .step-btn:hover{
-    background:var(--pink-primary);
-    color:#fff;
+    border-color:var(--rose-primary);
+    color:var(--rose-primary);
   }
   .sp-row input{
     width:88px;
-    border:2px solid var(--border-strong);
-    border-radius:12px;
-    background:var(--surface-solid);
-    color:var(--pink-deep);
-    font-family:'Quicksand', sans-serif;
-    font-size:1.35rem;
+    border:1px solid var(--border-focus);
+    border-radius:9px;
+    background:var(--surface);
+    color:var(--text-main);
+    font-family:'Lora', serif;
+    font-size:1.3rem;
     font-weight:700;
     text-align:center;
     padding:5px 6px;
     outline:none;
+    transition:border-color 0.2s ease;
+  }
+  .sp-row input:focus{
+    border-color:var(--rose-primary);
   }
   .save-sp-btn{
     flex:1;
     padding:10px 14px;
-    border:none;
-    border-radius:12px;
-    background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep));
+    border:1px solid var(--rose-primary);
+    border-radius:9px;
+    background:var(--rose-primary);
     color:#fff;
     font-family:inherit;
     font-size:.82rem;
-    font-weight:700;
+    font-weight:600;
     cursor:pointer;
-    box-shadow:0 5px 14px rgba(223, 54, 118, 0.24);
-    transition:transform 0.15s ease;
+    transition:background-color 0.15s ease;
   }
-  .save-sp-btn:hover{ transform:translateY(-1px); }
+  .save-sp-btn:hover{
+    background:var(--rose-deep);
+    border-color:var(--rose-deep);
+  }
 
   .preset-group{
     display:flex;
     gap:7px;
     flex-wrap:wrap;
-    margin-bottom:10px;
+    margin-bottom:12px;
   }
   .chip-btn{
     flex:1;
-    min-width:54px;
+    min-width:56px;
     padding:6px 8px;
-    border-radius:10px;
-    border:1.5px solid var(--border-pink);
-    background:var(--surface-soft);
-    color:var(--pink-deep);
+    border-radius:8px;
+    border:1px solid var(--border-hairline);
+    background:var(--surface-tint);
+    color:var(--text-secondary);
     font-family:inherit;
-    font-size:.75rem;
-    font-weight:700;
+    font-size:.74rem;
+    font-weight:500;
     cursor:pointer;
     transition:all 0.15s ease;
   }
   .chip-btn:hover{
-    background:var(--pink-primary);
-    color:#fff;
-    border-color:var(--pink-primary);
+    background:var(--rose-tint);
+    color:var(--rose-ink);
+    border-color:var(--rose-soft);
   }
 
   .fan-compact-top{
     display:flex;
     align-items:center;
-    gap:12px;
-    margin-bottom:10px;
+    gap:14px;
+    margin-bottom:12px;
   }
   .fan-rotor{
-    width:46px;
-    height:46px;
+    width:44px;
+    height:44px;
     flex-shrink:0;
     animation:spinFan linear infinite;
     animation-duration:1.5s;
@@ -1162,10 +1147,10 @@
     flex:1;
     display:flex;
     justify-content:space-around;
-    background:var(--surface-soft);
-    border:1px solid var(--border-pink);
-    border-radius:13px;
-    padding:7px 10px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-radius:10px;
+    padding:8px 10px;
   }
   .fan-stat-cell{
     text-align:center;
@@ -1173,45 +1158,45 @@
   .fan-stat-cell span{
     display:block;
     font-size:.68rem;
-    font-weight:600;
+    font-weight:500;
     color:var(--text-muted);
   }
   .fan-stat-cell strong{
-    font-family:'Quicksand', sans-serif;
-    font-size:1.15rem;
-    color:var(--pink-deep);
+    font-family:'Lora', serif;
+    font-size:1.12rem;
+    color:var(--text-main);
   }
 
   input[type=range]{
     -webkit-appearance:none;
     appearance:none;
     width:100%;
-    height:9px;
+    height:6px;
     border-radius:999px;
-    background:linear-gradient(90deg, var(--pink-primary) var(--fill, 60%), var(--pink-soft) var(--fill, 60%));
+    background:linear-gradient(90deg, var(--rose-primary) var(--fill, 60%), var(--rose-tint) var(--fill, 60%));
     outline:none;
     cursor:pointer;
-    margin:4px 0 10px;
+    margin:4px 0 12px;
   }
   input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;
     appearance:none;
-    width:20px;
-    height:20px;
+    width:18px;
+    height:18px;
     border-radius:50%;
-    background:#fff;
-    border:3.5px solid var(--pink-deep);
-    box-shadow:0 2px 8px rgba(223, 54, 118, 0.35);
+    background:var(--surface);
+    border:2.5px solid var(--rose-primary);
+    box-shadow:0 1px 4px rgba(0, 0, 0, 0.16);
     cursor:pointer;
   }
 
   .card-explain{
-    font-size:.74rem;
-    line-height:1.45;
+    font-size:.75rem;
+    line-height:1.5;
     color:var(--text-muted);
     margin:0;
-    padding-top:8px;
-    border-top:1px dashed var(--border-pink);
+    padding-top:10px;
+    border-top:1px solid var(--border-hairline);
   }
 
   .chart-card{
@@ -1220,13 +1205,29 @@
     justify-content:space-between;
   }
   .chart-wrap{
+    position:relative;
     width:100%;
-    height:235px;
-    background:var(--surface-soft);
-    border:1px solid var(--border-pink);
-    border-radius:16px;
-    padding:12px;
+    height:245px;
+    background:var(--surface-tint);
+    border:1px solid var(--border-hairline);
+    border-radius:11px;
+    padding:14px 14px 14px 44px;
     margin:4px 0 12px;
+  }
+  .chart-y-axis{
+    position:absolute;
+    left:8px;
+    top:12px;
+    bottom:12px;
+    width:32px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    font-size:.66rem;
+    font-weight:500;
+    color:var(--text-muted);
+    text-align:right;
+    pointer-events:none;
   }
   .chart-svg{
     width:100%;
@@ -1236,11 +1237,11 @@
   .chart-legend{
     display:flex;
     flex-wrap:wrap;
-    gap:14px;
+    gap:16px;
     font-size:.74rem;
-    font-weight:700;
+    font-weight:500;
     margin-bottom:10px;
-    color:var(--text-main);
+    color:var(--text-secondary);
   }
   .legend-item{
     display:inline-flex;
@@ -1248,16 +1249,16 @@
     gap:6px;
   }
   .legend-dot{
-    width:10px;
-    height:10px;
+    width:9px;
+    height:9px;
     border-radius:50%;
   }
 
   /* ---------- Toast & Footer ---------- */
   .toast-container{
     position:fixed;
-    bottom:18px;
-    right:18px;
+    bottom:20px;
+    right:20px;
     display:flex;
     flex-direction:column;
     gap:8px;
@@ -1265,102 +1266,72 @@
     pointer-events:none;
   }
   .toast{
-    background:var(--surface-solid);
+    background:var(--surface);
     color:var(--text-main);
-    border:1.5px solid var(--border-strong);
-    padding:9px 15px;
-    border-radius:13px;
-    font-size:.8rem;
-    font-weight:700;
-    box-shadow:0 10px 25px rgba(0, 0, 0, 0.14);
+    border:1px solid var(--border-focus);
+    padding:9px 14px;
+    border-radius:10px;
+    font-size:.78rem;
+    font-weight:500;
+    box-shadow:var(--shadow-sm);
     opacity:0;
-    transform:translateY(12px);
-    transition:all 0.28s ease;
+    transform:translateY(10px);
+    transition:all 0.25s ease;
   }
   .toast.show{ opacity:1; transform:translateY(0); }
-  .toast.success{ background:var(--green-ok); color:#fff; border-color:transparent; }
-  .toast.error{ background:var(--red-danger); color:#fff; border-color:transparent; }
-  .toast.info{ background:linear-gradient(135deg, var(--pink-primary), var(--pink-deep)); color:#fff; border-color:transparent; }
+  .toast.success{ background:var(--green-bg); color:var(--green-ok); border-color:var(--green-border); }
+  .toast.error{ background:var(--red-bg); color:var(--red-danger); border-color:var(--red-border); }
+  .toast.info{ background:var(--rose-tint); color:var(--rose-ink); border-color:var(--rose-soft); }
 
   footer{
     text-align:center;
-    margin-top:22px;
+    margin-top:28px;
+    padding-top:16px;
+    border-top:1px solid var(--border-hairline);
     font-size:.74rem;
-    font-weight:600;
     color:var(--text-muted);
   }
 </style>
 </head>
 <body>
 
-<!-- Definisi Global SVG Logo Rekayasa Elektro (Transparan & Tajam) -->
+<!-- Definisi Global SVG Logo Rekayasa Elektro -->
 <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
   <defs>
-    <!-- Gradasi Petir Oranye ke Kuning -->
     <linearGradient id="reBoltGrad" x1="55%" y1="0%" x2="25%" y2="100%">
       <stop offset="0%" stop-color="#f27d16"/>
       <stop offset="58%" stop-color="#ff9914"/>
       <stop offset="100%" stop-color="#fff01a"/>
     </linearGradient>
 
-    <!-- Gradasi Lidah Api -->
     <linearGradient id="reFlameGrad" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#e85314"/>
       <stop offset="55%" stop-color="#f6851e"/>
       <stop offset="100%" stop-color="#ffa928"/>
     </linearGradient>
 
-    <!-- Masking Lubang Tengah Roda Gigi -->
     <mask id="reGearMask">
       <rect x="0" y="0" width="245" height="265" fill="white"/>
       <circle cx="112" cy="132" r="35" fill="black"/>
     </mask>
 
-    <!-- Jalur Melengkung Teks REKAYASA ELEKTRO -->
     <path id="reTextArc" d="M 82 175 A 53 53 0 1 1 114 79"/>
   </defs>
 </svg>
 
-<!-- Layar Pembuka dengan Logo Rekayasa Elektro -->
-<div class="welcome-overlay" id="welcomeOverlay">
-  <svg class="re-logo-svg re-logo-fast welcome-logo" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
-    <g class="re-logo-gear" mask="url(#reGearMask)">
-      <path d="M 104 52 A 76 76 0 1 0 92 206 L 116 138 L 80 138 Z" fill="#5e7491"/>
-      <polygon points="92,62 79,40 99,33 108,56" fill="#5e7491"/>
-      <polygon points="56,88 35,74 47,57 68,72" fill="#5e7491"/>
-      <polygon points="39,124 14,122 16,101 41,105" fill="#5e7491"/>
-      <polygon points="42,162 19,173 11,153 35,143" fill="#5e7491"/>
-      <polygon points="65,193 52,215 35,202 50,181" fill="#5e7491"/>
-      <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
-        <textPath href="#reTextArc" startOffset="3%">REKAYASA ELEKTRO</textPath>
-      </text>
-    </g>
-    <g class="re-logo-flames">
-      <path d="M 127 102 C 134 55, 162 16, 208 6 C 182 32, 164 62, 150 96 Z" fill="url(#reFlameGrad)"/>
-      <path d="M 136 107 C 156 68, 188 45, 236 45 C 204 62, 176 82, 155 108 Z" fill="url(#reFlameGrad)"/>
-      <path d="M 142 114 C 166 94, 196 88, 228 96 C 198 105, 172 114, 144 121 Z" fill="url(#reFlameGrad)"/>
-    </g>
-    <path class="re-logo-bolt" d="M 98 50 L 79 138 L 118 138 L 64 258 L 160 110 L 123 110 L 168 50 Z" fill="url(#reBoltGrad)"/>
-  </svg>
-  <h2 style="margin:0; color:var(--pink-deep); font-size:1.45rem;">Smart Inkubator PID ⚡</h2>
-  <p style="margin:6px 0 0; color:var(--text-muted); font-size:.86rem; font-weight:600;">Rekayasa Elektro • Menyiapkan Telemetri ESP32...</p>
-  <div class="welcome-bar"><div class="welcome-bar-fill"></div></div>
-</div>
-
-<div class="bg-decor" id="bgDecor"></div>
 <div class="toast-container" id="toastContainer"></div>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
 <div class="app-shell">
 
   <!-- =========================================================
-       SIDEBAR NAVIGASI (BERANDA & DASHBOARD)
+       SIDEBAR NAVIGASI
        ========================================================= -->
   <aside class="sidebar" id="sidebar">
     <div>
       <div class="sidebar-brand">
-        <div class="mascot-btn" id="mascotBtn" title="Rekayasa Elektro • Klik untuk animasi ⚡">
-          <svg id="sidebarLogoSvg" class="re-logo-svg re-logo-float" width="36" height="38" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
+        <div class="mascot-btn" id="mascotBtn" title="Rekayasa Elektro">
+          <svg id="sidebarLogoSvg" class="re-logo-svg re-logo-float" width="32" height="34" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
             <g class="re-logo-gear" mask="url(#reGearMask)">
               <path d="M 104 52 A 76 76 0 1 0 92 206 L 116 138 L 80 138 Z" fill="#5e7491"/>
               <polygon points="92,62 79,40 99,33 108,56" fill="#5e7491"/>
@@ -1368,7 +1339,7 @@
               <polygon points="39,124 14,122 16,101 41,105" fill="#5e7491"/>
               <polygon points="42,162 19,173 11,153 35,143" fill="#5e7491"/>
               <polygon points="65,193 52,215 35,202 50,181" fill="#5e7491"/>
-              <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
+              <text fill="#ffffff" font-family="'Inter', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
                 <textPath href="#reTextArc" startOffset="3%">REKAYASA ELEKTRO</textPath>
               </text>
             </g>
@@ -1381,32 +1352,37 @@
           </svg>
         </div>
         <div>
-          <div class="sidebar-brand-title">Inkubator PID ⚡</div>
+          <div class="sidebar-brand-title">Inkubator PID</div>
           <div class="sidebar-brand-sub">Rekayasa Elektro</div>
         </div>
       </div>
 
-      <div class="nav-section-label">Menu Navigasi</div>
+      <div class="nav-section-label">Navigasi</div>
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" id="navBeranda" data-view="beranda">
-          <span class="nav-icon">🏠</span>
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </span>
           <span class="nav-item-text">
             <span>Beranda</span>
-            <span class="nav-item-sub">Rumus PID & Inkubator</span>
+            <span class="nav-item-sub">Teori & Formulasi PID</span>
           </span>
         </button>
 
         <button type="button" class="nav-item" id="navDashboard" data-view="dashboard">
-          <span class="nav-icon">📊</span>
+          <span class="nav-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
           <span class="nav-item-text">
             <span>Dashboard</span>
-            <span class="nav-item-sub">Monitoring & Kendali</span>
+            <span class="nav-item-sub">Telemetri & Kendali</span>
           </span>
         </button>
       </nav>
     </div>
 
     <div class="sidebar-footer">
+      <div class="sb-status-title">Status Perangkat</div>
       <div class="sb-status-row">
         <span class="sb-badge"><span class="dot" id="sbDotFb"></span> Firebase</span>
         <span id="sbTextFb" style="color:var(--text-muted);">Cek...</span>
@@ -1415,15 +1391,15 @@
         <span class="sb-badge"><span class="dot" id="sbDotEsp"></span> ESP32</span>
         <span id="sbTextEsp" style="color:var(--text-muted);">Cek...</span>
       </div>
-      <div class="sb-status-row" style="border-top:1px dashed var(--border-pink); padding-top:6px;">
+      <div class="sb-status-row" style="border-top:1px solid var(--border-hairline); padding-top:7px; margin-top:1px;">
         <span style="color:var(--text-muted);">MAX6675</span>
-        <span id="sbQuickTemp" style="color:var(--pink-deep); font-weight:800;">--.- °C</span>
+        <span id="sbQuickTemp" class="num-tabular" style="color:var(--rose-deep); font-weight:600;">--.- °C</span>
       </div>
     </div>
   </aside>
 
   <!-- =========================================================
-       MAIN AREA
+       MAIN CONTENT AREA
        ========================================================= -->
   <main class="main-area">
     <div class="content-inner">
@@ -1431,10 +1407,12 @@
       <!-- TOP HEADER BAR -->
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" class="menu-toggle" id="btnMenuToggle" title="Buka Menu Sidebar">☰</button>
+          <button type="button" class="menu-toggle" id="btnMenuToggle" title="Buka Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
           <div class="page-heading">
             <h1 id="topTitle">Beranda Sistem Inkubator <span class="pid-tag">PID Closed-Loop</span></h1>
-            <p id="topSubtitle">Persamaan Kendali PID & Pembahasan Sistem Penetasan Telur Otomatis</p>
+            <p id="topSubtitle">Formulasi Kendali PID & Parameter Mikroklimat Penetasan Telur</p>
           </div>
         </div>
 
@@ -1447,42 +1425,45 @@
             <span class="dot"></span>
             <span id="txtEsp32">ESP32: Cek...</span>
           </div>
-          <button class="icon-btn" id="btnSound" type="button">🔊 Suara</button>
-          <button class="icon-btn" id="btnTheme" type="button">🌙 Rose Dark</button>
+          <button class="icon-btn" id="btnSound" type="button">Suara: Aktif</button>
+          <button class="icon-btn" id="btnTheme" type="button">Mode Gelap</button>
         </div>
 
         <!-- Tab Cepat Mobile -->
         <div class="mobile-tabs">
-          <button type="button" class="mobile-tab-btn active" id="mobBeranda" data-view="beranda">🏠 Beranda</button>
-          <button type="button" class="mobile-tab-btn" id="mobDashboard" data-view="dashboard">📊 Dashboard</button>
+          <button type="button" class="mobile-tab-btn active" id="mobBeranda" data-view="beranda">Beranda</button>
+          <button type="button" class="mobile-tab-btn" id="mobDashboard" data-view="dashboard">Dashboard</button>
         </div>
       </header>
 
       <!-- BANNER FAULT / OVERHEAT -->
       <div class="fault-banner" id="faultBanner">
         <div>
-          <strong>🚨 SISTEM FAULT / OVERHEAT TERDETEKSI!</strong>
-          <span style="font-size:.8rem;">Heater CH1 & Kipas 12V dimatikan paksa. Exhaust Fan 5V dikunci pada 100% untuk pendinginan darurat.</span>
+          <strong>Peringatan Overheat / Fault Terdeteksi —</strong>
+          <span>Heater CH1 dan Kipas 12V dimatikan otomatis. Exhaust Fan 5V diatur ke 100% untuk pendinginan darurat.</span>
         </div>
-        <span class="chip" style="background:#fff; color:#d92642; border:none;">FAULT LATCHED</span>
+        <span class="chip" style="background:var(--surface); color:var(--red-danger); border-color:var(--red-border);">FAULT LATCHED</span>
       </div>
 
       <!-- =========================================================
-           VIEW 1: BERANDA (EQUATION PID & PEMBAHASAN INKUBATOR TELUR)
+           VIEW 1: BERANDA (MONOGRAF AKADEMIK & FORMULASI PID)
            ========================================================= -->
       <div class="view-section active" id="viewBeranda">
 
-        <!-- Hero Section -->
         <section class="home-hero">
           <div>
-            <h2>Kendali Suhu Inkubator Telur Berbasis PID Closed-Loop ⚡</h2>
+            <span class="hero-kicker">Laboratorium Kendali & Instrumentasi • Rekayasa Elektro</span>
+            <h2>Kendali Suhu Inkubator Telur Berbasis PID Closed-Loop</h2>
             <p>
-              Sistem ini menggunakan mikrokontroler <b>ESP32</b> dengan algoritma <b>PID Closed-Loop</b> untuk menjaga kestabilan suhu penetasan telur secara otomatis. Dengan umpan balik sensor termokopel <b>MAX6675</b> dan pemantauan ruang <b>DHT11</b>, pemanasan diatur secara presisi guna mencegah lonjakan suhu (<i>overshoot</i>) yang berbahaya bagi embrio.
+              Sistem ini mengintegrasikan mikrokontroler <b>ESP32</b> dengan algoritma kendali <b>PID Closed-Loop</b> untuk menjaga kestabilan termal ruang penetasan secara presisi. Melalui umpan balik sensor termokopel <b>MAX6675</b> dan pemantauan kelembapan <b>DHT11</b>, daya pemanas diatur secara proporsional guna mencegah lonjakan suhu (<i>overshoot</i>).
             </p>
-            <button type="button" class="cta-btn" id="btnGoDashboard">📊 Masuk ke Dashboard Monitoring →</button>
+            <button type="button" class="cta-btn" id="btnGoDashboard">
+              <span>Buka Dashboard Telemetri</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
           </div>
 
-          <div class="hero-illustration">
+          <div class="hero-crest-card">
             <svg class="re-logo-svg re-logo-float hero-logo-svg" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
               <g class="re-logo-gear" mask="url(#reGearMask)">
                 <path d="M 104 52 A 76 76 0 1 0 92 206 L 116 138 L 80 138 Z" fill="#5e7491"/>
@@ -1491,7 +1472,7 @@
                 <polygon points="39,124 14,122 16,101 41,105" fill="#5e7491"/>
                 <polygon points="42,162 19,173 11,153 35,143" fill="#5e7491"/>
                 <polygon points="65,193 52,215 35,202 50,181" fill="#5e7491"/>
-                <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
+                <text fill="#ffffff" font-family="'Inter', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
                   <textPath href="#reTextArc" startOffset="3%">REKAYASA ELEKTRO</textPath>
                 </text>
               </g>
@@ -1502,48 +1483,47 @@
               </g>
               <path class="re-logo-bolt" d="M 98 50 L 79 138 L 118 138 L 64 258 L 160 110 L 123 110 L 168 50 Z" fill="url(#reBoltGrad)"/>
             </svg>
-            <div style="font-weight:800; color:var(--text-main); font-size:.9rem; margin-bottom:5px;">Target Inkubasi Ideal</div>
-            <span class="spec-badge">🌡️ 37.5°C • 💧 55%–65% RH</span>
+            <div class="crest-label">Standar Inkubasi</div>
+            <span class="spec-badge num-tabular">37.5°C • 55%–65% RH</span>
           </div>
         </section>
 
-        <!-- Penjelasan PID dengan Equation Rapi & Pembahasan Inkubator -->
         <div class="home-two-col">
 
-          <!-- Kolom Kiri: Apa Itu PID & Persamaan Matematis -->
+          <!-- Kolom Kiri: Persamaan Matematis PID -->
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">⚙️ Formulasi Kendali PID Closed-Loop</h2>
-              <span class="chip">Persamaan Matematis</span>
+              <h2 class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                Formulasi Kendali PID Closed-Loop
+              </h2>
+              <span class="chip">Model Matematis</span>
             </div>
 
             <p class="prose-text">
-              <b>PID (Proportional–Integral–Derivative)</b> menghitung nilai selisih suhu (<i>error</i>) setiap siklus $\Delta t = 2\text{ detik}$ untuk menentukan persentase daya pemanas $u(t)$:
+              Algoritma <b>PID (Proportional–Integral–Derivative)</b> mengevaluasi selisih suhu (<i>error</i>) setiap siklus $\Delta t = 2\text{ detik}$ untuk menentukan persentase daya pemanas $u(t)$:
             </p>
 
-            <!-- Equation 1: Error -->
             <div class="equation-box">
-              <div class="equation-caption">1. Persamaan Error Suhu</div>
+              <div class="equation-caption">1. Persamaan Error Termal</div>
               $$e(t) = T_{\text{setpoint}} - T_{\text{MAX6675}}(t)$$
             </div>
 
-            <!-- Equation 2: PID Output -->
             <div class="equation-box">
-              <div class="equation-caption">2. Persamaan Output PID (Derivative on Measurement)</div>
+              <div class="equation-caption">2. Persamaan Keluaran PID (Derivative on Measurement)</div>
               $$u(t) = K_p \cdot e(t) + K_i \int_{0}^{t} e(\tau)\,d\tau - K_d \frac{dT_{\text{MAX6675}}}{dt}$$
               <div class="equation-vars">
-                <b>Keterangan Parameter Firmware:</b><br>
-                • $u(t)$ : Keluaran daya PID dalam rentang $0\% \le u(t) \le 100\%$<br>
+                <b>Parameter Konstanta Firmware:</b><br>
+                • $u(t)$ : Keluaran daya kendali dalam rentang $0\% \le u(t) \le 100\%$<br>
                 • $K_p = 15.0$ (Proporsional), $K_i = 0.02$ (Integral + <i>Anti-Windup</i>), $K_d = 30.0$ (Derivatif)
               </div>
             </div>
 
-            <!-- Equation 3: Time-Proportional Control -->
             <div class="equation-box">
               <div class="equation-caption">3. Konversi Time-Proportional Control (Siklus 5 Menit)</div>
               $$t_{\text{ON}} = \begin{cases} 0\text{ detik}, & \text{jika } u(t) \lt 20\% \\ 300\text{ detik} \times \dfrac{u(t)}{100\%}, & \text{jika } u(t) \ge 20\% \end{cases}$$
               <div class="equation-vars">
-                Heater aktif selama $t_{\text{ON}}$ dalam jendela waktu $T_{\text{window}} = 300\text{ detik}$ dengan jeda perubahan status relay minimal $60\text{ detik}$ untuk menjaga keawetan kontak relay mekanis.
+                Heater aktif selama $t_{\text{ON}}$ dalam jendela waktu $T_{\text{window}} = 300\text{ detik}$ dengan jeda perubahan status relay minimal $60\text{ detik}$ untuk menjaga usia pakai kontak relay.
               </div>
             </div>
 
@@ -1551,109 +1531,114 @@
               <div class="pid-term-card">
                 <div class="pid-term-letter">P</div>
                 <h3>Proportional</h3>
-                <p>Merespons selisih suhu saat ini secara langsung untuk mempercepat pemanasan saat suhu masih jauh di bawah target.</p>
+                <p>Merespons selisih suhu seketika untuk mempercepat pemanasan saat suhu berada di bawah setpoint.</p>
               </div>
               <div class="pid-term-card">
                 <div class="pid-term-letter">I</div>
                 <h3>Integral</h3>
-                <p>Menghilangkan selisih suhu kecil yang menetap (<i>steady-state error</i>) dengan pembatas <i>anti-windup</i>.</p>
+                <p>Mengoreksi selisih suhu kecil yang menetap (<i>steady-state error</i>) dengan pembatas <i>anti-windup</i>.</p>
               </div>
               <div class="pid-term-card">
                 <div class="pid-term-letter">D</div>
                 <h3>Derivative</h3>
-                <p>Meredam laju kenaikan panas agar suhu berhenti halus tepat di titik setpoint tanpa <i>overshoot</i>.</p>
+                <p>Meredam laju kenaikan panas agar suhu stabil tepat di target tanpa lonjakan berlebih.</p>
               </div>
             </div>
           </section>
 
-          <!-- Kolom Kanan: Pembahasan Inkubator Telur -->
+          <!-- Kolom Kanan: Parameter Inkubasi -->
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">🥚 Pembahasan Inkubator Telur</h2>
+              <h2 class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c4.97 0 9-3.58 9-8 0-6-5-12-9-12S3 8 3 14c0 4.42 4.03 8 9 8z"/></svg>
+                Parameter Mikroklimat Inkubasi
+              </h2>
               <span class="chip">Fisiologi Penetasan</span>
             </div>
 
             <p class="prose-text">
-              <b>Inkubator telur</b> berfungsi menggantikan proses pengeraman alami induk unggas selama masa inkubasi (<b>21 hari</b> untuk telur ayam). Keberhasilan penetasan sangat ditentukan oleh kestabilan mikroklimat di dalam ruang inkubator:
+              Inkubator menggantikan fungsi pengeraman alami selama siklus <b>21 hari</b> (telur ayam). Kestabilan lingkungan ruang inkubasi menentukan tingkat keberhasilan perkembangan embrio:
             </p>
 
             <div class="param-list">
               <div class="param-row">
                 <div>
-                  <div class="p-name">🌡️ Suhu Inkubasi Optimal</div>
-                  <div class="p-desc">Suhu stabil menjaga pembelahan sel embrio berjalan normal.</div>
+                  <div class="p-name">Suhu Inkubasi Optimal</div>
+                  <div class="p-desc">Menjaga laju metabolisme dan pembelahan sel embrio tetap normal.</div>
                 </div>
-                <span class="p-val">37.5°C – 37.8°C</span>
+                <span class="p-val num-tabular">37.5°C – 37.8°C</span>
               </div>
 
               <div class="param-row">
                 <div>
-                  <div class="p-name">💧 Kelembapan Hari 1–18</div>
-                  <div class="p-desc">Mencegah penguapan cairan putih telur secara berlebihan.</div>
+                  <div class="p-name">Kelembapan Hari 1–18</div>
+                  <div class="p-desc">Mencegah penguapan cairan albumen telur secara berlebihan.</div>
                 </div>
-                <span class="p-val">55% – 60% RH</span>
+                <span class="p-val num-tabular">55% – 60% RH</span>
               </div>
 
               <div class="param-row">
                 <div>
-                  <div class="p-name">🐣 Kelembapan Hari 19–21</div>
-                  <div class="p-desc">Melunakkan selaput cangkang saat proses penetasan (<i>hatching</i>).</div>
+                  <div class="p-name">Kelembapan Hari 19–21</div>
+                  <div class="p-desc">Melunakkan membran cangkang menjelang fase penetasan (<i>hatching</i>).</div>
                 </div>
-                <span class="p-val">65% – 70% RH</span>
+                <span class="p-val num-tabular">65% – 70% RH</span>
               </div>
 
               <div class="param-row">
                 <div>
-                  <div class="p-name">🌀 Ventilasi & Sirkulasi O₂</div>
-                  <div class="p-desc">Exhaust fan membuang gas CO₂ hasil metabolisme embrio.</div>
+                  <div class="p-name">Sirkulasi Udara & Oksigen</div>
+                  <div class="p-desc">Exhaust fan membuang akumulasi gas CO₂ hasil respirasi embrio.</div>
                 </div>
-                <span class="p-val">Min. 30% PWM</span>
+                <span class="p-val num-tabular">Min. 30% PWM</span>
               </div>
             </div>
 
-            <!-- Equation 4: Proteksi Over-Temperature -->
             <div class="equation-box" style="margin-top:14px;">
               <div class="equation-caption">4. Ambang Proteksi Over-Temperature (Failsafe)</div>
               $$T_{\text{MAX6675}} \ge T_{\text{setpoint}} + 3.0^\circ\text{C} \implies \text{Heater OFF, Exhaust } 100\%$$
               <div class="equation-vars">
-                Jika suhu melampaui ambang batas atau sensor MAX6675 gagal dibaca $3\times$ berturut-turut, sistem mengunci status <b>Fault Latched</b> demi keselamatan telur.
+                Apabila suhu melampaui batas aman atau sensor MAX6675 gagal dibaca $3\times$ berturut-turut, sistem mengunci status <b>Fault Latched</b> secara otomatis.
               </div>
             </div>
           </section>
 
         </div>
 
-        <!-- Ringkasan Arsitektur Perangkat Keras -->
+        <!-- Arsitektur Hardware -->
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title">🔌 Arsitektur Hardware ESP32</h2>
+            <h2 class="card-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              Arsitektur Perangkat Keras ESP32
+            </h2>
             <span class="chip">Pemetaan Pin & Aktuator</span>
           </div>
 
           <div class="hw-grid">
             <div class="hw-item">
-              <strong>🔥 MAX6675 (GPIO 18, 5, 19)</strong>
-              <span>Sensor termokopel utama sebagai umpan balik langsung perhitungan loop kendali PID.</span>
+              <strong>Sensor MAX6675 (GPIO 18, 5, 19)</strong>
+              <span>Termokopel tipe-K sebagai umpan balik utama perhitungan algoritma kendali PID.</span>
             </div>
             <div class="hw-item">
-              <strong>🌡️ DHT11 (GPIO 4)</strong>
-              <span>Sensor pemantau suhu ruang inkubator dan kelembapan udara (%) secara sekunder.</span>
+              <strong>Sensor DHT11 (GPIO 4)</strong>
+              <span>Sensor pemantau suhu udara ruang inkubator dan kelembapan relatif (%) sekunder.</span>
             </div>
             <div class="hw-item">
-              <strong>♨️ Relay CH1 & CH2 (GPIO 26, 25)</strong>
-              <span>CH1 mengendalikan elemen Heater; CH2 menyalakan Kipas Sirkulasi 12V secara sinkron.</span>
+              <strong>Relay CH1 & CH2 (GPIO 26, 25)</strong>
+              <span>CH1 mengendalikan elemen Heater; CH2 mengaktifkan Kipas Sirkulasi 12V secara sinkron.</span>
             </div>
             <div class="hw-item">
-              <strong>🌀 L298N Exhaust 5V (GPIO 32, 33, 14)</strong>
-              <span>Mengatur putaran kipas pembuangan berbasis sinyal PWM dengan batas bawah aman 30%.</span>
+              <strong>Driver L298N Exhaust 5V (GPIO 32, 33, 14)</strong>
+              <span>Mengatur kecepatan putaran exhaust fan berbasis sinyal PWM dengan batas minimal 30%.</span>
             </div>
             <div class="hw-item">
-              <strong>📟 LCD 16x2 I2C (GPIO 21, 22)</strong>
-              <span>Menampilkan suhu, kelembapan, status heater, dan setpoint secara lokal tanpa Wi-Fi.</span>
+              <strong>LCD 16x2 I2C (GPIO 21, 22)</strong>
+              <span>Menampilkan pembacaan sensor, status heater, dan setpoint secara lokal pada perangkat.</span>
             </div>
             <div class="hw-item">
-              <strong>☁️ Firebase Realtime Database</strong>
-              <span>Jalur sinkronisasi dua arah antara mikrokontroler ESP32 dan antarmuka website ini.</span>
+              <strong>Firebase Realtime Database</strong>
+              <span>Kanal sinkronisasi telemetri dua arah antara mikrokontroler ESP32 dan antarmuka web.</span>
             </div>
           </div>
         </section>
@@ -1661,78 +1646,88 @@
       </div>
 
       <!-- =========================================================
-           VIEW 2: DASHBOARD (RINGKAS, PADAT & JELAS)
+           VIEW 2: DASHBOARD (MONITORING & KENDALI REAL-TIME)
            ========================================================= -->
       <div class="view-section" id="viewDashboard">
 
-        <!-- BARIS 1: 4 KARTU RINGKASAN TELEMETRI UTAMA -->
+        <!-- BARIS 1: 4 KARTU TELEMETRI UTAMA -->
         <div class="kpi-grid">
 
-          <!-- KPI 1: MAX6675 -->
           <div class="kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label">🔥 Suhu Utama PID</span>
+              <span class="kpi-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                Suhu Utama PID
+              </span>
               <span class="kpi-badge">MAX6675</span>
             </div>
-            <div class="kpi-main-val"><span id="valMax">--.-</span> °C</div>
-            <div class="kpi-sub-row">
+            <div class="kpi-main-val num-tabular"><span id="valMax">--.-</span> °C</div>
+            <div class="kpi-sub-row num-tabular">
               <span>Target: <b id="valSetpoint">37.5</b>°C</span>
               <span>Error: <b id="valErrorPid">--</b></span>
             </div>
             <p class="kpi-desc">Suhu titik panas utama yang menjadi acuan langsung algoritma PID.</p>
           </div>
 
-          <!-- KPI 2: DHT11 -->
           <div class="kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label">🌡️ Kondisi Ruang</span>
+              <span class="kpi-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                Kondisi Ruang
+              </span>
               <span class="kpi-badge">DHT11</span>
             </div>
-            <div class="kpi-main-val"><span id="valSuhuDht">--.-</span>°C <span style="font-size:1.25rem; color:var(--text-muted);">/ <span id="valHumDht">--</span>%</span></div>
+            <div class="kpi-main-val num-tabular"><span id="valSuhuDht">--.-</span>°C <span style="font-size:1.15rem; font-weight:500; color:var(--text-muted);">/ <span id="valHumDht">--</span>%</span></div>
             <div class="kpi-sub-row">
               <span>Kelembapan</span>
-              <span id="humAdvice" style="color:var(--pink-deep);">Ideal 55–65%</span>
+              <span id="humAdvice" style="color:var(--rose-deep); font-weight:600;">Ideal 55–65%</span>
             </div>
             <p class="kpi-desc">Pemantauan suhu udara ruang dan kelembapan relatif (RH) inkubator.</p>
           </div>
 
-          <!-- KPI 3: OUTPUT PID -->
           <div class="kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label">⚡ Daya Output PID</span>
+              <span class="kpi-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Daya Output PID
+              </span>
               <span class="kpi-badge">Siklus 5 Mnt</span>
             </div>
-            <div class="kpi-main-val" id="valPidOut">0.0%</div>
-            <div class="mini-track" title="Garis oranye = Ambang minimal aktif 20%">
+            <div class="kpi-main-val num-tabular" id="valPidOut">0.0%</div>
+            <div class="mini-track" title="Garis penanda ambang minimal aktif 20%">
               <div class="mini-marker-20"></div>
               <div class="mini-fill" id="pidBarFill"></div>
             </div>
             <p class="kpi-desc" id="pidStatusNote">Heater aktif proporsional jika output PID ≥ <b>20%</b> dalam jendela 5 menit.</p>
           </div>
 
-          <!-- KPI 4: STATUS KEAMANAN -->
           <div class="kpi-card">
             <div class="kpi-top">
-              <span class="kpi-label">🛡️ Keamanan Sistem</span>
+              <span class="kpi-label">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Keamanan Sistem
+              </span>
               <span class="kpi-badge">Failsafe</span>
             </div>
             <div>
-              <span class="state-pill fan-on" id="pillSafetyStatus" style="font-size:.92rem; padding:7px 15px;">AMAN 🌸</span>
+              <span class="state-pill fan-on" id="pillSafetyStatus" style="font-size:.82rem; padding:6px 13px;">AMAN</span>
             </div>
-            <div class="kpi-sub-row">
+            <div class="kpi-sub-row num-tabular">
               <span>Batas Overheat</span>
-              <span id="txtAlarmLimit" style="color:var(--pink-deep);">40.5°C</span>
+              <span id="txtAlarmLimit" style="color:var(--rose-deep); font-weight:600;">40.5°C</span>
             </div>
             <p class="kpi-desc" id="safetyNoteTxt">Proteksi lokal ESP32 aktif memutus pemanas bila suhu berlebih.</p>
           </div>
 
         </div>
 
-        <!-- BARIS 2: 3 STATUS AKTUATOR HARDWARE -->
+        <!-- BARIS 2: STATUS 3 AKTUATOR -->
         <div class="actuator-strip">
           <div class="act-card" id="cardHeater">
             <div class="act-left">
-              <div class="act-icon">♨️</div>
+              <div class="act-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
               <div>
                 <div class="act-title">Heater Pemanas (CH1)</div>
                 <div class="act-sub">Elemen pemanas utama • Jeda relay min. 60 dtk</div>
@@ -1743,7 +1738,9 @@
 
           <div class="act-card" id="cardFan12v">
             <div class="act-left">
-              <div class="act-icon">🌬️</div>
+              <div class="act-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              </div>
               <div>
                 <div class="act-title">Kipas Sirkulasi 12V (CH2)</div>
                 <div class="act-sub">Meratakan panas ruang • Otomatis ikuti Heater</div>
@@ -1754,69 +1751,75 @@
 
           <div class="act-card is-fan-on" id="cardExhaust">
             <div class="act-left">
-              <div class="act-icon">🌀</div>
+              <div class="act-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>
+              </div>
               <div>
                 <div class="act-title">Exhaust Fan 5V (PWM)</div>
                 <div class="act-sub" id="exhaustModeTxt">Sirkulasi udara segar • Min. 30% aktif</div>
               </div>
             </div>
-            <span class="state-pill fan-on" id="pillExhaust">30%</span>
+            <span class="state-pill fan-on num-tabular" id="pillExhaust">30%</span>
           </div>
         </div>
 
-        <!-- BARIS 3: KENDALI SETPOINT & KIPAS + GRAFIK TREN -->
+        <!-- BARIS 3: KENDALI & GRAFIK TREN -->
         <div class="workspace-grid">
 
           <!-- Kolom Kiri: Panel Kendali -->
           <div class="controls-stack">
 
-            <!-- Kendali Setpoint Suhu -->
             <section class="card">
               <div class="card-header">
-                <h2 class="card-title">🎯 Atur Setpoint Suhu</h2>
-                <span class="chip">30.0°C – 40.0°C</span>
+                <h2 class="card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+                  Atur Setpoint Suhu
+                </h2>
+                <span class="chip num-tabular">30.0°C – 40.0°C</span>
               </div>
 
               <div class="sp-row">
                 <button type="button" class="step-btn" id="btnSpMinus" title="Kurangi 0.1°C">−</button>
-                <input type="number" id="inputSetpoint" min="30.0" max="40.0" step="0.1" value="37.5">
+                <input type="number" id="inputSetpoint" class="num-tabular" min="30.0" max="40.0" step="0.1" value="37.5">
                 <button type="button" class="step-btn" id="btnSpPlus" title="Tambah 0.1°C">+</button>
                 <button type="button" class="save-sp-btn" id="btnSaveSetpoint">Simpan Target</button>
               </div>
 
-              <div class="preset-group">
+              <div class="preset-group num-tabular">
                 <button type="button" class="chip-btn sp-preset" data-sp="37.0">37.0°C</button>
-                <button type="button" class="chip-btn sp-preset" data-sp="37.5">37.5°C (Ideal)</button>
+                <button type="button" class="chip-btn sp-preset" data-sp="37.5">37.5°C Ideal</button>
                 <button type="button" class="chip-btn sp-preset" data-sp="37.8">37.8°C</button>
                 <button type="button" class="chip-btn sp-preset" data-sp="38.0">38.0°C</button>
               </div>
 
               <p class="card-explain">
-                Menentukan suhu target yang dipertahankan oleh PID. Tekan <b>Simpan Target</b> untuk mengirim nilai baru ke ESP32.
+                Menentukan suhu target yang dipertahankan oleh algoritma PID. Tekan <b>Simpan Target</b> untuk mengirim pembaruan ke ESP32.
               </p>
             </section>
 
-            <!-- Kendali Exhaust Fan 5V -->
             <section class="card">
               <div class="card-header">
-                <h2 class="card-title">🌀 Atur Exhaust Fan 5V</h2>
+                <h2 class="card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  Atur Exhaust Fan 5V
+                </h2>
                 <span class="chip">PWM L298N</span>
               </div>
 
               <div class="fan-compact-top">
                 <svg class="fan-rotor" id="fanSvg" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="46" fill="#ffe4f0" stroke="#ff5c97" stroke-width="3.5"/>
-                  <g fill="#ff5c97">
+                  <circle cx="50" cy="50" r="46" fill="var(--rose-tint)" stroke="var(--rose-primary)" stroke-width="3"/>
+                  <g fill="var(--rose-primary)">
                     <path d="M50 50 Q30 10 50 8 Q65 10 50 50 Z"/>
                     <path d="M50 50 Q90 30 92 50 Q90 65 50 50 Z"/>
                     <path d="M50 50 Q70 90 50 92 Q35 90 50 50 Z"/>
                     <path d="M50 50 Q10 70 8 50 Q10 35 50 50 Z"/>
                   </g>
-                  <circle cx="50" cy="50" r="9" fill="#df3676"/>
-                  <circle cx="50" cy="50" r="3.5" fill="#fff"/>
+                  <circle cx="50" cy="50" r="8" fill="var(--rose-deep)"/>
+                  <circle cx="50" cy="50" r="3" fill="var(--surface)"/>
                 </svg>
 
-                <div class="fan-stats-inline">
+                <div class="fan-stats-inline num-tabular">
                   <div class="fan-stat-cell">
                     <span>Target Web</span>
                     <strong><span id="txtFanTarget">60</span>%</strong>
@@ -1830,15 +1833,15 @@
 
               <input type="range" id="fanSlider" min="0" max="100" step="5" value="60">
 
-              <div class="preset-group">
-                <button type="button" class="chip-btn fan-preset" data-fan="30">30% (Min)</button>
+              <div class="preset-group num-tabular">
+                <button type="button" class="chip-btn fan-preset" data-fan="30">30% Min</button>
                 <button type="button" class="chip-btn fan-preset" data-fan="50">50%</button>
                 <button type="button" class="chip-btn fan-preset" data-fan="75">75%</button>
                 <button type="button" class="chip-btn fan-preset" data-fan="100">100%</button>
               </div>
 
               <p class="card-explain">
-                Mengatur kecepatan pembuangan udara. Firmware tetap mengunci minimal <b>30%</b> agar pasokan oksigen telur terjaga.
+                Mengatur kecepatan pembuangan udara. Firmware tetap menjaga batas minimal <b>30%</b> agar sirkulasi oksigen telur terjamin.
               </p>
             </section>
 
@@ -1848,30 +1851,38 @@
           <section class="card chart-card">
             <div>
               <div class="card-header">
-                <h2 class="card-title">📈 Grafik Tren Suhu Real-Time</h2>
+                <h2 class="card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  Grafik Tren Suhu Real-Time
+                </h2>
                 <span class="chip" id="chartPointsCount">Menunggu data...</span>
               </div>
 
               <div class="chart-legend">
-                <span class="legend-item"><span class="legend-dot" style="background:#df3676;"></span>MAX6675 (Sensor PID)</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#9b72cf;"></span>DHT11 (Suhu Ruang)</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#ff8c38;"></span>Garis Setpoint</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--rose-primary);"></span>MAX6675 (Sensor PID)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#7e6b9c;"></span>DHT11 (Suhu Ruang)</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--amber-heat);"></span>Garis Setpoint</span>
               </div>
 
               <div class="chart-wrap">
+                <div class="chart-y-axis num-tabular">
+                  <span id="yLabelTop">40.0°</span>
+                  <span id="yLabelMid">37.5°</span>
+                  <span id="yLabelBot">35.0°</span>
+                </div>
                 <svg class="chart-svg" id="trendSvg" viewBox="0 0 500 180" preserveAspectRatio="none">
-                  <line x1="0" y1="35" x2="500" y2="35" stroke="rgba(223,54,118,0.13)" stroke-dasharray="4 4"/>
-                  <line x1="0" y1="90" x2="500" y2="90" stroke="rgba(223,54,118,0.13)" stroke-dasharray="4 4"/>
-                  <line x1="0" y1="145" x2="500" y2="145" stroke="rgba(223,54,118,0.13)" stroke-dasharray="4 4"/>
-                  <polyline id="lineSetpoint" fill="none" stroke="#ff8c38" stroke-width="2" stroke-dasharray="6 4" points=""/>
-                  <polyline id="lineDht" fill="none" stroke="#9b72cf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points=""/>
-                  <polyline id="lineMax" fill="none" stroke="#df3676" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points=""/>
+                  <line x1="0" y1="15" x2="500" y2="15" stroke="var(--border-hairline)" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="90" x2="500" y2="90" stroke="var(--border-hairline)" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="165" x2="500" y2="165" stroke="var(--border-hairline)" stroke-dasharray="3 3"/>
+                  <polyline id="lineSetpoint" fill="none" stroke="var(--amber-heat)" stroke-width="1.8" stroke-dasharray="5 4" points=""/>
+                  <polyline id="lineDht" fill="none" stroke="#7e6b9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points=""/>
+                  <polyline id="lineMax" fill="none" stroke="var(--rose-primary)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points=""/>
                 </svg>
               </div>
             </div>
 
             <p class="card-explain">
-              Memvisualisasikan kestabilan suhu secara langsung. Kurva <b>MAX6675</b> yang bergerak mendekati dan sejajar dengan garis <b>Setpoint</b> menunjukkan kendali PID bekerja stabil tanpa lonjakan panas.
+              Visualisasi kestabilan termal secara langsung. Kurva <b>MAX6675</b> yang berimpit dengan garis putus-putus <b>Setpoint</b> menandakan kendali PID bekerja stabil tanpa lonjakan panas.
             </p>
           </section>
 
@@ -1880,7 +1891,7 @@
       </div>
 
       <footer>
-        ⚡ Rekayasa Elektro • Smart Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
+        Rekayasa Elektro • Sistem Kendali Suhu Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
       </footer>
 
     </div>
@@ -1912,39 +1923,12 @@ const FIREBASE_AUTH = "oLOMh7rY9SjMC03w7gmjrcBf7dHxUPs5faTkVd40";
 const PATH = "/inkubator";
 
 /* =========================================================
-   WELCOME OVERLAY & SAKURA DECOR
-   ========================================================= */
-const welcomeOverlay = document.getElementById('welcomeOverlay');
-function closeWelcome(){
-  if(!welcomeOverlay) return;
-  welcomeOverlay.classList.add('hide');
-  setTimeout(() => welcomeOverlay.remove(), 550);
-}
-window.addEventListener('DOMContentLoaded', () => setTimeout(closeWelcome, 850));
-welcomeOverlay.addEventListener('click', closeWelcome);
-
-(function initDecor(){
-  const bg = document.getElementById('bgDecor');
-  for(let i = 0; i < 16; i++){
-    const p = document.createElement('div');
-    p.className = 'petal';
-    p.style.left = (Math.random() * 100) + '%';
-    const sz = 9 + Math.random() * 9;
-    p.style.width = sz + 'px';
-    p.style.height = sz + 'px';
-    p.style.animationDuration = (8 + Math.random() * 8) + 's';
-    p.style.animationDelay = (-Math.random() * 10) + 's';
-    bg.appendChild(p);
-  }
-})();
-
-/* =========================================================
-   WEB AUDIO SOUND EFFECTS
+   WEB AUDIO SOUND EFFECTS (LEMBUT)
    ========================================================= */
 const SoundFX = (() => {
   let ctx = null;
   let enabled = true;
-  function tone(f1, f2, dur, type = 'sine', vol = 0.06, delay = 0){
+  function tone(f1, f2, dur, type = 'sine', vol = 0.04, delay = 0){
     if(!enabled) return;
     if(!ctx){
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1968,15 +1952,14 @@ const SoundFX = (() => {
   }
   return {
     toggle(){ enabled = !enabled; if(enabled) this.chime(); return enabled; },
-    pop(f = 560){ tone(f, f * 1.35, 0.1, 'sine', 0.055); },
+    pop(f = 540){ tone(f, f * 1.25, 0.09, 'sine', 0.035); },
     chime(){
-      tone(1046.5, 1046.5, 0.14, 'sine', 0.06, 0);
-      tone(1318.5, 1318.5, 0.18, 'sine', 0.06, 0.08);
-      tone(1568.0, 1568.0, 0.24, 'sine', 0.05, 0.16);
+      tone(880, 880, 0.12, 'sine', 0.04, 0);
+      tone(1108.7, 1108.7, 0.16, 'sine', 0.04, 0.08);
     },
     alarm(){
-      tone(880, 620, 0.2, 'triangle', 0.08, 0);
-      tone(880, 620, 0.2, 'triangle', 0.08, 0.24);
+      tone(780, 580, 0.18, 'triangle', 0.06, 0);
+      tone(780, 580, 0.18, 'triangle', 0.06, 0.22);
     }
   };
 })();
@@ -1984,7 +1967,7 @@ const SoundFX = (() => {
 const btnSound = document.getElementById('btnSound');
 btnSound.addEventListener('click', () => {
   const on = SoundFX.toggle();
-  btnSound.textContent = on ? '🔊 Suara' : '🔇 Bisu';
+  btnSound.textContent = on ? 'Suara: Aktif' : 'Suara: Bisu';
 });
 
 const btnTheme = document.getElementById('btnTheme');
@@ -1992,8 +1975,8 @@ btnTheme.addEventListener('click', () => {
   const root = document.documentElement;
   const isDark = root.getAttribute('data-theme') === 'dark';
   root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  btnTheme.textContent = isDark ? '🌙 Rose Dark' : '🌸 White Pink';
-  SoundFX.pop(isDark ? 640 : 460);
+  btnTheme.textContent = isDark ? 'Mode Gelap' : 'Mode Terang';
+  SoundFX.pop(isDark ? 600 : 480);
 });
 
 document.getElementById('mascotBtn').addEventListener('click', () => {
@@ -2002,7 +1985,7 @@ document.getElementById('mascotBtn').addEventListener('click', () => {
   void logo.offsetWidth;
   logo.classList.add('logo-clicked');
   SoundFX.chime();
-  showToast('⚡ Rekayasa Elektro • Sistem PID siap menjaga kehangatan telur!', 'info');
+  showToast('Rekayasa Elektro — Sistem PID Closed-Loop aktif.', 'info');
 });
 
 /* =========================================================
@@ -2038,17 +2021,17 @@ function switchView(viewName){
   const topTitle = document.getElementById('topTitle');
   const topSubtitle = document.getElementById('topSubtitle');
   if(isDashboard){
-    topTitle.innerHTML = 'Dashboard Monitoring & Kendali <span class="pid-tag">Live Telemetry</span>';
-    topSubtitle.textContent = 'Pantau Suhu PID, Kelembapan Ruang, Status Aktuator & Atur Target Inkubator';
+    topTitle.innerHTML = 'Dashboard Telemetri & Kendali <span class="pid-tag">Live Telemetry</span>';
+    topSubtitle.textContent = 'Pemantauan Suhu PID, Kelembapan Ruang, Status Aktuator & Target Inkubator';
   }else{
     topTitle.innerHTML = 'Beranda Sistem Inkubator <span class="pid-tag">PID Closed-Loop</span>';
-    topSubtitle.textContent = 'Persamaan Kendali PID & Pembahasan Sistem Penetasan Telur Otomatis';
+    topSubtitle.textContent = 'Formulasi Kendali PID & Parameter Mikroklimat Penetasan Telur';
     renderEquations();
   }
 
   closeMobileSidebar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  SoundFX.pop(isDashboard ? 660 : 540);
+  SoundFX.pop(isDashboard ? 620 : 520);
 }
 
 document.querySelectorAll('[data-view]').forEach(btn => {
@@ -2071,7 +2054,7 @@ function showToast(msg, type = 'info', ms = 3000){
   requestAnimationFrame(() => el.classList.add('show'));
   setTimeout(() => {
     el.classList.remove('show');
-    setTimeout(() => el.remove(), 300);
+    setTimeout(() => el.remove(), 280);
   }, ms);
 }
 
@@ -2126,10 +2109,14 @@ function updateTrendChart(){
     maxV = mid + 1.5;
   }
 
+  document.getElementById('yLabelTop').textContent = maxV.toFixed(1) + '°';
+  document.getElementById('yLabelMid').textContent = ((maxV + minV) / 2).toFixed(1) + '°';
+  document.getElementById('yLabelBot').textContent = minV.toFixed(1) + '°';
+
   const mapPoints = (arr) => arr.map((v, idx) => {
     const x = (idx / (MAX_POINTS - 1)) * 500;
     const clamped = Math.max(minV, Math.min(maxV, v));
-    const y = 168 - ((clamped - minV) / (maxV - minV)) * 155;
+    const y = 165 - ((clamped - minV) / (maxV - minV)) * 150;
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(' ');
 
@@ -2159,8 +2146,8 @@ function updateConnectionPills(isFb, isEsp, hbVal){
     sbDotFb.className = 'dot ' + (isFb ? 'online' : 'offline');
     sbTextFb.textContent = isFb ? 'Terhubung' : 'Terputus';
 
-    if(isFb) showToast('🔥 Terhubung ke Firebase RTDB', 'success', 2500);
-    else showToast('⚠️ Koneksi Firebase terputus!', 'error', 3600);
+    if(isFb) showToast('Terhubung ke Firebase RTDB', 'success', 2400);
+    else showToast('Koneksi Firebase terputus', 'error', 3400);
   }
 
   const effectiveEsp = isFb && isEsp;
@@ -2170,8 +2157,8 @@ function updateConnectionPills(isFb, isEsp, hbVal){
     sbDotEsp.className = 'dot ' + (effectiveEsp ? 'online' : 'offline');
     sbTextEsp.textContent = effectiveEsp ? 'Online' : 'Offline';
 
-    if(effectiveEsp) showToast('🤖 ESP32 Online & Mengirim Data', 'success', 2600);
-    else if(isFb) showToast('⚠️ ESP32 tidak merespons (offline)', 'error', 3600);
+    if(effectiveEsp) showToast('ESP32 Online & mengirim telemetri', 'success', 2400);
+    else if(isFb) showToast('ESP32 tidak merespons (offline)', 'error', 3400);
   }
 
   if(effectiveEsp){
@@ -2196,7 +2183,7 @@ function updateFanActualVisual(actualSpeed, isFault){
 
   const modeTxt = document.getElementById('exhaustModeTxt');
   if(isFault){
-    modeTxt.textContent = 'Mode Darurat Fault • 100% Maksimal';
+    modeTxt.textContent = 'Mode darurat fault • 100% maksimal';
   }else if(Number(document.getElementById('fanSlider').value) < 30){
     modeTxt.textContent = 'Sirkulasi udara segar • Dikunci min. 30%';
   }else{
@@ -2218,7 +2205,6 @@ async function syncData(){
       return;
     }
 
-    // Cek Heartbeat ESP32
     const hb = data.heartbeat;
     let isEspAlive = false;
     if(hb !== undefined && hb !== null){
@@ -2241,7 +2227,7 @@ async function syncData(){
       document.getElementById('inputSetpoint').value = sp.toFixed(1);
     }
 
-    // 2. MAX6675 Thermocouple (Primary PID)
+    // 2. MAX6675 Thermocouple
     const tMax = data.suhu_thermocouple;
     if(typeof tMax === 'number' && !isNaN(tMax)){
       document.getElementById('valMax').textContent = tMax.toFixed(1);
@@ -2264,9 +2250,9 @@ async function syncData(){
     const pidNote = document.getElementById('pidStatusNote');
     if(pidOut >= 20){
       const durSec = Math.round(300 * (pidOut / 100));
-      pidNote.innerHTML = `Daya mencukupi (≥ 20%): Heater dijadwalkan nyala <b>±${durSec} dtk</b> per siklus 5 menit.`;
+      pidNote.innerHTML = `Daya mencukupi (≥ 20%): Heater aktif <b>±${durSec} detik</b> per siklus 5 menit.`;
     }else{
-      pidNote.innerHTML = `Daya di bawah ambang <b>20%</b>: Heater ditahan OFF untuk menjaga keawetan relay.`;
+      pidNote.innerHTML = `Daya di bawah ambang <b>20%</b>: Heater ditahan OFF untuk keawetan relay.`;
     }
 
     // 4. DHT11 Monitoring
@@ -2303,22 +2289,22 @@ async function syncData(){
     const pillSafety = document.getElementById('pillSafetyStatus');
     const safetyNote = document.getElementById('safetyNoteTxt');
     if(alarmOn){
-      pillSafety.textContent = 'FAULT / ALARM 🚨';
+      pillSafety.textContent = 'FAULT / ALARM';
       pillSafety.className = 'state-pill danger';
-      safetyNote.textContent = 'Failsafe aktif! Pemanas diputus & exhaust 100%. Reset ESP32 setelah suhu aman.';
+      safetyNote.textContent = 'Failsafe aktif! Pemanas diputus dan exhaust 100%. Reset ESP32 setelah suhu aman.';
       const now = Date.now();
       if(!prevAlarmState || now - lastAlarmBeep > 10000){
         SoundFX.alarm();
         lastAlarmBeep = now;
       }
     }else{
-      pillSafety.textContent = 'AMAN 🌸';
+      pillSafety.textContent = 'AMAN';
       pillSafety.className = 'state-pill fan-on';
       safetyNote.textContent = 'Proteksi lokal ESP32 aktif memutus pemanas bila suhu berlebih.';
     }
     prevAlarmState = alarmOn;
 
-    // 7. Exhaust Fan 5V (Target Web vs Aktual ESP32)
+    // 7. Exhaust Fan 5V
     if(!isDraggingFan && typeof data.speed_kipas === 'number'){
       setFanSliderVisual(data.speed_kipas);
     }
@@ -2327,7 +2313,7 @@ async function syncData(){
       : (alarmOn ? 100 : Math.max(Number(data.speed_kipas || 60), 30));
     updateFanActualVisual(actualFan, alarmOn);
 
-    // 8. Rekam titik grafik tren
+    // 8. Grafik Tren
     if(typeof tMax === 'number'){
       historyMax.push(tMax);
       historyDht.push(typeof tDht === 'number' ? tDht : tMax);
@@ -2360,30 +2346,30 @@ document.getElementById('btnSpMinus').addEventListener('click', () => {
 document.getElementById('btnSpPlus').addEventListener('click', () => {
   const cur = parseFloat(inputSp.value) || 37.5;
   inputSp.value = Math.min(40.0, cur + 0.1).toFixed(1);
-  SoundFX.pop(620);
+  SoundFX.pop(600);
 });
 
 document.querySelectorAll('.sp-preset').forEach(btn => {
   btn.addEventListener('click', () => {
     inputSp.value = parseFloat(btn.dataset.sp).toFixed(1);
-    SoundFX.pop(600);
+    SoundFX.pop(580);
   });
 });
 
 document.getElementById('btnSaveSetpoint').addEventListener('click', async () => {
   const val = parseFloat(inputSp.value);
   if(isNaN(val) || val < 30.0 || val > 40.0){
-    showToast('⚠️ Setpoint harus antara 30.0°C hingga 40.0°C!', 'error');
+    showToast('Setpoint harus berada di rentang 30.0°C hingga 40.0°C', 'error');
     return;
   }
   const fixed = Number(val.toFixed(1));
   try{
     await fbSet('setpoint_suhu', fixed);
     SoundFX.chime();
-    showToast(`🎯 Setpoint ${fixed.toFixed(1)}°C berhasil dikirim!`, 'success');
+    showToast(`Setpoint ${fixed.toFixed(1)}°C berhasil disimpan`, 'success');
     syncData();
   }catch(e){
-    showToast('❌ Gagal menyimpan setpoint ke Firebase', 'error');
+    showToast('Gagal menyimpan setpoint ke Firebase', 'error');
   }
 });
 
@@ -2397,10 +2383,10 @@ fanSlider.addEventListener('change', async () => {
   const target = Number(fanSlider.value);
   try{
     await fbSet('speed_kipas', target);
-    SoundFX.pop(680);
-    showToast(`🌀 Target Exhaust Fan diatur ke ${target}%`, 'info');
+    SoundFX.pop(640);
+    showToast(`Target Exhaust Fan diatur ke ${target}%`, 'info');
   }catch(e){
-    showToast('❌ Gagal mengirim kecepatan kipas', 'error');
+    showToast('Gagal mengirim kecepatan kipas', 'error');
   }
   setTimeout(() => { isDraggingFan = false; }, 1500);
 });
@@ -2413,15 +2399,14 @@ document.querySelectorAll('.fan-preset').forEach(btn => {
     try{
       await fbSet('speed_kipas', target);
       SoundFX.chime();
-      showToast(`🌀 Target Exhaust Fan diatur ke ${target}%`, 'info');
+      showToast(`Target Exhaust Fan diatur ke ${target}%`, 'info');
     }catch(e){
-      showToast('❌ Gagal mengirim kecepatan kipas', 'error');
+      showToast('Gagal mengirim kecepatan kipas', 'error');
     }
     setTimeout(() => { isDraggingFan = false; }, 1500);
   });
 });
 
-// Mulai polling setiap 2.5 detik
 setFanSliderVisual(60);
 syncData();
 setInterval(syncData, 2500);
