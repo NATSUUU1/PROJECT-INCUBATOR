@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🌸 Smart Inkubator PID Monitor 🥚</title>
+<title>🌸 Smart Inkubator PID Monitor ⚡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
@@ -89,6 +89,73 @@
     font-family:'Quicksand', 'Plus Jakarta Sans', sans-serif;
   }
 
+  /* =========================================================
+     ANIMASI LOGO REKAYASA ELEKTRO
+     ========================================================= */
+  .re-logo-svg{
+    overflow:visible;
+    display:inline-block;
+  }
+  .re-logo-float{
+    animation:logoFloat 2.4s ease-in-out infinite alternate;
+  }
+  .re-logo-fast{
+    animation:logoFloatFast 0.9s cubic-bezier(.34,1.56,.64,1) infinite alternate;
+  }
+  .re-logo-flames{
+    transform-origin:136px 106px;
+    animation:flameSway 1.7s ease-in-out infinite alternate;
+  }
+  .re-logo-bolt{
+    animation:boltPulse 2.1s ease-in-out infinite alternate;
+  }
+  .re-logo-gear{
+    transform-origin:112px 132px;
+    animation:gearNudge 4.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes logoFloat{
+    0%{
+      transform:translateY(0px) rotate(-2.5deg) scale(1);
+      filter:drop-shadow(0 6px 12px rgba(242, 125, 22, 0.25));
+    }
+    100%{
+      transform:translateY(-8px) rotate(2.5deg) scale(1.04);
+      filter:drop-shadow(0 12px 20px rgba(255, 92, 151, 0.35));
+    }
+  }
+  @keyframes logoFloatFast{
+    0%{
+      transform:translateY(0px) rotate(-4deg) scale(0.98);
+      filter:drop-shadow(0 8px 16px rgba(242, 125, 22, 0.32));
+    }
+    100%{
+      transform:translateY(-12px) rotate(4deg) scale(1.06);
+      filter:drop-shadow(0 16px 26px rgba(255, 166, 0, 0.45));
+    }
+  }
+  @keyframes flameSway{
+    0%{ transform:rotate(-3.5deg) scale(0.98); }
+    100%{ transform:rotate(4.5deg) scale(1.04); }
+  }
+  @keyframes boltPulse{
+    0%{ filter:brightness(1); }
+    100%{ filter:brightness(1.16); }
+  }
+  @keyframes gearNudge{
+    0%{ transform:rotate(-2deg); }
+    100%{ transform:rotate(2deg); }
+  }
+  @keyframes logoSpinPop{
+    0%{ transform:scale(1) rotate(0deg); }
+    45%{ transform:scale(1.22) rotate(-14deg); }
+    75%{ transform:scale(1.12) rotate(10deg); }
+    100%{ transform:scale(1) rotate(0deg); }
+  }
+  .logo-clicked{
+    animation:logoSpinPop 0.55s cubic-bezier(.34,1.56,.64,1) !important;
+  }
+
   /* ---------- Welcome Overlay ---------- */
   .welcome-overlay{
     position:fixed;
@@ -110,15 +177,10 @@
     transform:scale(1.03);
     pointer-events:none;
   }
-  .welcome-egg{
-    width:78px;
+  .welcome-logo{
+    width:92px;
+    height:98px;
     margin-bottom:10px;
-    filter:drop-shadow(0 10px 20px rgba(223, 54, 118, 0.25));
-    animation:eggHop 0.8s cubic-bezier(.34,1.56,.64,1) infinite alternate;
-  }
-  @keyframes eggHop{
-    0%{ transform:translateY(0) rotate(-5deg); }
-    100%{ transform:translateY(-11px) rotate(5deg); }
   }
   .welcome-bar{
     width:190px;
@@ -133,7 +195,7 @@
     width:0%;
     border-radius:999px;
     background:linear-gradient(90deg, var(--pink-primary), var(--pink-deep));
-    animation:fillProgress 0.8s ease forwards;
+    animation:fillProgress 0.85s ease forwards;
   }
   @keyframes fillProgress{ to{ width:100%; } }
 
@@ -194,8 +256,8 @@
     margin-bottom:16px;
   }
   .mascot-btn{
-    width:44px;
-    height:44px;
+    width:48px;
+    height:48px;
     border-radius:15px;
     background:var(--surface-soft);
     border:1.5px solid var(--border-pink);
@@ -204,9 +266,13 @@
     justify-content:center;
     cursor:pointer;
     flex-shrink:0;
-    transition:transform 0.22s ease;
+    transition:transform 0.25s cubic-bezier(.34,1.56,.64,1), border-color 0.2s ease, box-shadow 0.2s ease;
   }
-  .mascot-btn:hover{ transform:scale(1.08) rotate(-5deg); }
+  .mascot-btn:hover{
+    transform:scale(1.1) rotate(-4deg);
+    border-color:var(--border-strong);
+    box-shadow:0 6px 16px rgba(242, 125, 22, 0.22);
+  }
   .sidebar-brand-title{
     font-family:'Quicksand', sans-serif;
     font-size:1.05rem;
@@ -620,14 +686,19 @@
     background:var(--surface-solid);
     border:1.5px solid var(--border-pink);
     border-radius:20px;
-    padding:16px;
+    padding:18px 16px;
     text-align:center;
     box-shadow:var(--shadow-card);
+    transition:transform 0.25s ease, border-color 0.25s ease;
   }
-  .hero-illustration svg{
-    width:80px;
-    margin-bottom:6px;
-    animation:eggHop 1.4s ease-in-out infinite alternate;
+  .hero-illustration:hover{
+    transform:translateY(-3px);
+    border-color:var(--border-strong);
+  }
+  .hero-logo-svg{
+    width:96px;
+    height:104px;
+    margin-bottom:8px;
   }
   .spec-badge{
     display:inline-block;
@@ -796,8 +867,6 @@
   /* =========================================================
      DASHBOARD STYLES (SIMPLIFIED, COMPACT & CLEAR)
      ========================================================= */
-
-  /* Row 1: 4-Card KPI Grid */
   .kpi-grid{
     display:grid;
     grid-template-columns:repeat(4, 1fr);
@@ -867,7 +936,6 @@
     margin:0;
   }
 
-  /* Mini Progress Bar inside KPI */
   .mini-track{
     position:relative;
     height:8px;
@@ -892,7 +960,6 @@
     background:var(--amber-heat);
   }
 
-  /* Row 2: 3 Actuators Strip */
   .actuator-strip{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -978,7 +1045,6 @@
     color:#fff;
   }
 
-  /* Row 3: Workspace (Left: Controls, Right: Live Trend Chart) */
   .workspace-grid{
     display:grid;
     grid-template-columns:1fr 1.25fr;
@@ -1148,7 +1214,6 @@
     border-top:1px dashed var(--border-pink);
   }
 
-  /* Chart Card */
   .chart-card{
     display:flex;
     flex-direction:column;
@@ -1228,20 +1293,57 @@
 </head>
 <body>
 
-<!-- Layar Pembuka -->
+<!-- Definisi Global SVG Logo Rekayasa Elektro (Transparan & Tajam) -->
+<svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+  <defs>
+    <!-- Gradasi Petir Oranye ke Kuning -->
+    <linearGradient id="reBoltGrad" x1="55%" y1="0%" x2="25%" y2="100%">
+      <stop offset="0%" stop-color="#f27d16"/>
+      <stop offset="58%" stop-color="#ff9914"/>
+      <stop offset="100%" stop-color="#fff01a"/>
+    </linearGradient>
+
+    <!-- Gradasi Lidah Api -->
+    <linearGradient id="reFlameGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e85314"/>
+      <stop offset="55%" stop-color="#f6851e"/>
+      <stop offset="100%" stop-color="#ffa928"/>
+    </linearGradient>
+
+    <!-- Masking Lubang Tengah Roda Gigi -->
+    <mask id="reGearMask">
+      <rect x="0" y="0" width="245" height="265" fill="white"/>
+      <circle cx="112" cy="132" r="35" fill="black"/>
+    </mask>
+
+    <!-- Jalur Melengkung Teks REKAYASA ELEKTRO -->
+    <path id="reTextArc" d="M 82 175 A 53 53 0 1 1 114 79"/>
+  </defs>
+</svg>
+
+<!-- Layar Pembuka dengan Logo Rekayasa Elektro -->
 <div class="welcome-overlay" id="welcomeOverlay">
-  <svg class="welcome-egg" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="4.5"/>
-    <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
-    <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
-    <circle cx="38.5" cy="60.5" r="1.5" fill="#fff"/>
-    <circle cx="64.5" cy="60.5" r="1.5" fill="#fff"/>
-    <path d="M38 80 Q50 92 62 80" stroke="#df3676" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <circle cx="25" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
-    <circle cx="75" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
+  <svg class="re-logo-svg re-logo-fast welcome-logo" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
+    <g class="re-logo-gear" mask="url(#reGearMask)">
+      <path d="M 104 52 A 76 76 0 1 0 92 206 L 116 138 L 80 138 Z" fill="#5e7491"/>
+      <polygon points="92,62 79,40 99,33 108,56" fill="#5e7491"/>
+      <polygon points="56,88 35,74 47,57 68,72" fill="#5e7491"/>
+      <polygon points="39,124 14,122 16,101 41,105" fill="#5e7491"/>
+      <polygon points="42,162 19,173 11,153 35,143" fill="#5e7491"/>
+      <polygon points="65,193 52,215 35,202 50,181" fill="#5e7491"/>
+      <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
+        <textPath href="#reTextArc" startOffset="3%">REKAYASA ELEKTRO</textPath>
+      </text>
+    </g>
+    <g class="re-logo-flames">
+      <path d="M 127 102 C 134 55, 162 16, 208 6 C 182 32, 164 62, 150 96 Z" fill="url(#reFlameGrad)"/>
+      <path d="M 136 107 C 156 68, 188 45, 236 45 C 204 62, 176 82, 155 108 Z" fill="url(#reFlameGrad)"/>
+      <path d="M 142 114 C 166 94, 196 88, 228 96 C 198 105, 172 114, 144 121 Z" fill="url(#reFlameGrad)"/>
+    </g>
+    <path class="re-logo-bolt" d="M 98 50 L 79 138 L 118 138 L 64 258 L 160 110 L 123 110 L 168 50 Z" fill="url(#reBoltGrad)"/>
   </svg>
-  <h2 style="margin:0; color:var(--pink-deep); font-size:1.45rem;">Smart Inkubator PID 🌸</h2>
-  <p style="margin:6px 0 0; color:var(--text-muted); font-size:.86rem; font-weight:600;">Menyiapkan Beranda & Telemetri ESP32...</p>
+  <h2 style="margin:0; color:var(--pink-deep); font-size:1.45rem;">Smart Inkubator PID ⚡</h2>
+  <p style="margin:6px 0 0; color:var(--text-muted); font-size:.86rem; font-weight:600;">Rekayasa Elektro • Menyiapkan Telemetri ESP32...</p>
   <div class="welcome-bar"><div class="welcome-bar-fill"></div></div>
 </div>
 
@@ -1257,19 +1359,30 @@
   <aside class="sidebar" id="sidebar">
     <div>
       <div class="sidebar-brand">
-        <div class="mascot-btn" id="mascotBtn" title="Klik maskot telur 🥚">
-          <svg width="30" height="36" viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="5"/>
-            <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
-            <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
-            <path d="M38 80 Q50 91 62 80" stroke="#df3676" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="25" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
-            <circle cx="75" cy="74" r="6" fill="#ff9ec4" opacity=".8"/>
+        <div class="mascot-btn" id="mascotBtn" title="Rekayasa Elektro • Klik untuk animasi ⚡">
+          <svg id="sidebarLogoSvg" class="re-logo-svg re-logo-float" width="36" height="38" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
+            <g class="re-logo-gear" mask="url(#reGearMask)">
+              <path d="M 104 52 A 76 76 0 1 0 92 206 L 116 138 L 80 138 Z" fill="#5e7491"/>
+              <polygon points="92,62 79,40 99,33 108,56" fill="#5e7491"/>
+              <polygon points="56,88 35,74 47,57 68,72" fill="#5e7491"/>
+              <polygon points="39,124 14,122 16,101 41,105" fill="#5e7491"/>
+              <polygon points="42,162 19,173 11,153 35,143" fill="#5e7491"/>
+              <polygon points="65,193 52,215 35,202 50,181" fill="#5e7491"/>
+              <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
+                <textPath href="#reTextArc" startOffset="3%">REKAYASA ELEKTRO</textPath>
+              </text>
+            </g>
+            <g class="re-logo-flames">
+              <path d="M 127 102 C 134 55, 162 16, 208 6 C 182 32, 164 62, 150 96 Z" fill="url(#reFlameGrad)"/>
+              <path d="M 136 107 C 156 68, 188 45, 236 45 C 204 62, 176 82, 155 108 Z" fill="url(#reFlameGrad)"/>
+              <path d="M 142 114 C 166 94, 196 88, 228 96 C 198 105, 172 114, 144 121 Z" fill="url(#reFlameGrad)"/>
+            </g>
+            <path class="re-logo-bolt" d="M 98 50 L 79 138 L 118 138 L 64 258 L 160 110 L 123 110 L 168 50 Z" fill="url(#reBoltGrad)"/>
           </svg>
         </div>
         <div>
-          <div class="sidebar-brand-title">Inkubator PID 🌸</div>
-          <div class="sidebar-brand-sub">ESP32 Closed-Loop</div>
+          <div class="sidebar-brand-title">Inkubator PID ⚡</div>
+          <div class="sidebar-brand-sub">Rekayasa Elektro</div>
         </div>
       </div>
 
@@ -1362,7 +1475,7 @@
         <!-- Hero Section -->
         <section class="home-hero">
           <div>
-            <h2>Kendali Suhu Inkubator Telur Berbasis PID Closed-Loop 🌸</h2>
+            <h2>Kendali Suhu Inkubator Telur Berbasis PID Closed-Loop ⚡</h2>
             <p>
               Sistem ini menggunakan mikrokontroler <b>ESP32</b> dengan algoritma <b>PID Closed-Loop</b> untuk menjaga kestabilan suhu penetasan telur secara otomatis. Dengan umpan balik sensor termokopel <b>MAX6675</b> dan pemantauan ruang <b>DHT11</b>, pemanasan diatur secara presisi guna mencegah lonjakan suhu (<i>overshoot</i>) yang berbahaya bagi embrio.
             </p>
@@ -1370,15 +1483,24 @@
           </div>
 
           <div class="hero-illustration">
-            <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="50" cy="70" rx="42" ry="55" fill="#fff7fa" stroke="#ff5c97" stroke-width="4.5"/>
-              <circle cx="37" cy="62" r="4.5" fill="#4a2536"/>
-              <circle cx="63" cy="62" r="4.5" fill="#4a2536"/>
-              <circle cx="38.5" cy="60.5" r="1.5" fill="#fff"/>
-              <circle cx="64.5" cy="60.5" r="1.5" fill="#fff"/>
-              <path d="M38 80 Q50 92 62 80" stroke="#df3676" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <circle cx="25" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
-              <circle cx="75" cy="74" r="6.5" fill="#ff9ec4" opacity=".85"/>
+            <svg class="re-logo-svg re-logo-float hero-logo-svg" viewBox="0 0 245 265" xmlns="http://www.w3.org/2000/svg">
+              <g class="re-logo-gear" mask="url(#reGearMask)">
+                <path d="M 104 52 A 76 76 0 1 0 92 206 L 116 138 L 80 138 Z" fill="#5e7491"/>
+                <polygon points="92,62 79,40 99,33 108,56" fill="#5e7491"/>
+                <polygon points="56,88 35,74 47,57 68,72" fill="#5e7491"/>
+                <polygon points="39,124 14,122 16,101 41,105" fill="#5e7491"/>
+                <polygon points="42,162 19,173 11,153 35,143" fill="#5e7491"/>
+                <polygon points="65,193 52,215 35,202 50,181" fill="#5e7491"/>
+                <text fill="#ffffff" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="13.2" font-weight="800" letter-spacing="0.7">
+                  <textPath href="#reTextArc" startOffset="3%">REKAYASA ELEKTRO</textPath>
+                </text>
+              </g>
+              <g class="re-logo-flames">
+                <path d="M 127 102 C 134 55, 162 16, 208 6 C 182 32, 164 62, 150 96 Z" fill="url(#reFlameGrad)"/>
+                <path d="M 136 107 C 156 68, 188 45, 236 45 C 204 62, 176 82, 155 108 Z" fill="url(#reFlameGrad)"/>
+                <path d="M 142 114 C 166 94, 196 88, 228 96 C 198 105, 172 114, 144 121 Z" fill="url(#reFlameGrad)"/>
+              </g>
+              <path class="re-logo-bolt" d="M 98 50 L 79 138 L 118 138 L 64 258 L 160 110 L 123 110 L 168 50 Z" fill="url(#reBoltGrad)"/>
             </svg>
             <div style="font-weight:800; color:var(--text-main); font-size:.9rem; margin-bottom:5px;">Target Inkubasi Ideal</div>
             <span class="spec-badge">🌡️ 37.5°C • 💧 55%–65% RH</span>
@@ -1758,7 +1880,7 @@
       </div>
 
       <footer>
-        🌸 Smart Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
+        ⚡ Rekayasa Elektro • Smart Inkubator Telur Closed-Loop PID • Sinkronisasi Firebase RTDB setiap 2.5 detik
       </footer>
 
     </div>
@@ -1798,7 +1920,7 @@ function closeWelcome(){
   welcomeOverlay.classList.add('hide');
   setTimeout(() => welcomeOverlay.remove(), 550);
 }
-window.addEventListener('DOMContentLoaded', () => setTimeout(closeWelcome, 800));
+window.addEventListener('DOMContentLoaded', () => setTimeout(closeWelcome, 850));
 welcomeOverlay.addEventListener('click', closeWelcome);
 
 (function initDecor(){
@@ -1875,8 +1997,12 @@ btnTheme.addEventListener('click', () => {
 });
 
 document.getElementById('mascotBtn').addEventListener('click', () => {
+  const logo = document.getElementById('sidebarLogoSvg');
+  logo.classList.remove('logo-clicked');
+  void logo.offsetWidth;
+  logo.classList.add('logo-clicked');
   SoundFX.chime();
-  showToast('🥚 Sistem PID siap menjaga kehangatan telur!', 'info');
+  showToast('⚡ Rekayasa Elektro • Sistem PID siap menjaga kehangatan telur!', 'info');
 });
 
 /* =========================================================
