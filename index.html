@@ -1916,6 +1916,16 @@
       const badge = document.getElementById("kpiSafetyBadge");
       badge.textContent = teks;
       badge.className = `safety-badge ${kelas}`;
+
+      // Saat offline, jangan tampilkan status aktuator lama
+      if (!online) {
+        ["actHeaterPill", "actFan12Pill", "actExhaustPill"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.textContent = "--";
+          el.className = "state-pill";
+        });
+        document.getElementById("kpiHeaterOutVal").innerHTML = `-- <span class="unit">(offline)</span>`;
+      }
     }
     setInterval(updateStatus, 1000);
 
@@ -1955,8 +1965,8 @@
       // Heartbeat ESP32
       if (typeof data.heartbeat === "number") {
         if (data.heartbeat !== lastHeartbeatVal) {
+          lastHeartbeatTimestamp = lastHeartbeatVal === null ? 0 : Date.now();
           lastHeartbeatVal = data.heartbeat;
-          lastHeartbeatTimestamp = Date.now();
         }
       }
 
