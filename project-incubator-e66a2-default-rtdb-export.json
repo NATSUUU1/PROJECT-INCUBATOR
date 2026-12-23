@@ -1,13 +1,19 @@
 {
   "inkubator": {
     "alarm": false,
+    "alarm_pesan": "NORMAL",
     "ambang_aman_thermocouple": 47.5,
-    "heartbeat": 126,
-    "kelembapan": 65,
-    "setpoint_suhu": 60,
-    "speed_kipas": 100,
+    "heartbeat": 22,
+    "lokasi": {
+      "alamat": "RUMAH CINDY",
+      "koordinat": "-1.1892337966169007, 116.8794079941513"
+    },
+    "pid_output": 100,
+    "setpoint_suhu": 37,
+    "speed_kipas": 30,
+    "speed_kipas_aktual": 0,
+    "status_fan_12v": true,
     "status_heater": true,
-    "suhu_dht": 35.2,
-    "suhu_thermocouple": 41.5
+    "suhu_thermocouple": 35.5
   }
 }
