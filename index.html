@@ -1262,9 +1262,6 @@
             <div class="formula-note">Status relay dipertahankan (tidak berubah) untuk mencegah relay bergetar (<em>chattering</em>).</div>
           </div>
 
-          <!-- ========================================================= -->
-          <!-- FORMULA TAMBAHAN 4: PERIODE SIKLUS SWITCHING (T_cycle)   -->
-          <!-- ========================================================= -->
           <div class="formula-box">
             <div class="formula-label">4. Estimasi Periode Siklus Switching (Cycle Time)</div>
             <div class="formula-math">
@@ -1275,9 +1272,6 @@
             </div>
           </div>
 
-          <!-- ========================================================= -->
-          <!-- FORMULA TAMBAHAN 5: DUTY CYCLE PEMANASAN (%)              -->
-          <!-- ========================================================= -->
           <div class="formula-box">
             <div class="formula-label">5. Duty Cycle Pemanasan (Rasio Waktu Aktif)</div>
             <div class="formula-math">
@@ -1288,9 +1282,6 @@
             </div>
           </div>
 
-          <!-- ========================================================= -->
-          <!-- FORMULA TAMBAHAN 6: FREKUENSI SWITCHING & JEDA RELAY      -->
-          <!-- ========================================================= -->
           <div class="formula-box">
             <div class="formula-label">6. Frekuensi Switching Relay & Batas Proteksi</div>
             <div class="formula-math">
@@ -1357,8 +1348,6 @@
             <span class="param-pill">0% / 100%</span>
           </div>
 
-          <!-- ========================================================= -->
-          <!-- FORMULA 7: LOGIKA EXHAUST FAN -->
           <div class="formula-box">
             <div class="formula-label">7. Logika Otomatis Exhaust Fan</div>
             <div class="formula-math">
@@ -1689,10 +1678,18 @@
 
   <script>
     // =========================================================
-    // 1. KONFIGURASI FIREBASE (SESUAI FIRMWARE ESP32)
+    // 1. KONFIGURASI FIREBASE (HARUS SAMA DENGAN FIREBASE_HOST DI FIRMWARE ESP32)
     // =========================================================
+    // PENTING: Lengkapi apiKey, projectId, messagingSenderId, dan appId di bawah ini
+    // dari Firebase Console -> Project Settings -> General -> Your apps -> Web App (</>)
+    // Ini TIDAK wajib untuk Realtime Database saja, tapi disarankan agar inisialisasi
+    // selalu stabil di semua browser.
     const firebaseConfig = {
-      databaseURL: "https://project-incubator-e66a2-default-rtdb.firebaseio.com"
+      apiKey: "ISI_API_KEY_DARI_FIREBASE_CONSOLE",
+      authDomain: "project-incubator-e66a2.firebaseapp.com",
+      databaseURL: "https://project-incubator-e66a2-default-rtdb.firebaseio.com",
+      projectId: "project-incubator-e66a2",
+      storageBucket: "project-incubator-e66a2.appspot.com"
     };
 
     firebase.initializeApp(firebaseConfig);
