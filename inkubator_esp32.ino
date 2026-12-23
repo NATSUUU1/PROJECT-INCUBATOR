@@ -13,8 +13,8 @@
 // 1. WIFI DAN FIREBASE
 // =====================================================
 
-#define WIFI_SSID       "Cah Ndeso"
-#define WIFI_PASSWORD   "putuneeyangsuro131"
+#define WIFI_SSID       "Rozaq"
+#define WIFI_PASSWORD   "RozaqYulianHarahap"
 
 // Tanpa "https://"  ->  contoh: "project-xxxx-default-rtdb.firebaseio.com"
 #define FIREBASE_HOST "https://project-incubator-e66a2-default-rtdb.firebaseio.com/"
@@ -77,7 +77,7 @@ const int RELAY_OFF = HIGH;
 // =====================================================
 
 // Nilai awal; selanjutnya diatur dari website
-float setpointSuhu = 37.5;
+float setpointSuhu = 40.0;
 
 const float SETPOINT_MIN = 30.0;
 const float SETPOINT_MAX = 40.0;
@@ -388,7 +388,7 @@ void kontrolHeaterOnOff() {
   // Menghormati waktu minimum perpindahan relay
   if (permintaanHeater != statusHeater) {
 
-    if (sekarang - lastRelayChange >= MIN_RELAY_STATE_MS) {
+    if (!permintaanHeater || sekarang - lastRelayChange >= MIN_RELAY_STATE_MS) {
       ubahStatusHeater(permintaanHeater);
     }
   }
@@ -398,65 +398,33 @@ void kontrolHeaterOnOff() {
 // 16. KENDALI EXHAUST FAN (SLIDER WEB + FAILSAFE)
 // =====================================================
 
+// Exhaust otomatis: 0% saat pemanasan, 100% setelah setpoint.
+// Pendinginan dipertahankan sampai heater kembali ON.
+bool pendinginanAktif = false;
+
 int hitungKecepatanExhaust() {
-
-  // Fault / over temperature / sensor error -> 100%
-  if (kondisiDarurat()) {
-    return EXHAUST_MAX_PERCENT;
+  if (kondisiDarurat() || !sensorThermocoupleValid) {
+    return 100;
   }
-
-  // Normal -> ikuti slider web, minimal 30%
-  int kecepatan = constrain(targetKipasWeb, 0, 100);
-
-  if (kecepatan < EXHAUST_MIN_PERCENT) {
-    kecepatan = EXHAUST_MIN_PERCENT;
+  if (statusHeater || statusFan12V) {
+    pendinginanAktif = false;
+    return 0;
   }
-
-  return kecepatan;
+  if (suhuThermocouple >= setpointSuhu) {
+    pendinginanAktif = true;
+  }
+  return pendinginanAktif ? 100 : 0;
 }
 
 void kontrolExhaust() {
-
-  if (!pwmReady) {
-    return;
-  }
-
-  unsigned long sekarang = millis();
-
   int kecepatan = hitungKecepatanExhaust();
-
   speedKipasAktual = kecepatan;
+  if (!pwmReady) return;
 
-  // Skala web (30-100) -> duty PWM fisik
-  int duty = map(
-    kecepatan,
-    EXHAUST_MIN_PERCENT,
-    EXHAUST_MAX_PERCENT,
-    EXHAUST_MIN_DUTY_PERCENT,
-    100
-  );
-
-  duty = constrain(duty, 0, 100);
-
-  // Kick-start: setiap duty dinaikkan, beri 100% sebentar
-  if (duty > dutyTerakhir && duty < 100) {
-    kickAktif = true;
-    kickMulai = sekarang;
-  }
-
-  dutyTerakhir = duty;
-
-  if (kickAktif && (sekarang - kickMulai >= EXHAUST_KICK_MS)) {
-    kickAktif = false;
-  }
-
-  int dutyKeluar = kickAktif ? 100 : duty;
-
-  // Arah putaran motor
   digitalWrite(PIN_IN1, HIGH);
   digitalWrite(PIN_IN2, LOW);
-
-  ledcWrite(PIN_ENA, map(dutyKeluar, 0, 100, 0, 255));
+  // PWM 8 bit: 0 = benar-benar mati, 255 = 100%.
+  ledcWrite(PIN_ENA, kecepatan == 100 ? 255 : 0);
 }
 
 // =====================================================
@@ -566,7 +534,7 @@ bool bacaPengaturanFirebase() {
     perluSinkronSetpoint = true;
   }
 
-  // ---- Target exhaust fan dari slider website (0-100) ----
+  // ---- Target web lama: dibaca untuk kompatibilitas, tidak mengendalikan exhaust ----
   hasil = bacaAngkaFirebase(PATH_TARGET_KIPAS, nilai);
 
   if (hasil == BACA_GAGAL) {
@@ -827,7 +795,8 @@ void setup() {
   // Dianggap sudah lama tidak berpindah, jadi heater boleh langsung menyala
   lastRelayChange = millis() - MIN_RELAY_STATE_MS;
 
-  // Exhaust langsung berjalan di kecepatan awal (dengan kick-start)
+  // Jalankan kendali awal sebelum menentukan exhaust.
+  kontrolHeaterOnOff();
   kontrolExhaust();
 
   // Jaringan
@@ -839,7 +808,7 @@ void setup() {
   Serial.println("Closed loop tanpa PID (histeresis)");
   Serial.println("Arduino ESP32 Core 3.x");
   Serial.println("Relay Active LOW");
-  Serial.println("Exhaust: slider web (min 30%), fault = 100%");
+  Serial.println("Exhaust otomatis: pemanasan 0%, setpoint/fault 100%");
   Serial.println("============================");
 }
 
