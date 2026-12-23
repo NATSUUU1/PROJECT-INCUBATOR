@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Inkubator Histeresis — Rekayasa Elektro</title>
+  <link rel="icon" type="image/jpeg" href="images/Logo-Rekayasa-Elektro.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX untuk Render Persamaan Matematis LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false
+    });"></script>
+
+  <!-- Firebase App & Realtime Database SDK (Compat v9) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #f8f7f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f1f2;
+      --bg-formula: #fbf9fa;
+      --border-color: #ece6e8;
+      --border-strong: #dfd5d8;
+
+      --accent: #a84a67;
+      --accent-hover: #8f3b55;
+      --accent-soft: #f7ebef;
+      --accent-border: #e8c8d2;
+
+      --text-main: #231f20;
+      --text-secondary: #685f62;
+      --text-muted: #988e91;
+
+      --green-bg: #e7f7ee;
+      --green-text: #1b7f48;
+      --green-dot: #27ae60;
+
+      --red-bg: #fdeceb;
+      --red-text: #c0392b;
+      --red-dot: #e74c3c;
+
+      --amber-bg: #fef5e6;
+      --amber-text: #b9770e;
+
+      --shadow-sm: 0 2px 8px rgba(35, 31, 32, 0.03);
+      --shadow-md: 0 6px 20px rgba(35, 31, 32, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #141213;
+      --bg-surface: #1d191b;
+      --bg-subtle: #262123;
+      --bg-formula: #221d1f;
+      --border-color: #2f282b;
+      --border-strong: #3e3539;
+
+      --accent: #d46a8b;
+      --accent-hover: #e07d9c;
+      --accent-soft: rgba(212, 106, 139, 0.14);
+      --accent-border: rgba(212, 106, 139, 0.32);
+
+      --text-main: #f3eff0;
+      --text-secondary: #b7adb0;
+      --text-muted: #847a7d;
+
+      --green-bg: rgba(39, 174, 96, 0.15);
+      --green-text: #58d68d;
+      --green-dot: #2ecc71;
+
+      --red-bg: rgba(231, 76, 60, 0.16);
+      --red-text: #f1948a;
+      --red-dot: #e74c3c;
+
+      --amber-bg: rgba(243, 156, 18, 0.16);
+      --amber-text: #f8c471;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 248px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #121214;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(35, 31, 32, 0.14);
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding: 20px 10px 8px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-text-title {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nav-text-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-btn.active .nav-text-sub {
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .sidebar-status {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .sidebar-status-title {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      padding: 4px 0;
+    }
+
+    .status-row-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+    }
+
+    .dot.online { background: var(--green-dot); box-shadow: 0 0 0 3px var(--green-bg); }
+    .dot.offline { background: var(--red-dot); box-shadow: 0 0 0 3px var(--red-bg); }
+
+    .status-row-val {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* MAIN CONTENT */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 248px;
+      padding: 24px 32px 48px;
+      max-width: 1440px;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .page-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .title-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .page-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-status.ok {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+
+    .pill-status.err {
+      background: var(--red-bg);
+      border-color: transparent;
+      color: var(--red-text);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* VIEWS */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-title-group svg {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+    }
+
+    .chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* FAULT ALERT BANNER */
+    .fault-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--red-bg);
+      border: 1px solid rgba(231, 76, 60, 0.35);
+      color: var(--red-text);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .fault-banner.visible {
+      display: flex;
+    }
+
+    .fault-banner strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .fault-banner span {
+      font-size: 0.8rem;
+    }
+
+    /* BERANDA HERO */
+    .hero-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--bg-surface) 60%, var(--accent-soft) 100%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-badge-box {
+      text-align: center;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+      min-width: 205px;
+    }
+
+    .hero-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: #121214;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+      box-shadow: 0 6px 16px rgba(35, 31, 32, 0.14);
+    }
+
+    .hero-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-std-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .hero-std-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 3px;
+    }
+
+    /* TWO COLUMN GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .formula-box {
+      background: var(--bg-formula);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .formula-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .formula-math {
+      font-size: 1.02rem;
+      color: var(--accent);
+      text-align: center;
+      padding: 4px 0;
+      overflow-x: auto;
+    }
+
+    .formula-math .katex-display {
+      margin: 0.35em 0;
+    }
+
+    .formula-note {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .const-list {
+      margin-top: 16px;
+      padding-left: 18px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .const-list strong {
+      color: var(--text-main);
+    }
+
+    .param-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--bg-formula);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+
+    .param-item h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .param-item p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .param-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* DASHBOARD KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 6px 0 12px;
+      line-height: 1.1;
+    }
+
+    .kpi-value .unit {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .kpi-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .kpi-meta strong {
+      color: var(--text-main);
+    }
+
+    .kpi-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .safety-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      margin: 8px 0 14px;
+    }
+
+    .safety-badge.warn {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .safety-badge.fault {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    /* ACTUATOR STRIP */
+    .actuator-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .actuator-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .actuator-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .actuator-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .actuator-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .actuator-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .state-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .state-pill.on {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* CONTROLS & CHART GRID */
+    .control-chart-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 12px;
+    }
+
+    .step-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .setpoint-input {
+      width: 96px;
+      height: 40px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      padding: 7px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover,
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* CHART */
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 190px;
+      position: relative;
+    }
+
+    .chart-container svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* CATALOG */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .member-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-formula);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .member-photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 255px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .member-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .member-card:hover .member-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .lecturer-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .member-role {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .member-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .member-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: auto;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-main);
+      color: var(--bg-surface);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1140px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .actuator-grid { grid-template-columns: 1fr; }
+      .grid-2, .control-chart-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrapper {
+        margin-left: 0;
+        padding: 18px 16px 40px;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* TAMPILAN HP */
+    @media (max-width: 600px) {
+      .main-wrapper { padding: 14px 12px 32px; min-width: 0; width: 100%; }
+      .page-title { font-size: 1.1rem; }
+      .page-subtitle { font-size: 0.76rem; }
+      .card { padding: 16px; }
+      #view-beranda .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .hero-card { gap: 16px; margin-bottom: 14px; align-items: stretch; }
+      .hero-title { font-size: 1.25rem; }
+      .hero-desc { font-size: 0.82rem; line-height: 1.6; margin-bottom: 16px; }
+      .hero-card .btn-primary { width: 100%; justify-content: center; }
+      .hero-badge-box { width: 100%; min-width: 0; padding: 14px; }
+      .formula-box { padding: 12px 10px; }
+      .formula-math { font-size: 0.82rem; overflow-y: hidden; }
+      .formula-note { font-size: 0.73rem; }
+      .param-item { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="images/Logo-Rekayasa-Elektro.jpg" alt="Logo Rekayasa Elektro" />
+        </div>
+        <div>
+          <div class="brand-title">Inkubator Histeresis</div>
+          <div class="brand-sub">Rekayasa Elektro</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Navigasi</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <div>
+            <span class="nav-text-title">Beranda</span>
+            <span class="nav-text-sub">Teori & Logika Histeresis</span>
+          </div>
+        </button>
+
+        <button class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <div>
+            <span class="nav-text-title">Dashboard</span>
+            <span class="nav-text-sub">Telemetri & Kendali</span>
+          </div>
+        </button>
+
+        <button class="nav-btn" data-tab="grafik" onclick="switchTab('grafik')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18M7 15l4-5 4 3 5-7"/>
+          </svg>
+          <div>
+            <span class="nav-text-title">Grafik</span>
+            <span class="nav-text-sub">Suhu & Kelembapan</span>
+          </div>
+        </button>
+
+        <button class="nav-btn" data-tab="lokasi" onclick="switchTab('lokasi')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <div>
+            <span class="nav-text-title">Lokasi</span>
+            <span class="nav-text-sub">Lokasi Alat</span>
+          </div>
+        </button>
+
+        <button class="nav-btn" data-tab="catalog" onclick="switchTab('catalog')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <div>
+            <span class="nav-text-title">Catalog</span>
+            <span class="nav-text-sub">Anggota & Dosen Pengampu</span>
+          </div>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-status">
+      <div class="sidebar-status-title">Status Perangkat</div>
+      <div class="status-row">
+        <span class="status-row-label"><span class="dot" id="sideFbDot"></span> Firebase</span>
+        <span class="status-row-val" id="sideFbText">Menghubungkan</span>
+      </div>
+      <div class="status-row">
+        <span class="status-row-label"><span class="dot" id="sideEspDot"></span> ESP32</span>
+        <span class="status-row-val" id="sideEspText">Offline</span>
+      </div>
+      <div class="status-row">
+        <span class="status-row-label">MAX6675</span>
+        <span class="status-row-val" id="sideThermoText">--.- °C</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrapper">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <div class="page-title-wrap">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+          <h1 class="page-title" id="headerTitle">Beranda Sistem Inkubator</h1>
+          <span class="title-badge" id="headerBadge">ON/OFF Closed-Loop</span>
+        </div>
+        <p class="page-subtitle" id="headerSubtitle">Logika Kendali Histeresis & Parameter Mikroklimat Penetasan Telur</p>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="pill-status" id="topFbPill">
+          <span class="dot" id="topFbDot"></span>
+          <span id="topFbText">Firebase: Menghubungkan</span>
+        </div>
+        <div class="pill-status" id="topEspPill">
+          <span class="dot" id="topEspDot"></span>
+          <span id="topEspText">ESP32: Offline</span>
+        </div>
+        <button class="pill-btn" id="soundToggleBtn" onclick="toggleSound()">Suara: Aktif</button>
+        <button class="pill-btn" id="themeToggleBtn" onclick="toggleTheme()">Mode Gelap</button>
+      </div>
+    </header>
+
+    <!-- FAULT BANNER (MUNCUL SAAT ALARM = TRUE DI FIREBASE) -->
+    <div class="fault-banner" id="faultBanner">
+      <div>
+        <strong id="faultBannerTitle">⚠ SISTEM FAULT TERKUNCI (LATCHED)</strong>
+        <span id="faultBannerDesc">Heater dimatikan paksa dan Exhaust Fan dipacu 100% untuk pendinginan darurat. Reset ESP32 setelah masalah teratasi.</span>
+      </div>
+      <span class="chip" style="background: var(--red-text); color: #fff; border: none;">FAILSAFE 100%</span>
+    </div>
+
+    <!-- ==================== VIEW 1: BERANDA ==================== -->
+    <section class="view-section active" id="view-beranda">
+      <div class="card hero-card">
+        <div>
+          <div class="hero-eyebrow">Laboratorium Kendali & Instrumentasi • Rekayasa Elektro</div>
+          <h2 class="hero-title">Kendali Suhu Inkubator Telur Berbasis ON/OFF Histeresis</h2>
+          <p class="hero-desc">
+            Sistem ini mengintegrasikan mikrokontroler <strong>ESP32 (Core 3.x)</strong> dengan kendali tertutup (<em>Closed-Loop</em>) <strong>ON/OFF Histeresis tanpa PID</strong> untuk menjaga kestabilan termal ruang penetasan. Menggunakan umpan balik sensor termokopel <strong>MAX6675</strong> setiap 2 detik, pemantauan kelembapan ruang <strong>DHT11</strong>, proteksi jeda relay mekanis <strong>5 detik</strong>, serta <strong>Exhaust Fan otomatis (L298N)</strong> yang mati saat pemanasan dan menyala <strong>100%</strong> setelah setpoint tercapai atau saat kondisi darurat.
+          </p>
+          <button class="btn-primary" onclick="switchTab('dashboard')">
+            Buka Dashboard Telemetri →
+          </button>
+        </div>
+
+        <div class="hero-badge-box">
+          <div class="hero-emblem">
+            <img src="images/Logo-Rekayasa-Elektro.jpg" alt="Logo Rekayasa Elektro" />
+          </div>
+          <div class="hero-std-label">Standar Inkubasi</div>
+          <div class="hero-std-val">37.5°C • 55%–65% RH</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- KIRI: LOGIKA KENDALI HISTERESIS (DENGAN PERSAMAAN LATEX) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              <span>Logika Kendali ON/OFF Histeresis</span>
+            </div>
+            <span class="chip">Closed-Loop</span>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">
+            ESP32 membaca suhu titik panas utama dari sensor <strong>MAX6675</strong> setiap siklus $\Delta t = 2\text{ detik}$ dan membandingkannya terhadap nilai <em>Setpoint</em> ($T_{\text{setpoint}}$) dengan pita histeresis $H = 0.5^\circ\text{C}$:
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-label">1. Kondisi Heater & Kipas Sirkulasi Menyala (ON)</div>
+            <div class="formula-math">
+              $$T_{\text{MAX6675}} < \left(T_{\text{setpoint}} - 0.5^\circ\text{C}\right)$$
+            </div>
+            <div class="formula-note">Contoh: pada setpoint $37.5^\circ\text{C}$, heater aktif saat suhu turun di bawah $37.0^\circ\text{C}$.</div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">2. Kondisi Heater & Kipas Sirkulasi Mati (OFF)</div>
+            <div class="formula-math">
+              $$T_{\text{MAX6675}} \ge T_{\text{setpoint}}$$
+            </div>
+            <div class="formula-note">Contoh: heater langsung diputus begitu suhu mencapai atau melewati $37.5^\circ\text{C}$.</div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-label">3. Zona Pita Histeresis (Deadband $H = 0.5^\circ\text{C}$)</div>
+            <div class="formula-math">
+              $$\left(T_{\text{setpoint}} - 0.5^\circ\text{C}\right) \le T_{\text{MAX6675}} < T_{\text{setpoint}}$$
+            </div>
+            <div class="formula-note">Status relay dipertahankan (tidak berubah) untuk mencegah relay bergetar (<em>chattering</em>).</div>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- FORMULA TAMBAHAN 4: PERIODE SIKLUS SWITCHING (T_cycle)   -->
+          <!-- ========================================================= -->
+          <div class="formula-box">
+            <div class="formula-label">4. Estimasi Periode Siklus Switching (Cycle Time)</div>
+            <div class="formula-math">
+              $$T_{\text{cycle}} = t_{\text{ON}} + t_{\text{OFF}}$$
+            </div>
+            <div class="formula-note">
+              $t_{\text{ON}}$ adalah lama waktu pemanas menyala hingga suhu naik dari ambang <em>ON</em> ($T_{\text{setpoint}} - H$) mencapai <em>OFF</em> ($T_{\text{setpoint}}$); $t_{\text{OFF}}$ adalah lama waktu suhu turun kembali dari $T_{\text{setpoint}}$ ke $T_{\text{setpoint}} - H$ akibat kehilangan panas alami ruang inkubator.
+            </div>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- FORMULA TAMBAHAN 5: DUTY CYCLE PEMANASAN (%)              -->
+          <!-- ========================================================= -->
+          <div class="formula-box">
+            <div class="formula-label">5. Duty Cycle Pemanasan (Rasio Waktu Aktif)</div>
+            <div class="formula-math">
+              $$D_{\text{heater}} = \dfrac{t_{\text{ON}}}{t_{\text{ON}} + t_{\text{OFF}}} \times 100\%$$
+            </div>
+            <div class="formula-note">
+              Menunjukkan persentase waktu heater menyala dalam satu periode siklus histeresis penuh. Nilai ini berguna untuk memperkirakan konsumsi daya rata-rata elemen pemanas tanpa perlu kendali proporsional (PID).
+            </div>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- FORMULA TAMBAHAN 6: FREKUENSI SWITCHING & JEDA RELAY      -->
+          <!-- ========================================================= -->
+          <div class="formula-box">
+            <div class="formula-label">6. Frekuensi Switching Relay & Batas Proteksi</div>
+            <div class="formula-math">
+              $$\begin{gathered} f_{\text{switch}} = \dfrac{1}{T_{\text{cycle}}} \\ t_{\text{OFF}} \ge t_{\text{min}} = 5\text{ detik} \end{gathered}$$
+            </div>
+            <div class="formula-note">
+              Sebelum menyalakan heater kembali, firmware menunggu minimal $t_{\text{min}} = 5$ detik (<code>MIN_RELAY_STATE_MS</code>), sedangkan pemutusan (OFF) langsung dilakukan, agar frekuensi switching tetap rendah, sehingga umur pakai kontak relay <em>Active-LOW</em> tetap terjaga dari efek <em>chattering</em>.
+            </div>
+          </div>
+
+          <ul class="const-list">
+            <li><strong>Proteksi Relay Mekanis:</strong> Jeda minimum sebelum relay <em>Active-LOW</em> ON kembali adalah $t_{\text{min}} = 5\text{ detik}$ (<code>MIN_RELAY_STATE_MS = 5000</code>).</li>
+            <li><strong>Proteksi Over Temperature:</strong> Aktif otomatis jika suhu terbaca $T_{\text{MAX6675}} \ge T_{\text{setpoint}} + 3.0^\circ\text{C}$ sebanyak $2\times$ berturut-turut.</li>
+            <li><strong>Validasi Sensor MAX6675:</strong> Rentang valid $5.0^\circ\text{C} \le T_{\text{MAX6675}} \le 100.0^\circ\text{C}$. Gagal baca $3\times$ berturut-turut mengunci mode <em>Fault Latched</em> (Heater OFF, Exhaust $100\%$).</li>
+          </ul>
+        </div>
+
+        <!-- KANAN: PARAMETER MIKROKLIMAT & HARDWARE -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 3"/>
+              </svg>
+              <span>Parameter Mikroklimat & Aktuator</span>
+            </div>
+            <span class="chip">Fisiologi Penetasan</span>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--text-secondary);">
+            Inkubator menggantikan fungsi pengeraman alami selama siklus <strong>21 hari (telur ayam)</strong> dengan pengaturan suhu dan aliran udara terkendali:
+          </p>
+
+          <div class="param-item">
+            <div>
+              <h4>Suhu Inkubasi Optimal</h4>
+              <p>Menjaga laju metabolisme dan pembelahan sel embrio tetap stabil.</p>
+            </div>
+            <span class="param-pill">37.5°C – 37.8°C</span>
+          </div>
+
+          <div class="param-item">
+            <div>
+              <h4>Kelembapan Hari 1–18</h4>
+              <p>Mencegah penguapan cairan albumen telur secara berlebihan.</p>
+            </div>
+            <span class="param-pill">55% – 60% RH</span>
+          </div>
+
+          <div class="param-item">
+            <div>
+              <h4>Kelembapan Hari 19–21</h4>
+              <p>Melunakkan membran cangkang menjelang fase menetas (<em>hatching</em>).</p>
+            </div>
+            <span class="param-pill">65% – 70% RH</span>
+          </div>
+
+          <div class="param-item">
+            <div>
+              <h4>Exhaust Fan 5V (PWM L298N)</h4>
+              <p>Otomatis: mati saat pemanasan, 100% setelah setpoint tercapai sampai heater ON lagi, dan 100% saat darurat.</p>
+            </div>
+            <span class="param-pill">0% / 100%</span>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- FORMULA 7: LOGIKA EXHAUST FAN -->
+          <div class="formula-box">
+            <div class="formula-label">7. Logika Otomatis Exhaust Fan</div>
+            <div class="formula-math">
+              $$\text{Exhaust} = \begin{cases} 100\% & \text{darurat} \\ 0\% & \text{heater ON} \\ 100\% & T \ge T_{\text{setpoint}} \end{cases}$$
+            </div>
+            <div class="formula-note">Setelah setpoint tercapai, 100% ditahan sampai heater ON lagi. Sebelum setpoint pertama kali tercapai, exhaust tetap 0%.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DASHBOARD ==================== -->
+    <section class="view-section" id="view-dashboard">
+      <!-- BARIS 1: 4 KPI UTAMA -->
+      <div class="kpi-grid">
+        <!-- KPI 1: SUHU MAX6675 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+              </svg>
+              <span>Suhu Utama</span>
+            </div>
+            <span class="chip">MAX6675</span>
+          </div>
+          <div class="kpi-value" id="kpiThermoVal">--.- <span class="unit">°C</span></div>
+          <div class="kpi-meta">
+            <span>Target: <strong id="kpiTargetText">40.0°C</strong></span>
+            <span>Heater ON: <strong id="kpiOnThreshText"><39.5°C</strong></span>
+          </div>
+          <p class="kpi-desc">Suhu titik panas utama yang menjadi umpan balik langsung kendali ON/OFF histeresis.</p>
+        </div>
+
+        <!-- KPI 2: KONDISI RUANG DHT11 -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+              <span>Kelembapan Ruang</span>
+            </div>
+            <span class="chip">DHT11</span>
+          </div>
+          <div class="kpi-value" id="kpiDhtVal">-- <span class="unit">% RH</span></div>
+          <div class="kpi-meta">
+            <span>Target</span>
+            <strong>Ideal 55–65%</strong>
+          </div>
+          <p class="kpi-desc">Pemantauan kelembapan relatif (RH) inkubator (kadaluwarsa > 30 dtk).</p>
+        </div>
+
+        <!-- KPI 3: STATUS KENDALI HEATER -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Kendali Heater</span>
+            </div>
+            <span class="chip">Histeresis 0.5°C</span>
+          </div>
+          <div class="kpi-value" id="kpiHeaterOutVal">0% <span class="unit">(OFF)</span></div>
+          <div class="kpi-meta">
+            <span>ON: <strong id="kpiHistOnText"><39.5°C</strong></span>
+            <span>OFF: <strong id="kpiHistOffText">≥40.0°C</strong></span>
+          </div>
+          <p class="kpi-desc">Keluaran kendali tertutup ON/OFF (100% = ON, 0% = OFF) dengan pita histeresis 0.5°C & jeda relay 5 dtk.</p>
+        </div>
+
+        <!-- KPI 4: KEAMANAN SISTEM -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Keamanan Sistem</span>
+            </div>
+            <span class="chip">Failsafe</span>
+          </div>
+          <div>
+            <span class="safety-badge warn" id="kpiSafetyBadge">MENUNGGU DATA</span>
+          </div>
+          <div class="kpi-meta">
+            <span>Batas Overheat</span>
+            <strong id="kpiOverheatText">43.0°C</strong>
+          </div>
+          <p class="kpi-desc">Proteksi lokal ESP32 (<em>fault latched</em>) memutus pemanas & memacu exhaust 100% saat darurat.</p>
+        </div>
+      </div>
+
+      <!-- BARIS 2: 3 STATUS AKTUATOR -->
+      <div class="actuator-grid">
+        <div class="card actuator-card">
+          <div class="actuator-left">
+            <div class="actuator-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2.5-1.5-4.5-2-6.5-.5 1.5-1.5 2-2.5 2C13 4.5 13 3 12 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="actuator-name">Heater Pemanas (CH1)</div>
+              <div class="actuator-sub">Elemen pemanas utama • Jeda relay min. 5 dtk</div>
+            </div>
+          </div>
+          <span class="state-pill" id="actHeaterPill">OFF</span>
+        </div>
+
+        <div class="card actuator-card">
+          <div class="actuator-left">
+            <div class="actuator-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="actuator-name">Kipas Sirkulasi 12V (CH2)</div>
+              <div class="actuator-sub">Kipas Intex 12V • Otomatis ikuti status Heater</div>
+            </div>
+          </div>
+          <span class="state-pill" id="actFan12Pill">OFF</span>
+        </div>
+
+        <div class="card actuator-card">
+          <div class="actuator-left">
+            <div class="actuator-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2a4 4 0 0 1 3.8 5.2M22 12a4 4 0 0 1-5.2 3.8M12 22a4 4 0 0 1-3.8-5.2M2 12a4 4 0 0 1 5.2-3.8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="actuator-name">Exhaust Fan 5V (PWM)</div>
+              <div class="actuator-sub">Otomatis • Pemanasan 0%, setpoint/darurat 100%</div>
+            </div>
+          </div>
+          <span class="state-pill" id="actExhaustPill">--</span>
+        </div>
+      </div>
+
+      <!-- BARIS 3: ATUR SETPOINT & GRAFIK TREN SUHU -->
+      <div class="control-chart-grid">
+        <!-- ATUR SETPOINT -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span>Atur Setpoint Suhu</span>
+            </div>
+            <span class="chip">30.0°C – 40.0°C</span>
+          </div>
+
+          <div class="stepper-row">
+            <button class="step-btn" onclick="adjustSetpoint(-0.1)" aria-label="Kurangi Setpoint">−</button>
+            <input type="number" class="setpoint-input" id="setpointInput" value="40.0" step="0.1" min="30.0" max="40.0" />
+            <button class="step-btn" onclick="adjustSetpoint(0.1)" aria-label="Tambah Setpoint">+</button>
+            <button class="btn-primary" style="flex: 1; justify-content: center; height: 40px;" onclick="saveSetpoint()">
+              Simpan Target
+            </button>
+          </div>
+
+          <div class="preset-row">
+            <button class="preset-btn" onclick="setPresetTemp(37.0)">37.0°C</button>
+            <button class="preset-btn" onclick="setPresetTemp(37.5)">37.5°C Ideal</button>
+            <button class="preset-btn" onclick="setPresetTemp(37.8)">37.8°C</button>
+            <button class="preset-btn" onclick="setPresetTemp(38.0)">38.0°C</button>
+          </div>
+
+          <p class="kpi-desc">
+            Menentukan suhu batas atas (<strong>OFF</strong>) kendali histeresis. Tekan <strong>Simpan Target</strong> untuk mengirim pembaruan ke ESP32 (Heater aktif kembali saat suhu < Target − 0.5°C).
+          </p>
+        </div>
+
+        <!-- GRAFIK TREN SUHU -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+              <span>Grafik Tren Suhu Real-Time</span>
+            </div>
+            <span class="chip" id="chartSampleChip">0 sampel terakhir</span>
+          </div>
+
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background: #a84a67;"></i>MAX6675 (Sensor Utama)</span>
+            <span><i class="legend-dot" style="background: #e67e22;"></i>Garis Setpoint (OFF)</span>
+            <span><i class="legend-dot" style="background: #27ae60;"></i>Ambang ON (−0.5°C)</span>
+          </div>
+
+          <div class="chart-container" id="chartContainer">
+            <svg id="tempChartSvg" viewBox="0 0 560 185" preserveAspectRatio="none"></svg>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VIEW GRAFIK ==================== -->
+    <section class="view-section" id="view-grafik">
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div class="card-title-group"><span>Grafik Suhu</span></div>
+          <span class="chip">MAX6675 (°C)</span>
+        </div>
+        <div class="kpi-desc" id="logTempInfo">Menunggu data dari ESP32...</div>
+        <div class="chart-container" style="height: 260px; margin-top: 10px;">
+          <svg id="logTempSvg" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div class="card-title-group"><span>Grafik Kelembapan Ruang</span></div>
+          <span class="chip">DHT11 (% RH)</span>
+        </div>
+        <div class="kpi-desc" id="logHumInfo">Menunggu data dari ESP32...</div>
+        <div class="chart-container" style="height: 260px; margin-top: 10px;">
+          <svg id="logHumSvg" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW LOKASI ==================== -->
+    <section class="view-section" id="view-lokasi">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group"><span>Lokasi Alat</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 700;">
+          <label>Koordinat
+            <input type="text" id="koordinatInput" maxlength="60" placeholder="Contoh: -1.201987, 116.886989" style="width: 100%; height: 40px; margin-top: 4px; padding: 0 12px; font-family: inherit; font-weight: 500; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-main);" />
+          </label>
+          <label>Alamat
+            <input type="text" id="alamatInput" maxlength="200" placeholder="Ketik alamat lokasi alat" style="width: 100%; height: 40px; margin-top: 4px; padding: 0 12px; font-family: inherit; font-weight: 500; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-main);" />
+          </label>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+          <button class="btn-primary" onclick="simpanLokasi()">Simpan Lokasi</button>
+          <button class="preset-btn" onclick="resetLokasi()">Kembali ke Lokasi Awal</button>
+        </div>
+        <div style="padding: 12px 14px; margin-bottom: 14px; background: var(--bg-formula); border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.82rem; overflow-wrap: anywhere;">
+          <div>Alamat: <strong id="alamatAktif">Politeknik Negeri Balikpapan, Balikpapan, Kalimantan Timur</strong></div>
+          <div>Koordinat: <strong id="koordinatAktif">-1.201987, 116.886989</strong></div>
+        </div>
+        <iframe id="petaLokasi" title="Peta lokasi alat" src="https://www.google.com/maps?q=-1.2019872197487553,116.88698938545822&hl=id&z=19&output=embed" loading="lazy" allowfullscreen
+          style="width: 100%; height: 420px; border: 0; border-radius: var(--radius-md); margin-bottom: 14px;"></iframe>
+        <a id="linkPeta" class="btn-primary" style="text-decoration: none;" href="https://maps.app.goo.gl/3XaknESx3Devnmsj9" target="_blank" rel="noopener">Buka di Google Maps →</a>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: CATALOG ==================== -->
+    <section class="view-section" id="view-catalog">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+            </svg>
+            <span>Tim Pengembang & Dosen Pengampu</span>
+          </div>
+          <span class="chip">Kelas 2TE1 • Teknik Elektronika</span>
+        </div>
+
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 18px;">
+          Proyek Sistem Instrumentasi dan Kendali — Politeknik Negeri Balikpapan.
+        </p>
+
+        <div class="catalog-grid">
+          <!-- DOSEN PENGAMPU -->
+          <div class="member-card">
+            <div class="member-photo-wrap">
+              <div class="lecturer-avatar">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </div>
+            </div>
+            <div class="member-role">Dosen Pengampu</div>
+            <div class="member-name">Nur Yanti, S.T., M.T.</div>
+            <div class="member-id">Instrumentasi & Sistem Kendali</div>
+          </div>
+
+          <!-- ANGGOTA 1: MUHAMMAD AKBAR RIZKY SAPUTRA -->
+          <div class="member-card">
+            <div class="member-photo-wrap">
+              <img src="images/foto-akbar.jpg" alt="Muhammad Akbar Rizky Saputra" loading="lazy" />
+            </div>
+            <div class="member-role">Anggota Kelompok • 2TE1</div>
+            <div class="member-name">Muhammad Akbar Rizky Saputra</div>
+            <div class="member-id">NIM: 932025012</div>
+          </div>
+
+          <!-- ANGGOTA 2: ROZAQ YULIAN HARAHAP -->
+          <div class="member-card">
+            <div class="member-photo-wrap">
+              <img src="images/foto-rozaq.jpg" alt="Rozaq Yulian Harahap" loading="lazy" />
+            </div>
+            <div class="member-role">Anggota Kelompok • 2TE1</div>
+            <div class="member-name">Rozaq Yulian Harahap</div>
+            <div class="member-id">NIM: 932025013</div>
+          </div>
+
+          <!-- ANGGOTA 3: CINDY PRAMESTIKA WIJAYANTI -->
+          <div class="member-card">
+            <div class="member-photo-wrap">
+              <img src="images/foto-cindy.jpg" alt="Cindy Pramestika Wijayanti" loading="lazy" />
+            </div>
+            <div class="member-role">Anggota Kelompok • 2TE1</div>
+            <div class="member-name">Cindy Pramestika Wijayanti</div>
+            <div class="member-id">NIM: 932025010</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Tersimpan</div>
+
+  <script>
+    // =========================================================
+    // 1. KONFIGURASI FIREBASE (SESUAI FIRMWARE ESP32)
+    // =========================================================
+    const firebaseConfig = {
+      databaseURL: "https://project-incubator-e66a2-default-rtdb.firebaseio.com"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const inkubatorRef = db.ref("/inkubator");
+
+    // Konstanta sesuai firmware ESP32
+    const HISTERESIS = 0.5;
+    const OVERTEMP_OFFSET = 3.0;
+    const HEARTBEAT_TIMEOUT_MS = 12000; // ESP32 offline jika > 12 detik tidak update
+
+    // State aplikasi
+    let currentSetpoint = 40.0;
+    let userEditingSetpoint = false;
+
+    let lastHeartbeatVal = null;
+    let lastHeartbeatTimestamp = 0;
+
+    let soundEnabled = true;
+    let alarmPreviouslyActive = false;
+
+    // Riwayat data grafik (maksimal 20 sampel)
+    const MAX_SAMPLES = 20;
+    const historyThermo = [];
+
+    // Riwayat halaman Grafik (150 sampel, sekitar 10 menit)
+    const logData = [];
+    let logBeat = null;
+
+    function drawLog(id, key, color, unit) {
+      const pts = logData.filter(d => d[key] !== null);
+      if (!pts.length) return;
+      const vals = pts.map(d => d[key]);
+      const lo = Math.min(...vals), hi = Math.max(...vals);
+      const min = lo - 1, max = hi + 1;
+      const svg = document.getElementById(id + "Svg");
+      const W = svg.clientWidth || 560, H = 260;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const R = W - 14;
+      const t0 = logData[0].t, span = logData[logData.length - 1].t - t0 || 1;
+      const x = t => 44 + ((t - t0) / span) * (R - 44);
+      const y = v => 12 + ((max - v) / (max - min)) * (H - 40);
+      const grid = [max, (max + min) / 2, min].map(v =>
+        `<line x1="44" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border-color)" stroke-dasharray="3 3"/>
+         <text x="38" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--text-muted)">${v.toFixed(1)}</text>`).join("");
+      const jam = t => new Date(t).toLocaleTimeString("id-ID");
+      const last = pts[pts.length - 1];
+      svg.innerHTML = grid +
+        `<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${pts.map(d => `${x(d.t)},${y(d[key])}`).join(" ")}"/>
+         <circle cx="${x(last.t)}" cy="${y(last[key])}" r="4" fill="${color}"/>
+         <text x="44" y="${H - 8}" font-size="12" fill="var(--text-muted)">${jam(t0)}</text>
+         <text x="${R}" y="${H - 8}" text-anchor="end" font-size="12" fill="var(--text-muted)">${jam(logData[logData.length - 1].t)}</text>`;
+      document.getElementById(id + "Info").textContent =
+        `Terakhir: ${last[key].toFixed(1)}${unit} • Min: ${lo.toFixed(1)}${unit} • Maks: ${hi.toFixed(1)}${unit}`;
+    }
+
+    // Satu sampel per heartbeat baru; data lama saat halaman dibuka diabaikan
+    function addLog(data) {
+      if (typeof data.heartbeat !== "number" || data.heartbeat === logBeat) return;
+      const first = logBeat === null;
+      logBeat = data.heartbeat;
+      if (first) return;
+      const num = v => (typeof v === "number" ? v : null);
+      logData.push({ t: Date.now(), temp: num(data.suhu_thermocouple), hum: num(data.kelembapan) });
+      if (logData.length > 150) logData.shift();
+      drawLog("logTemp", "temp", "#a84a67", "°C");
+      drawLog("logHum", "hum", "#3b82f6", "%");
+    }
+
+    // =========================================================
+    // 2. NAVIGASI TAB & TEMA
+    // =========================================================
+    const headerMeta = {
+      beranda: {
+        title: "Beranda Sistem Inkubator",
+        badge: "ON/OFF Closed-Loop",
+        subtitle: "Logika Kendali Histeresis & Parameter Mikroklimat Penetasan Telur"
+      },
+      dashboard: {
+        title: "Dashboard Telemetri & Kendali",
+        badge: "Live Telemetry",
+        subtitle: "Pemantauan Suhu Histeresis, Kelembapan Ruang, Status Aktuator & Target Inkubator"
+      },
+      grafik: {
+        title: "Grafik Suhu & Kelembapan",
+        badge: "Live Chart",
+        subtitle: "Riwayat pembacaan sejak halaman ini dibuka"
+      },
+      lokasi: {
+        title: "Lokasi Proyek",
+        badge: "",
+        subtitle: "Posisi alat inkubator pada peta"
+      },
+      catalog: {
+        title: "Catalog Tim & Dosen",
+        badge: "Poltekba • 2TE1",
+        subtitle: "Daftar Anggota Kelompok & Dosen Pengampu Mata Kuliah Instrumentasi Sistem Kendali"
+      }
+    };
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById("view-" + tabName).classList.add("active");
+      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add("active");
+
+      const meta = headerMeta[tabName];
+      document.getElementById("headerTitle").textContent = meta.title;
+      document.getElementById("headerBadge").textContent = meta.badge;
+      document.getElementById("headerBadge").style.display = meta.badge ? "" : "none";
+      document.getElementById("headerSubtitle").textContent = meta.subtitle;
+
+      document.getElementById("sidebar").classList.remove("open");
+      redrawCharts();
+    }
+
+    function redrawCharts() {
+      renderChart();
+      drawLog("logTemp", "temp", "#a84a67", "°C");
+      drawLog("logHum", "hum", "#3b82f6", "%");
+    }
+
+    window.addEventListener("resize", redrawCharts);
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("inkubator_theme", next);
+      document.getElementById("themeToggleBtn").textContent = next === "dark" ? "Mode Terang" : "Mode Gelap";
+      renderChart();
+    }
+
+    (function initTheme() {
+      const saved = localStorage.getItem("inkubator_theme");
+      if (saved === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.getElementById("themeToggleBtn").textContent = "Mode Terang";
+      }
+    })();
+
+    // =========================================================
+    // 3. NOTIFIKASI SUARA (WEB AUDIO API) & TOAST
+    // =========================================================
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundToggleBtn").textContent = soundEnabled ? "Suara: Aktif" : "Suara: Bisu";
+      showToast(soundEnabled ? "Notifikasi suara diaktifkan" : "Notifikasi suara dibisukan");
+    }
+
+    function playTone(freq = 660, duration = 0.14, type = "sine") {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // =========================================================
+    // 4. KONEKSI FIREBASE & WATCHDOG ESP32
+    // =========================================================
+    db.ref(".info/connected").on("value", (snap) => {
+      const connected = snap.val() === true;
+      const topPill = document.getElementById("topFbPill");
+      const topDot = document.getElementById("topFbDot");
+      const topText = document.getElementById("topFbText");
+      const sideDot = document.getElementById("sideFbDot");
+      const sideText = document.getElementById("sideFbText");
+
+      if (connected) {
+        topPill.className = "pill-status ok";
+        topDot.className = "dot online";
+        topText.textContent = "Firebase: Terhubung";
+        sideDot.className = "dot online";
+        sideText.textContent = "Terhubung";
+      } else {
+        topPill.className = "pill-status err";
+        topDot.className = "dot offline";
+        topText.textContent = "Firebase: Terputus";
+        sideDot.className = "dot offline";
+        sideText.textContent = "Terputus";
+      }
+    });
+
+    // Status sistem mengikuti suhu, alarm, dan koneksi ESP32
+    let lastData = null;
+
+    function updateStatus() {
+      const d = lastData;
+      const online = lastHeartbeatVal !== null && (Date.now() - lastHeartbeatTimestamp) <= HEARTBEAT_TIMEOUT_MS;
+      let teks = "NORMAL", kelas = "";
+      if (!d) { teks = "MENUNGGU DATA"; kelas = "warn"; }
+      else if (d.alarm === true) { teks = `FAULT: ${d.alarm_pesan || "ALARM"}`; kelas = "fault"; }
+      else if (!online) { teks = "OFFLINE"; kelas = "warn"; }
+      else if (typeof d.suhu_thermocouple !== "number") { teks = "SENSOR ERROR"; kelas = "fault"; }
+      else if (d.suhu_thermocouple > currentSetpoint + HISTERESIS) { teks = "PANAS"; kelas = "fault"; }
+      else if (d.suhu_thermocouple < currentSetpoint - HISTERESIS) { teks = "PEMANASAN"; kelas = "warn"; }
+      const badge = document.getElementById("kpiSafetyBadge");
+      badge.textContent = teks;
+      badge.className = `safety-badge ${kelas}`;
+
+      // Saat offline, jangan tampilkan status aktuator lama
+      if (!online) {
+        ["actHeaterPill", "actFan12Pill", "actExhaustPill"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.textContent = "--";
+          el.className = "state-pill";
+        });
+        document.getElementById("kpiHeaterOutVal").innerHTML = `-- <span class="unit">(offline)</span>`;
+      }
+    }
+    setInterval(updateStatus, 1000);
+
+    // Cek status online ESP32 setiap 1 detik berdasarkan heartbeat
+    setInterval(() => {
+      const isOnline = lastHeartbeatVal !== null && (Date.now() - lastHeartbeatTimestamp) <= HEARTBEAT_TIMEOUT_MS;
+      const topPill = document.getElementById("topEspPill");
+      const topDot = document.getElementById("topEspDot");
+      const topText = document.getElementById("topEspText");
+      const sideDot = document.getElementById("sideEspDot");
+      const sideText = document.getElementById("sideEspText");
+
+      if (isOnline) {
+        topPill.className = "pill-status ok";
+        topDot.className = "dot online";
+        topText.textContent = `ESP32: Online (#${lastHeartbeatVal})`;
+        sideDot.className = "dot online";
+        sideText.textContent = "Online";
+      } else {
+        topPill.className = "pill-status err";
+        topDot.className = "dot offline";
+        topText.textContent = "ESP32: Offline";
+        sideDot.className = "dot offline";
+        sideText.textContent = "Offline";
+      }
+    }, 1000);
+
+    // =========================================================
+    // 5. LISTENER DATA REAL-TIME DARI /inkubator
+    // =========================================================
+    inkubatorRef.on("value", (snapshot) => {
+      const data = snapshot.val();
+      if (!data) return;
+      addLog(data);
+      lastData = data;
+
+      // Heartbeat ESP32
+      if (typeof data.heartbeat === "number") {
+        if (data.heartbeat !== lastHeartbeatVal) {
+          lastHeartbeatTimestamp = lastHeartbeatVal === null ? 0 : Date.now();
+          lastHeartbeatVal = data.heartbeat;
+        }
+      }
+
+      // Setpoint Suhu
+      if (typeof data.setpoint_suhu === "number" && !isNaN(data.setpoint_suhu)) {
+        currentSetpoint = data.setpoint_suhu;
+        if (!userEditingSetpoint) {
+          document.getElementById("setpointInput").value = currentSetpoint.toFixed(1);
+        }
+      }
+
+      const batasOn = currentSetpoint - HISTERESIS;
+      const batasOverheat = currentSetpoint + OVERTEMP_OFFSET;
+
+      document.getElementById("kpiTargetText").textContent = `${currentSetpoint.toFixed(1)}°C`;
+      document.getElementById("kpiOnThreshText").textContent = `<${batasOn.toFixed(1)}°C`;
+      document.getElementById("kpiHistOnText").textContent = `<${batasOn.toFixed(1)}°C`;
+      document.getElementById("kpiHistOffText").textContent = `≥${currentSetpoint.toFixed(1)}°C`;
+      document.getElementById("kpiOverheatText").textContent = `${batasOverheat.toFixed(1)}°C`;
+
+      // Highlight tombol preset setpoint aktif
+      document.querySelectorAll(".preset-row .preset-btn").forEach((btn) => {
+        const val = parseFloat(btn.textContent);
+        btn.classList.toggle("active", Math.abs(val - currentSetpoint) < 0.05);
+      });
+
+      // Suhu Termokopel MAX6675
+      const thermoValid = typeof data.suhu_thermocouple === "number" && !isNaN(data.suhu_thermocouple);
+      if (thermoValid) {
+        document.getElementById("kpiThermoVal").innerHTML = `${data.suhu_thermocouple.toFixed(1)} <span class="unit">°C</span>`;
+        document.getElementById("sideThermoText").textContent = `${data.suhu_thermocouple.toFixed(1)} °C`;
+      } else {
+        document.getElementById("kpiThermoVal").innerHTML = `ERROR <span class="unit">!</span>`;
+        document.getElementById("sideThermoText").textContent = `ERROR`;
+      }
+
+      // Kelembapan DHT11
+      const humValid = typeof data.kelembapan === "number";
+      document.getElementById("kpiDhtVal").innerHTML =
+        `${humValid ? Math.round(data.kelembapan) : "--"} <span class="unit">% RH</span>`;
+
+      // Status Heater & Kipas 12V
+      const heaterOn = data.status_heater === true || Number(data.pid_output) >= 50;
+      const fan12On = data.status_fan_12v === true;
+
+      document.getElementById("kpiHeaterOutVal").innerHTML = heaterOn
+        ? `100% <span class="unit">(ON)</span>`
+        : `0% <span class="unit">(OFF)</span>`;
+
+      const actHeater = document.getElementById("actHeaterPill");
+      actHeater.textContent = heaterOn ? "ON" : "OFF";
+      actHeater.className = heaterOn ? "state-pill on" : "state-pill";
+
+      const actFan12 = document.getElementById("actFan12Pill");
+      actFan12.textContent = fan12On ? "ON" : "OFF";
+      actFan12.className = fan12On ? "state-pill on" : "state-pill";
+
+      // Status Exhaust (otomatis dari ESP32)
+      const exhaust = typeof data.speed_kipas_aktual === "number" ? Math.round(data.speed_kipas_aktual) : null;
+      const actExhaust = document.getElementById("actExhaustPill");
+      actExhaust.textContent = exhaust === null ? "--" : (exhaust > 0 ? `ON ${exhaust}%` : "OFF");
+      actExhaust.className = exhaust > 0 ? "state-pill on" : "state-pill";
+
+      // Keamanan Sistem / Fault Latched
+      const isAlarm = data.alarm === true;
+      const alarmMsg = data.alarm_pesan || "NORMAL";
+      const safetyBadge = document.getElementById("kpiSafetyBadge");
+      const faultBanner = document.getElementById("faultBanner");
+
+      if (isAlarm) {
+        faultBanner.classList.add("visible");
+        document.getElementById("faultBannerTitle").textContent = `⚠ SISTEM FAULT: ${alarmMsg}`;
+        if (!alarmPreviouslyActive) {
+          playTone(440, 0.35, "sawtooth");
+        }
+      } else {
+        faultBanner.classList.remove("visible");
+      }
+      alarmPreviouslyActive = isAlarm;
+
+      updateStatus();
+
+      // Tambah data ke grafik jika sensor valid
+      if (thermoValid) {
+        historyThermo.push(data.suhu_thermocouple);
+        if (historyThermo.length > MAX_SAMPLES) {
+          historyThermo.shift();
+        }
+        renderChart();
+      }
+    });
+
+    // =========================================================
+    // 6. KONTROL KIRIM SETPOINT KE FIREBASE
+    // =========================================================
+    const setpointInputEl = document.getElementById("setpointInput");
+    setpointInputEl.addEventListener("focus", () => { userEditingSetpoint = true; });
+    setpointInputEl.addEventListener("blur", () => {
+      setTimeout(() => { userEditingSetpoint = false; }, 1500);
+    });
+
+    function adjustSetpoint(delta) {
+      userEditingSetpoint = true;
+      let val = parseFloat(setpointInputEl.value) || currentSetpoint;
+      val = Math.min(40.0, Math.max(30.0, Math.round((val + delta) * 10) / 10));
+      setpointInputEl.value = val.toFixed(1);
+    }
+
+    function setPresetTemp(val) {
+      userEditingSetpoint = true;
+      setpointInputEl.value = val.toFixed(1);
+      saveSetpoint();
+    }
+
+    function saveSetpoint() {
+      let val = parseFloat(setpointInputEl.value);
+      if (isNaN(val) || val < 30.0 || val > 40.0) {
+        showToast("Setpoint harus antara 30.0°C hingga 40.0°C");
+        return;
+      }
+      val = Math.round(val * 10) / 10;
+      setpointInputEl.value = val.toFixed(1);
+
+      db.ref("/inkubator/setpoint_suhu").set(val)
+        .then(() => {
+          userEditingSetpoint = false;
+          playTone(780, 0.12);
+          showToast(`Target suhu ${val.toFixed(1)}°C dikirim ke ESP32`);
+        })
+        .catch(() => showToast("Gagal mengirim setpoint ke Firebase"));
+    }
+
+    // =========================================================
+    // 7. RENDER GRAFIK SVG REAL-TIME
+    // =========================================================
+    function renderChart() {
+      const svg = document.getElementById("tempChartSvg");
+      const chip = document.getElementById("chartSampleChip");
+      const n = historyThermo.length;
+      chip.textContent = `${n} sampel terakhir`;
+
+      if (n === 0) {
+        svg.innerHTML = `<text x="280" y="95" text-anchor="middle" fill="var(--text-muted)" font-size="13">Menunggu data sensor dari ESP32...</text>`;
+        return;
+      }
+
+      const W = svg.clientWidth || 560, H = svg.clientHeight || 185;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const padL = 42, padR = 14, padT = 14, padB = 20;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const batasOn = currentSetpoint - HISTERESIS;
+      const validValues = [
+        ...historyThermo,
+        currentSetpoint,
+        batasOn
+      ];
+
+      let minY = Math.min(...validValues) - 0.5;
+      let maxY = Math.max(...validValues) + 0.5;
+      if (maxY - minY < 1.5) {
+        const mid = (maxY + minY) / 2;
+        minY = mid - 0.8;
+        maxY = mid + 0.8;
+      }
+
+      const getX = (i) => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+      const getY = (val) => padT + ((maxY - val) / (maxY - minY)) * plotH;
+
+      const yTop = getY(maxY);
+      const yMid = getY((maxY + minY) / 2);
+      const yBot = getY(minY);
+      const ySet = getY(currentSetpoint);
+      const yOn = getY(batasOn);
+
+      let svgHtml = `
+        <!-- Grid Y -->
+        <line x1="${padL}" y1="${yTop}" x2="${W - padR}" y2="${yTop}" stroke="var(--border-color)" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${yMid}" x2="${W - padR}" y2="${yMid}" stroke="var(--border-color)" stroke-dasharray="3 3"/>
+        <line x1="${padL}" y1="${yBot}" x2="${W - padR}" y2="${yBot}" stroke="var(--border-color)" stroke-dasharray="3 3"/>
+
+        <text x="${padL - 6}" y="${yTop + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">${maxY.toFixed(1)}°</text>
+        <text x="${padL - 6}" y="${yMid + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">${((maxY + minY) / 2).toFixed(1)}°</text>
+        <text x="${padL - 6}" y="${yBot + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">${minY.toFixed(1)}°</text>
+
+        <!-- Garis Setpoint (OFF) -->
+        <line x1="${padL}" y1="${ySet}" x2="${W - padR}" y2="${ySet}" stroke="#e67e22" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <!-- Garis Ambang Histeresis (ON) -->
+        <line x1="${padL}" y1="${yOn}" x2="${W - padR}" y2="${yOn}" stroke="#27ae60" stroke-width="1.2" stroke-dasharray="3 4"/>
+      `;
+
+      // Kurva MAX6675
+      const thermoPoints = historyThermo.map((v, i) => `${getX(i).toFixed(1)},${getY(v).toFixed(1)}`);
+      if (thermoPoints.length > 1) {
+        svgHtml += `<polyline fill="none" stroke="#a84a67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${thermoPoints.join(" ")}"/>`;
+      }
+
+      // Titik sampel terbaru
+      const lastX = getX(n - 1);
+      const lastY = getY(historyThermo[n - 1]);
+      svgHtml += `<circle cx="${lastX}" cy="${lastY}" r="4" fill="#a84a67" stroke="var(--bg-surface)" stroke-width="1.5"/>`;
+
+      svg.innerHTML = svgHtml;
+    }
+
+    // Alamat manual, disimpan di Firebase agar sama di semua perangkat
+    const petaEl = document.getElementById("petaLokasi");
+    const linkEl = document.getElementById("linkPeta");
+    const petaAwal = petaEl.getAttribute("src");
+    const linkAwal = linkEl.getAttribute("href");
+
+    const alamatAwal = document.getElementById("alamatAktif").textContent;
+    const koordinatAwal = document.getElementById("koordinatAktif").textContent;
+
+    db.ref("/inkubator/lokasi").on("value", (snap) => {
+      const data = snap.val();
+      // data lama berupa satu teks
+      const lok = typeof data === "string" ? { alamat: data } : (data || {});
+      const q = encodeURIComponent(lok.koordinat || lok.alamat || "");
+      const src = q ? `https://www.google.com/maps?q=${q}&hl=id&z=17&output=embed` : petaAwal;
+      if (petaEl.getAttribute("src") !== src) petaEl.setAttribute("src", src);
+      linkEl.href = q ? `https://www.google.com/maps/search/?api=1&query=${q}` : linkAwal;
+      document.getElementById("alamatAktif").textContent = data ? (lok.alamat || "-") : alamatAwal;
+      document.getElementById("koordinatAktif").textContent = data ? (lok.koordinat || "-") : koordinatAwal;
+    });
+
+    function simpanLokasi() {
+      const kEl = document.getElementById("koordinatInput");
+      const aEl = document.getElementById("alamatInput");
+      const koordinat = kEl.value.trim();
+      const alamat = aEl.value.trim();
+      if (!koordinat && !alamat) {
+        showToast("Isi koordinat atau alamat");
+        return;
+      }
+      const m = koordinat.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (koordinat && (!m || Math.abs(m[1]) > 90 || Math.abs(m[2]) > 180)) {
+        showToast("Format koordinat: -1.201987, 116.886989");
+        return;
+      }
+      db.ref("/inkubator/lokasi").set({ koordinat, alamat })
+        .then(() => { kEl.value = ""; aEl.value = ""; showToast("Lokasi disimpan"); })
+        .catch(() => showToast("Gagal menyimpan lokasi"));
+    }
+
+    function resetLokasi() {
+      db.ref("/inkubator/lokasi").remove()
+        .then(() => showToast("Lokasi dikembalikan"))
+        .catch(() => showToast("Gagal mengembalikan lokasi"));
+    }
+
+    renderChart();
+  </script>
+</body>
+</html>
